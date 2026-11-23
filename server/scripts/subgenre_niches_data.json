@@ -1,0 +1,487 @@
+{
+  "comedy_slapstick": {
+    "parent": "comedy",
+    "label": "Comédia física (Slapstick)",
+    "items": ["Mudo ou quase sem falas", "Personagem de uma série de filmes", "Armadilhas caseiras", "Dupla cômica", "Animal causando confusão", "Transformação mágica ou científica", "Investigador ou agente desastrado", "Mesmo ator em vários papéis", "Protagonista criança", "Voltado ao público infantil"]
+  },
+  "comedy_romantic": {
+    "parent": "comedy",
+    "label": "Comédia romântica",
+    "items": ["Casamento como evento central", "Namoro de mentira ou aposta", "Diferença de classe ou fama", "Amigos que viram casal", "Rivais que se apaixonam", "Elemento mágico ou fantástico", "Várias histórias de casais", "Se conhecem à distância (cartas, internet)", "Triângulo amoroso", "Casal não fica junto no final"]
+  },
+  "comedy_manners": {
+    "parent": "comedy",
+    "label": "Comédia de costumes",
+    "items": ["Choque entre duas famílias", "Alta sociedade", "Ambientado em época passada", "Jantar ou festa como cenário principal", "Choque cultural ou regional", "Ricos e pobres convivendo", "Adaptado de peça ou romance", "Casamento ou noivado no centro", "Ambiente escolar", "Fingir ser quem não é"]
+  },
+  "comedy_errors": {
+    "parent": "comedy",
+    "label": "Comédia de erros",
+    "items": ["Gêmeos ou sósias", "Troca de corpos", "Disfarce do sexo oposto", "Confundido com outra pessoa", "Cadáver para esconder", "Objeto trocado ou perdido", "Tudo em um dia ou uma noite", "Quase tudo em um único local", "Vários grupos cujas tramas se cruzam", "Disputa por dinheiro ou tesouro"]
+  },
+  "comedy_dark": {
+    "parent": "comedy",
+    "label": "Comédia de humor negro",
+    "items": ["Protagonista é assassino ou criminoso", "Crime planejado que dá errado", "Velório ou funeral", "Família disfuncional", "Política ou guerra", "Personagem idoso central", "Suicídio como tema", "Violência gráfica", "Baseado em fatos reais", "Ambiente escolar ou adolescente"]
+  },
+  "comedy_satire": {
+    "parent": "comedy",
+    "label": "Comédia satírica",
+    "items": ["Alvo: política ou governo", "Alvo: mídia ou televisão", "Alvo: empresas ou consumismo", "Alvo: religião", "Alvo: moda, fama ou Hollywood", "Ditador ou líder ridicularizado", "Formato de falso documentário", "Futuro exagerado", "Ingênuo confundido com gênio", "Pessoas reais retratadas"]
+  },
+  "comedy_parody": {
+    "parent": "comedy",
+    "label": "Paródia",
+    "items": ["Parodia filmes de terror", "Parodia ficção científica", "Parodia espionagem", "Parodia ação ou policial", "Parodia medieval ou contos de fadas", "Parodia guerra ou faroeste", "Parodia vários filmes de uma vez", "Quebra a quarta parede", "Personagens de ficção no mundo real", "Números musicais"]
+  },
+  "comedy_absurd": {
+    "parent": "comedy",
+    "label": "Comédia absurda",
+    "items": ["Formato de esquetes", "Objetos ou animais com vida própria", "Multiverso ou realidades paralelas", "Quebra a quarta parede", "Sociedade com regras bizarras", "Protagonista bobo ou ingênuo", "Jornada ou viagem", "Drogas ou alucinação", "Feito por grupo humorístico", "Tom melancólico ou filosófico"]
+  },
+  "comedy_screwball": {
+    "parent": "comedy",
+    "label": "Comédia maluca (Screwball)",
+    "items": ["Ex-casal se reaproximando", "Herdeira ou herdeiro rico", "Homem certinho ou intelectual", "Golpista ou identidade falsa", "Jornalista na trama", "Viagem de ônibus, trem ou navio", "Noivado com outra pessoa", "Patrões e empregados", "Advogados ou tribunal", "Animal causando confusão"]
+  },
+  "comedy_teen": {
+    "parent": "comedy",
+    "label": "Comédia adolescente",
+    "items": ["Ambientado na faculdade", "Perder a virgindade como meta", "Festa como clímax", "Fim do ano letivo ou formatura", "Protagonista mulher", "Panelinha de populares", "Transformação de visual", "Adulto se passando por aluno", "Competição em equipe", "Elemento fantástico"]
+  },
+  "comedy_improv": {
+    "parent": "comedy",
+    "label": "Comédia de improviso",
+    "items": ["Falso documentário", "Pegadinhas com pessoas reais", "Atores como eles mesmos", "Elenco grande de comediantes", "Banda ou carreira musical", "Competição ou concurso", "Viagem ou road trip", "Erros de gravação nos créditos", "Amizade masculina no centro", "Personagem vindo da TV ou internet"]
+  },
+  "comedy_observational": {
+    "parent": "comedy",
+    "label": "Comédia de observação",
+    "items": ["Ambiente de trabalho", "Relação de casal ao longo do tempo", "Comediante de stand-up na trama", "Personagem fala com a câmera", "Cidade grande como personagem", "Trama episódica, sem grande objetivo", "Família de várias gerações", "Crise da meia-idade", "Protagonista neurótico", "Vida de solteiro e encontros"]
+  },
+  "drama_melodrama": {
+    "parent": "drama",
+    "label": "Melodrama",
+    "items": ["Doença terminal", "Mãe que se sacrifica pelo filho", "Amor impedido por classe social", "Família separada que se reencontra", "Segredo de família revelado", "Amizade feminina ao longo dos anos", "Narrado em flashback", "Animal de estimação central", "Protagonista morre", "Ambientado em outra época"]
+  },
+  "drama_psychological": {
+    "parent": "drama",
+    "label": "Drama psicológico",
+    "items": ["Doença mental diagnosticada", "Clínica psiquiátrica", "Vício em drogas ou álcool", "Luto como tema central", "Obsessão por perfeição artística", "Terapeuta na trama", "Alucinações ou dupla personalidade", "Linha do tempo embaralhada", "Protagonista solitário e isolado", "Casamento em crise"]
+  },
+  "drama_family": {
+    "parent": "drama",
+    "label": "Drama familiar",
+    "items": ["Divórcio dos pais", "Morte na família como ponto de partida", "Família imigrante", "Adoção ou família não biológica", "Pai ou mãe solo", "Irmãos adultos reunidos", "Viagem em família", "Membro com deficiência", "Dificuldade financeira", "Herança ou propriedade em disputa"]
+  },
+  "drama_romantic": {
+    "parent": "drama",
+    "label": "Drama romântico",
+    "items": ["Casal LGBTQIA+", "Casal não fica junto no final", "Um dos dois morre", "Traição ou caso extraconjugal", "Guerra como pano de fundo", "Reencontro após anos", "Elemento fantástico", "Diferença de classe social", "Romance de poucos dias", "Casal já casado em crise"]
+  },
+  "drama_historical": {
+    "parent": "drama",
+    "label": "Drama histórico",
+    "items": ["Antiguidade (Roma, Egito, Grécia)", "Idade Média", "Segunda Guerra ou Holocausto", "Escravidão", "Ditadura militar", "Realeza ou corte", "Revolta ou revolução", "Ciência ou invenção", "Povos indígenas em destaque", "Protagonista fictício"]
+  },
+  "drama_biographical": {
+    "parent": "drama",
+    "label": "Drama biográfico",
+    "items": ["Músico ou cantor", "Atleta", "Cientista ou inventor", "Político ou líder", "Empresário", "Artista, escritor ou ator", "Criminoso ou golpista", "Biografada é mulher", "Vício em drogas ou álcool", "Abrange décadas da vida"]
+  },
+  "drama_social": {
+    "parent": "drama",
+    "label": "Drama social",
+    "items": ["Periferia ou favela", "Trabalho doméstico", "Racismo", "Desemprego ou burocracia", "Greve ou sindicato", "Criança protagonista", "AIDS ou epidemia", "Violência policial", "Migração ou refugiados", "Falta de moradia"]
+  },
+  "drama_political": {
+    "parent": "drama",
+    "label": "Drama político",
+    "items": ["Campanha eleitoral", "Jornalistas investigando o poder", "Presidente real como personagem", "Regime autoritário", "Militância ou luta armada", "Desaparecidos políticos", "Crise internacional", "Realeza", "Políticos fictícios", "Escândalo de corrupção"]
+  },
+  "drama_courtroom": {
+    "parent": "drama",
+    "label": "Drama judicial",
+    "items": ["Júri em destaque", "Pena de morte", "Advogado desacreditado", "Processo contra empresa", "Tribunal militar", "Inocente condenado", "Racismo no caso", "Guarda de filhos", "Julgamento histórico real", "Protagonista é o acusado"]
+  },
+  "drama_coming_of_age": {
+    "parent": "drama",
+    "label": "Drama de amadurecimento",
+    "items": ["Protagonista criança", "Protagonista já adulto", "Descoberta da sexualidade", "Grupo de amigos", "Professor ou mentor marcante", "Sonho artístico", "Férias de verão", "Morte de alguém próximo", "Várias fases da vida", "Adulto relembrando a infância"]
+  },
+  "drama_tragedy": {
+    "parent": "drama",
+    "label": "Tragédia",
+    "items": ["Adaptação de Shakespeare", "Mito ou tragédia grega", "Ascensão e queda", "Rixa entre famílias", "Ciúme como motor", "Disputa por trono ou herança", "Criança como vítima", "Profecia ou presságio", "Começa pelo desfecho", "Ambiente rural isolado"]
+  },
+  "drama_sports": {
+    "parent": "drama",
+    "label": "Drama esportivo",
+    "items": ["Boxe ou luta", "Futebol", "Esporte americano (futebol americano, beisebol, basquete)", "Automobilismo", "Olimpíadas", "Treinador como protagonista", "Atleta mulher", "Baseado em história real", "Protagonista perde a disputa final", "Preconceito como obstáculo"]
+  },
+  "drama_war": {
+    "parent": "drama",
+    "label": "Drama de guerra",
+    "items": ["Primeira Guerra Mundial", "Segunda Guerra Mundial", "Guerra do Vietnã", "Iraque ou Afeganistão", "Visto pelo lado derrotado ou inimigo", "Civis como protagonistas", "Campo de prisioneiros", "Volta para casa e trauma", "Treinamento militar", "Combate no mar ou no ar"]
+  },
+  "drama_period": {
+    "parent": "drama",
+    "label": "Drama de época",
+    "items": ["Adaptação de romance clássico", "Antes de 1800", "Século XIX", "Entre 1900 e 1960", "Casamento arranjado ou por interesse", "Herança ou dinheiro de família", "Criados e patrões", "Irmãs como protagonistas", "Adultério", "Protagonista artista ou escritora"]
+  },
+  "fantasy_high": {
+    "parent": "fantasy",
+    "label": "Alta fantasia",
+    "items": ["Elfos ou anões", "Dragões", "Objeto mágico em disputa", "Escolhido por uma profecia", "Grupo de aventureiros", "Mago como mentor", "Protagonista não humano", "Batalha entre exércitos", "Adaptado de livro ou jogo", "Criaturas feitas com bonecos"]
+  },
+  "fantasy_low": {
+    "parent": "fantasy",
+    "label": "Baixa fantasia",
+    "items": ["Mundo real reconhecível", "Cavaleiros e espadas", "Um único elemento mágico", "Maldição", "Fantasma ou espírito", "Bruxas", "Imortalidade ou idade anormal", "Realismo mágico latino", "Criatura misteriosa", "Romance no centro"]
+  },
+  "fantasy_dark": {
+    "parent": "fantasy",
+    "label": "Fantasia sombria",
+    "items": ["Protagonista criança", "Guerra ou ditadura como pano de fundo", "Releitura de conto de fadas", "Caçador de monstros", "Stop-motion", "Mundo dos mortos", "Pacto com criatura", "Bruxa como vilã", "Clima gótico ou vitoriano", "Final trágico"]
+  },
+  "fantasy_urban": {
+    "parent": "fantasy",
+    "label": "Fantasia urbana",
+    "items": ["Mundo mágico escondido", "Cidade grande reconhecível", "Vampiros ou lobisomens", "Investigador do sobrenatural", "Escola ou treinamento de magia", "Anjos e demônios", "Criaturas soltas na cidade", "Personagens de ficção no mundo real", "Adolescente descobre ser especial", "Romance entre humano e criatura"]
+  },
+  "fantasy_epic": {
+    "parent": "fantasy",
+    "label": "Fantasia épica",
+    "items": ["Guerra entre reinos", "Herdeiro do trono no exílio", "Exército de mortos ou das trevas", "Inspirado em cultura não europeia", "Cerco a castelo ou cidade", "Criaturas gigantes em batalha", "Morte do mentor", "Traição dentro do reino", "Guerreira protagonista", "Vilão é um tirano humano"]
+  },
+  "fantasy_sword_sorcery": {
+    "parent": "fantasy",
+    "label": "Espada e feitiçaria",
+    "items": ["Herói bárbaro solitário", "Heroína guerreira", "Motivado por vingança", "Escravizado no início", "Fala com animais", "Seita ou culto maligno", "Arma lendária", "Princesa a resgatar", "Grupo de mercenários ou ladrões", "Tom cômico ou paródico"]
+  },
+  "fantasy_fairy_tale": {
+    "parent": "fantasy",
+    "label": "Fantasia de contos de fadas",
+    "items": ["Princesa protagonista", "Releitura moderna ou irônica", "Ponto de vista do vilão", "Madrasta ou bruxa má", "Maldição quebrada pelo amor", "Transformação em animal", "Vários contos misturados", "Parte no mundo real atual", "Personagens cantam", "Fada ou fada-madrinha"]
+  },
+  "fantasy_mythological": {
+    "parent": "fantasy",
+    "label": "Fantasia mitológica",
+    "items": ["Mitologia grega", "Mitologia nórdica", "Mitologia egípcia", "Mitologia asiática ou polinésia", "Mito em cenário moderno", "Protagonista semideus", "Deuses aparecem em cena", "Monstros mitológicos clássicos", "Visita ao mundo dos mortos", "Viagem pelo mar"]
+  },
+  "fantasy_portal": {
+    "parent": "fantasy",
+    "label": "Fantasia de portal",
+    "items": ["Portal é um objeto comum", "Entram num livro, jogo ou tela", "Algo do outro mundo invade o nosso", "Protagonista criança", "Irmãos vão juntos", "Precisa resgatar alguém", "Esperado por uma profecia", "Tempo passa diferente lá", "Pode ter sido um sonho", "Bruxa ou rainha má governa o outro mundo"]
+  },
+  "fantasy_contemporary": {
+    "parent": "fantasy",
+    "label": "Fantasia contemporânea",
+    "items": ["Desejo que se realiza", "Troca de corpos", "Loop temporal", "Objeto mágico", "Brinquedo ou boneco ganha vida", "Deus ou anjo aparece", "Criança com poderes", "Bruxas", "Família inteira mágica", "Fantasma convivendo com vivos"]
+  },
+  "fantasy_superhero": {
+    "parent": "fantasy",
+    "label": "Fantasia de super-heróis",
+    "items": ["Poderes mágicos ou místicos", "Deuses ou seres míticos", "Viagem a outro mundo ou dimensão", "Multiverso", "Herói original, não vindo de HQ", "Tom realista e sério", "Herói que vira vilão", "Vilão como protagonista", "Família ou escola de heróis", "Paródia ou comédia"]
+  },
+  "scifi_hard": {
+    "parent": "scifi",
+    "label": "Ficção científica hard",
+    "items": ["Missão no espaço", "Astronauta sozinho", "Viagem a Marte", "Cientista protagonista", "Computador ou IA de bordo", "Contato com alienígenas", "Terra em crise ambiental", "Invenção de laboratório", "Tempo não linear", "Vírus ou ameaça biológica"]
+  },
+  "scifi_soft": {
+    "parent": "scifi",
+    "label": "Ficção científica soft",
+    "items": ["Memória apagada ou implantada", "Sonho ou realidade simulada", "Encolher ou crescer", "Droga ou chip que amplia a mente", "Transformação após experimento", "Clonagem ou cópias humanas", "Romance no centro", "Alienígena amigável", "Crianças protagonistas", "Cientista excêntrico"]
+  },
+  "scifi_space_opera": {
+    "parent": "scifi",
+    "label": "Ópera espacial",
+    "items": ["Império galáctico tirano", "Herdeiro de família nobre", "Poderes místicos", "Contrabandistas ou foras da lei", "Planeta deserto", "Humano comum levado ao espaço", "Robôs ajudantes", "Duelos com espadas", "Tripulação de nave oficial", "Revelação de parentesco"]
+  },
+  "scifi_cyberpunk": {
+    "parent": "scifi",
+    "label": "Cyberpunk",
+    "items": ["Implantes ou corpo cibernético", "Realidade virtual", "Androides idênticos a humanos", "Megacorporação vilã", "Hacker protagonista", "Policial ou caçador de recompensas", "Memórias gravadas ou vendidas", "Poderes psíquicos", "Mente transferida para outro corpo", "Elite vive separada dos pobres"]
+  },
+  "scifi_steampunk": {
+    "parent": "scifi",
+    "label": "Steampunk",
+    "items": ["Dirigíveis ou naves a vapor", "Adaptação de Júlio Verne ou H.G. Wells", "Personagens literários famosos", "Cidade ou castelo que se move", "Londres vitoriana", "Velho Oeste", "Inventor protagonista", "Autômato ou robô mecânico", "Magia junto da tecnologia", "Mundo pós-catástrofe"]
+  },
+  "scifi_post_apocalyptic": {
+    "parent": "scifi",
+    "label": "Pós-apocalíptico",
+    "items": ["Guerra nuclear", "Vírus ou pandemia", "Criaturas ou monstros", "Desastre climático", "Causa nunca explicada", "Pais protegendo um filho", "Último sobrevivente", "Jornada até um destino", "Robôs ou máquinas", "Mostra o colapso acontecendo"]
+  },
+  "scifi_dystopia": {
+    "parent": "scifi",
+    "label": "Distopia",
+    "items": ["Protagonista adolescente", "Jogo ou competição mortal", "Livros ou emoções proibidos", "Vigilância total", "Castas ou controle genético", "Tempo de vida controlado", "Clones", "Sociedade aparentemente perfeita", "Protagonista trabalha para o regime", "Lavagem cerebral"]
+  },
+  "scifi_utopia": {
+    "parent": "scifi",
+    "label": "Utopia",
+    "items": ["Utopia se revela falsa", "Lugar escondido do mundo", "Forasteiro chega à utopia", "Acordado no futuro", "Tecnologia resolve tudo", "Comunidade religiosa ou seita", "Mundo de brinquedo ou de TV", "Harmonia com a natureza", "Juventude ou vida eterna", "Protagonista foge no final"]
+  },
+  "scifi_time_travel": {
+    "parent": "scifi",
+    "label": "Viagem no tempo",
+    "items": ["Máquina ou veículo do tempo", "Loop temporal", "Missão para mudar o passado", "Encontra a si mesmo", "Alguém do passado vem ao presente", "Ida ao futuro distante", "Romance através do tempo", "Comunicação entre épocas", "Viaja por dom natural, sem máquina", "Paradoxo de ciclo fechado"]
+  },
+  "scifi_alien_invasion": {
+    "parent": "scifi",
+    "label": "Invasão alienígena",
+    "items": ["Aliens disfarçados de humanos", "Naves gigantes sobre cidades", "Família no centro", "Foco em um grupo pequeno", "Militares na linha de frente", "Fraqueza dos aliens descoberta", "Tom de comédia", "Monstros gigantes", "Cidade pequena ou zona rural", "Presidente ou governo em cena"]
+  },
+  "scifi_first_contact": {
+    "parent": "scifi",
+    "label": "Primeiro contato",
+    "items": ["Decifrar linguagem ou sinais", "Alien amigo de criança", "Alien chega sozinho", "Alien com aparência humana", "Contato no fundo do mar", "Humanos vão até eles", "Governo tenta capturar o alien", "Alerta para a humanidade", "Cientista protagonista", "Forma alienígena incompreensível"]
+  },
+  "scifi_military": {
+    "parent": "scifi",
+    "label": "Ficção científica militar",
+    "items": ["Inimigo é inseto ou criatura", "Inimigo é IA ou robôs", "Exoesqueleto ou armadura", "Robôs gigantes pilotados", "Super-soldados modificados", "Jovens recrutados", "Batalhas entre naves", "Humanos como invasores", "Viagem no tempo ou loop", "Protagonista mulher"]
+  },
+  "scifi_biopunk": {
+    "parent": "scifi",
+    "label": "Biopunk",
+    "items": ["Clones humanos", "Descobre ser clone ou criado", "Híbrido humano-animal", "Animal geneticamente modificado", "Seleção genética de pessoas", "Órgãos como mercadoria", "Vírus criado em laboratório", "Empresa de biotecnologia vilã", "Criação foge do controle", "Tecnologia orgânica (carne e máquina)"]
+  },
+  "scifi_ai_robots": {
+    "parent": "scifi",
+    "label": "Robôs e inteligência artificial",
+    "items": ["IA sem corpo físico", "Robô é o protagonista", "Robô amigo de criança", "Máquina quer ser humana", "Romance com máquina", "Máquinas contra a humanidade", "Aparência humana perfeita", "Robôs gigantes", "Mente humana em máquina", "Robô doméstico ou assistente"]
+  },
+  "musical_backstage": {
+    "parent": "musical",
+    "label": "Musical de bastidores",
+    "items": ["Espetáculo de teatro ou Broadway", "Indústria do cinema", "Cabaré ou boate", "Circo", "Grupo vocal ou banda", "Novata substitui a estrela", "Uma carreira sobe, outra cai", "Produtor ou diretor protagonista", "Escola de artes", "Baseado em pessoas reais"]
+  },
+  "musical_integrated": {
+    "parent": "musical",
+    "label": "Musical integrado",
+    "items": ["Adaptado da Broadway", "Totalmente cantado", "Gangues ou grupos rivais", "Babá ou governanta", "Guerra ou revolução", "Órfãos ou pobreza", "Comunidade imigrante", "Vigarista protagonista", "Assassinato na trama", "Casal não fica junto"]
+  },
+  "musical_revue": {
+    "parent": "musical",
+    "label": "Musical de revista",
+    "items": ["Sem enredo contínuo", "Mestre de cerimônias", "Animação", "Música clássica", "Carnaval ou marchinhas", "Entreter tropas na guerra", "Estrelas como elas mesmas", "Rádio como fio condutor", "Trechos de filmes antigos", "Ritmos latino-americanos"]
+  },
+  "musical_romantic": {
+    "parent": "musical",
+    "label": "Musical romântico",
+    "items": ["Par de dançarinos", "Paris como cenário", "Amor entre mundos diferentes", "Casal não fica junto", "Um dos amantes morre", "Casal faz música junto", "Ambiente escolar", "Triângulo amoroso", "Carreira versus amor", "Transformação de visual"]
+  },
+  "musical_comedy": {
+    "parent": "musical",
+    "label": "Musical de comédia",
+    "items": ["Freira ou ambiente religioso", "Banda ou grupo se forma", "Bonecos ou animação", "Humor ácido ou paródia", "Golpe ou trapaça", "Elenco infantil", "Disfarce ou identidade falsa", "Pé na estrada", "Toques de terror ou ficção científica", "Competição ou programa de TV"]
+  },
+  "musical_dramatic": {
+    "parent": "musical",
+    "label": "Musical dramático",
+    "items": ["Protagonista morre", "Crime ou prisão", "Doença grave", "Figura religiosa", "Ditadura ou perseguição política", "Ópera rock", "Anos 60 e contracultura", "Carreira em colapso", "Vingança", "Totalmente cantado"]
+  },
+  "musical_biographical": {
+    "parent": "musical",
+    "label": "Musical biográfico",
+    "items": ["Biografada é mulher", "Banda ou grupo", "Música erudita", "Rock", "Rap ou hip-hop", "Country ou sertanejo", "Artista morre jovem", "Vício em drogas ou álcool", "Empresário ou pai controlador", "Números de fantasia, além dos shows"]
+  },
+  "musical_jukebox": {
+    "parent": "musical",
+    "label": "Jukebox Musical",
+    "items": ["Canções de um só artista", "Canções dos Beatles", "Protagonista quer ser estrela", "Personagens animais", "Protagonista fã de um artista", "Competição de canto", "Também conta a vida do artista", "Casamento na trama", "Casa de shows ou boate", "Adaptado da Broadway"]
+  },
+  "musical_rock": {
+    "parent": "musical",
+    "label": "Rock Musical",
+    "items": ["Punk ou tribo urbana", "Baseado em álbum de banda", "Tema religioso", "Hippies e contracultura", "Glam rock e androginia", "Formação de uma banda", "Terror ou ficção científica", "Pacto com o diabo", "Protagonista jovem", "Quase sem diálogos falados"]
+  },
+  "musical_animation": {
+    "parent": "musical",
+    "label": "Musical de animação",
+    "items": ["Princesa protagonista", "Animais protagonistas", "Stop-motion", "Animação 2D tradicional", "Cultura não ocidental", "Vilão tem sua própria música", "Morte de pai ou mãe", "Mundo dos mortos", "Baseado em figura ou fato histórico", "Usa hits pop conhecidos"]
+  },
+  "musical_fantasy": {
+    "parent": "musical",
+    "label": "Musical de fantasia",
+    "items": ["Babá ou tutora mágica", "Doces ou fábrica", "Terra de Oz", "Bruxas", "Objeto voador mágico", "Animação misturada a atores", "Conto de Natal", "Criança protagonista", "Remake de animação", "Bonecos ou marionetes"]
+  },
+  "horror_slasher": {
+    "parent": "horror",
+    "label": "Slasher",
+    "items": ["Assassino mascarado", "Assassino sobrenatural", "Identidade do assassino é mistério", "Data comemorativa", "Acampamento ou floresta", "Personagens citam filmes de terror", "Assassino é boneco ou criança", "Família de assassinos", "Vingança por algo do passado", "Invasão de casa"]
+  },
+  "horror_supernatural": {
+    "parent": "horror",
+    "label": "Terror sobrenatural",
+    "items": ["Possessão demoníaca", "Exorcismo ou padre", "Maldição passada de pessoa a pessoa", "Objeto amaldiçoado", "Filho do diabo", "Investigadores paranormais", "Inspirado em caso real", "Criança como alvo", "Seita ou culto", "Alguém já estava morto"]
+  },
+  "horror_psychological": {
+    "parent": "horror",
+    "label": "Terror psicológico",
+    "items": ["Protagonista perde a sanidade", "Luto como gatilho", "Isolamento em lugar remoto", "Mãe e filho no centro", "Gravidez ou maternidade", "Ninguém acredita na vítima", "Duplos ou sósias", "Visita a anfitriões estranhos", "Fanatismo religioso", "Fica ambíguo se é real"]
+  },
+  "horror_body": {
+    "parent": "horror",
+    "label": "Body horror",
+    "items": ["Transformação gradual", "Experimento científico", "Parasita ou infecção", "Fusão com máquina", "Canibalismo", "Cirurgia ou médico", "Busca por juventude ou beleza", "Gravidez monstruosa", "Sexualidade como ameaça", "Origem alienígena"]
+  },
+  "horror_zombie": {
+    "parent": "horror",
+    "label": "Zumbis",
+    "items": ["Zumbis rápidos", "Zumbi como protagonista", "Refúgio em local fechado", "Tom de comédia", "Origem científica", "Mostra o início do surto", "Busca por cura ou imunidade", "Ambientado no passado", "Pai ou mãe protegendo filho", "Militares na trama"]
+  },
+  "horror_found_footage": {
+    "parent": "horror",
+    "label": "Found footage",
+    "items": ["Câmeras de segurança fixas", "Tela de computador", "Equipe de TV ou documentário", "Estudantes gravando projeto", "Floresta", "Monstro ou criatura", "Antologia de fitas", "Prédio em quarentena", "Possessão ou demônio", "Assassino segura a câmera"]
+  },
+  "horror_haunted": {
+    "parent": "horror",
+    "label": "Casa mal-assombrada",
+    "items": ["Família recém-mudada", "Hotel, escola ou orfanato", "Mansão antiga isolada", "Investigação paranormal", "Crime antigo na casa", "Visão do fantasma", "Tom de comédia", "Funcionária cuida da casa ou das crianças", "Desafio de passar a noite", "A própria casa é viva"]
+  },
+  "horror_creature": {
+    "parent": "horror",
+    "label": "Criatura / monstro",
+    "items": ["Ataque na água", "Monstro gigante destrói cidade", "Animal real agressivo", "No espaço ou em nave", "Caverna ou subterrâneo", "Monstro clássico (Drácula, Frankenstein, Múmia)", "Criado por radiação ou experimento", "Monstro desperta compaixão", "Cidade pequena aterrorizada", "Vários monstros, não só um"]
+  },
+  "horror_folk": {
+    "parent": "horror",
+    "label": "Folk horror",
+    "items": ["Forasteiro em comunidade isolada", "Sacrifício ritual", "Bruxaria", "Época antiga", "Festival ou celebração", "Floresta ameaçadora", "Crianças no culto", "Ilha", "Família isolada no campo", "Folclore não europeu"]
+  },
+  "horror_comedy": {
+    "parent": "horror",
+    "label": "Terror-comédia",
+    "items": ["Zumbis", "Vampiros", "Fantasmas", "Assassino mascarado", "Lobisomem ou monstro", "Falso documentário", "Gore exagerado", "Brinca com clichês do terror", "Data comemorativa", "Loop temporal ou troca de corpos"]
+  },
+  "thriller_psychological": {
+    "parent": "thriller",
+    "label": "Thriller psicológico",
+    "items": ["Memória falha ou narrador duvidoso", "Obsessão por outra pessoa", "Cônjuge perigoso", "Dupla personalidade", "Assume a identidade de outro", "Fazem a vítima duvidar da sanidade", "Testemunha algo pela janela", "Infiltrado em família rica", "Vítima mantida em cativeiro", "Protagonista é o vilão"]
+  },
+  "thriller_police": {
+    "parent": "thriller",
+    "label": "Thriller policial",
+    "items": ["Assassino em série", "Agente do FBI", "Ajuda de um criminoso preso", "Criança desaparecida", "Baseado em caso real", "Assassino provoca a polícia", "Policial corrupto", "Policial infiltrado", "Narcotráfico", "Cenário gelado ou remoto"]
+  },
+  "thriller_spy": {
+    "parent": "thriller",
+    "label": "Thriller de espionagem",
+    "items": ["Guerra Fria", "Agente duplo infiltrado", "Troca de prisioneiros", "Inocente confundido com espião", "Terrorismo no Oriente Médio", "Baseado em fatos reais", "Romance com agente inimigo", "Escutas e vigilância", "Segunda Guerra Mundial", "Protagonista é analista de escritório"]
+  },
+  "thriller_political": {
+    "parent": "thriller",
+    "label": "Thriller político",
+    "items": ["Atentado contra um líder", "Golpe de Estado", "Jornalista investigando", "Lavagem cerebral", "Guarda-costas ou serviço secreto", "Ataque à sede do governo", "Crise nuclear", "Interesses de grandes empresas", "Inspirado em evento real", "Protagonista é político ou assessor"]
+  },
+  "thriller_legal": {
+    "parent": "thriller",
+    "label": "Thriller jurídico",
+    "items": ["Cliente se revela culpado", "Escritório de advocacia corrupto", "Júri manipulado", "Advogado vira suspeito", "Promotor como protagonista", "Tribunal militar", "Racismo no caso", "Romance com o cliente", "Brecha na lei", "Empresa poderosa como ré"]
+  },
+  "thriller_conspiracy": {
+    "parent": "thriller",
+    "label": "Thriller de conspiração",
+    "items": ["Governo por trás", "Empresa por trás", "Evento falso encenado", "Caçado após descobrir algo", "Ninguém acredita no protagonista", "Delator de dentro", "Tecnologia e vigilância", "Encobrimento de alienígenas", "Comunidade perfeita esconde segredo", "Gravação ou foto como prova"]
+  },
+  "thriller_action": {
+    "parent": "thriller",
+    "label": "Thriller de ação",
+    "items": ["Reféns sequestrados", "Dentro de um avião", "Trem, metrô ou ônibus", "Preso em um único local", "Quase em tempo real", "Filho ou filha sequestrado", "Herói acusado injustamente", "Negociador em ação", "Ex-agente aposentado", "Bomba com contagem regressiva"]
+  },
+  "thriller_erotic": {
+    "parent": "thriller",
+    "label": "Thriller erótico",
+    "items": ["Femme fatale manipuladora", "Amante obsessivo", "Traição conjugal", "Plano para matar o cônjuge", "Detetive envolvido com suspeita", "Casal do mesmo sexo", "Golpe por dinheiro", "Voyeurismo", "Assédio no trabalho", "Ambientado no passado"]
+  },
+  "thriller_tech": {
+    "parent": "thriller",
+    "label": "Thriller tecnológico",
+    "items": ["Hacker protagonista", "Inteligência artificial vilã", "Redes sociais no centro", "Identidade apagada ou roubada", "Vigilância do governo", "Trama na tela do computador", "Ataque à infraestrutura", "Jogo ou desafio online", "Grande empresa de tecnologia", "Chip ou implante no corpo"]
+  },
+  "thriller_survival": {
+    "parent": "thriller",
+    "label": "Thriller de sobrevivência",
+    "items": ["Preso em espaço apertado", "Jogo mortal com regras", "Ataque de animal", "Caçado por pessoas", "Invasão de casa", "No mar ou debaixo d'água", "Protagonista sozinho", "Deficiência física em jogo", "Baseado em história real", "Frio extremo ou neve"]
+  },
+  "thriller_supernatural": {
+    "parent": "thriller",
+    "label": "Thriller sobrenatural",
+    "items": ["Médium ou vidente", "Visões do futuro", "Fantasma revela um crime", "Experiência de quase-morte", "Investigador policial", "Diabo em pessoa", "Sinais religiosos", "Profecia de fim do mundo", "Protagonista médico ou psicólogo", "Livro ou objeto oculto"]
+  },
+  "thriller_medical": {
+    "parent": "thriller",
+    "label": "Thriller médico",
+    "items": ["Epidemia ou vírus", "Indústria farmacêutica", "Profissional de saúde assassino", "Tráfico de órgãos", "Experimentos em pacientes", "Clínica isolada", "Internado contra a vontade", "Erro médico como gatilho", "Baseado em caso real", "Laboratório de alta segurança"]
+  },
+  "thriller_mystery": {
+    "parent": "thriller",
+    "label": "Thriller de mistério",
+    "items": ["Detetive clássico da literatura", "Suspeitos presos num só lugar", "Família rica e herança", "Desaparecimento, não assassinato", "Investigador amador", "Ambientado no passado", "Durante uma viagem (trem, navio, ilha)", "Tom de comédia", "Caso antigo reaberto", "Detetive se envolve com suspeita"]
+  },
+  "western_classic": {
+    "parent": "western",
+    "label": "Western clássico",
+    "items": ["Xerife protagonista", "Duelo final na rua", "Diligência ou caravana", "Condução de gado", "Resgate de pessoa raptada", "Disputa por terras", "Cidade contra bandidos", "Figura real do Velho Oeste", "Indígenas como antagonistas", "Prisioneiro a ser escoltado"]
+  },
+  "western_spaghetti": {
+    "parent": "western",
+    "label": "Spaghetti Western",
+    "items": ["Protagonista sem nome", "Caça a tesouro ou ouro", "Revolução Mexicana", "Caçador de recompensas", "Herói entre dois bandos rivais", "Tom de comédia", "Vingança de família", "Arma ou truque inusitado", "Dupla de rivais aliados", "Mentor e aprendiz"]
+  },
+  "western_revisionist": {
+    "parent": "western",
+    "label": "Western revisionista",
+    "items": ["Visão indígena com simpatia", "Branco vive entre indígenas", "Protagonista mulher", "Protagonista negro", "Romance entre homens", "Desmonta uma lenda do Oeste", "Massacre histórico", "Negócio ou empreendimento no centro", "Personagem histórico real", "Matador envelhecido"]
+  },
+  "western_acid": {
+    "parent": "western",
+    "label": "Acid Western",
+    "items": ["Jornada espiritual ou mística", "Alucinações ou drogas", "Herói ferido ou morrendo", "Música fora de época", "Simbolismo religioso", "Final enigmático", "Guia indígena", "Personagens grotescos ou bizarros", "Violência chocante", "Crítica ao progresso ou ao capitalismo"]
+  },
+  "western_contemporary": {
+    "parent": "western",
+    "label": "Western contemporâneo",
+    "items": ["Roubo de banco", "Fronteira com o México", "Reserva indígena", "Xerife veterano", "Caubói deslocado no mundo moderno", "Rodeio", "Mala de dinheiro em disputa", "Terra ameaçada por bancos ou empresas", "Cidade pequena esconde segredo", "Ambientado fora dos EUA"]
+  },
+  "western_revenge": {
+    "parent": "western",
+    "label": "Western de vingança",
+    "items": ["Família massacrada", "Vingadora mulher", "Vingador muito jovem", "Sobreviveu a execução ou ataque", "Alvo é o exército ou autoridade", "Ex-escravizado", "Cidade inteira culpada", "Aliado pistoleiro contratado", "Motivo revelado só no final", "Vingador quase sobrenatural"]
+  },
+  "western_outlaw": {
+    "parent": "western",
+    "label": "Western de fora da lei",
+    "items": ["Assalto a trem", "Assalto a banco", "Bando real e famoso", "Irmãos no bando", "Fuga para outro país", "Ex-parceiro vira caçador", "Traição dentro do bando", "Bando de mulheres", "Bando morre no final", "Tom leve ou cômico"]
+  },
+  "western_cavalry": {
+    "parent": "western",
+    "label": "Western de cavalaria",
+    "items": ["Custer ou Little Bighorn", "Guerra Civil americana", "Comandante arrogante", "Soldados negros", "Escolta de chefe indígena", "Simpatia pelos indígenas", "Forte sitiado", "Caçada a líder indígena", "Batedor ou guia experiente", "Resgate de cativos"]
+  },
+  "western_frontier": {
+    "parent": "western",
+    "label": "Western de fronteira",
+    "items": ["Caravana de carroções", "Corrida por terras", "Montanhês ou caçador de peles", "Época colonial", "Família de colonos", "Imigrantes europeus", "Grupo perdido ou faminto", "Inverno rigoroso", "Corrida do ouro", "Construção da ferrovia"]
+  },
+  "western_musical": {
+    "parent": "western",
+    "label": "Western musical",
+    "items": ["Caubói cantor", "Adaptado da Broadway", "Personagem histórico real", "Mulher atiradora", "Busca por esposas", "Saloon ou casa de shows", "Corrida do ouro", "Paródia", "Espetáculo do Velho Oeste", "Cavalo como personagem"]
+  },
+  "western_twilight": {
+    "parent": "western",
+    "label": "Western crepuscular",
+    "items": ["Herói doente ou muito velho", "Chegada de carros ou ferrovia", "Velhos parceiros, último trabalho", "Velho pistoleiro ensina jovem", "Herói morre no final", "Narrado em flashback", "Ex-parceiros em lados opostos", "Pistoleiro aposentado na fazenda", "Vaqueiros perdendo o trabalho", "Cercas fechando o pasto aberto"]
+  },
+  "western_horror": {
+    "parent": "western",
+    "label": "Western de horror",
+    "items": ["Vampiros", "Canibais", "Mortos-vivos", "Criatura subterrânea", "Alienígenas", "Bruxaria", "Expedição de resgate", "Isolamento na pradaria", "Lenda indígena (wendigo, espíritos)", "Ambientado nos dias atuais"]
+  }
+}

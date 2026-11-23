@@ -6,6 +6,7 @@ import {
   type AdminWhoamiMovieCard,
   type AdminWhoamiMovieDetail,
   type WhoamiAnswer,
+  type WhoamiSubgenreNicheMeta,
   type WhoamiTraits,
 } from '../api'
 import { AdminWhoamiQuestionsPanel } from './AdminWhoamiQuestionsPanel'
@@ -33,7 +34,10 @@ const NICHE_BLOCKS: NicheBlock[] = [
   {
     id: 'horror',
     title: 'Aprofundar · Terror',
-    when: (t) => t.tags.includes('horror'),
+    when: (t) =>
+      t.primaryGenre === 'horror' ||
+      (t.secondaryGenres || []).includes('horror') ||
+      t.tags.includes('horror'),
     fields: [
       { path: 'story', key: 'supernaturalThreat', label: 'Elementos sobrenaturais' },
       { path: 'story', key: 'possession', label: 'Possessão demoníaca' },
@@ -48,7 +52,10 @@ const NICHE_BLOCKS: NicheBlock[] = [
   {
     id: 'scifi',
     title: 'Aprofundar · Ficção científica',
-    when: (t) => t.tags.includes('scifi'),
+    when: (t) =>
+      t.primaryGenre === 'scifi' ||
+      (t.secondaryGenres || []).includes('scifi') ||
+      t.tags.includes('scifi'),
     fields: [
       { path: 'story', key: 'spaceTravel', label: 'Viagens espaciais' },
       { path: 'story', key: 'aliens', label: 'Extraterrestres' },
@@ -65,7 +72,10 @@ const NICHE_BLOCKS: NicheBlock[] = [
   {
     id: 'action',
     title: 'Aprofundar · Ação',
-    when: (t) => t.tags.includes('action'),
+    when: (t) =>
+      t.primaryGenre === 'action' ||
+      (t.secondaryGenres || []).includes('action') ||
+      t.tags.includes('action'),
     fields: [
       { path: 'protagonist', key: 'spy', label: 'Agente secreto / espião' },
       { path: 'story', key: 'martialArts', label: 'Artes marciais' },
@@ -82,7 +92,10 @@ const NICHE_BLOCKS: NicheBlock[] = [
   {
     id: 'comedy',
     title: 'Aprofundar · Comédia',
-    when: (t) => t.tags.includes('comedy'),
+    when: (t) =>
+      t.primaryGenre === 'comedy' ||
+      (t.secondaryGenres || []).includes('comedy') ||
+      t.tags.includes('comedy'),
     fields: [
       { path: 'story', key: 'darkComedy', label: 'Humor negro' },
       { path: 'story', key: 'absurdComedy', label: 'Humor absurdo' },
@@ -96,7 +109,12 @@ const NICHE_BLOCKS: NicheBlock[] = [
   {
     id: 'fantasy',
     title: 'Aprofundar · Fantasia / aventura',
-    when: (t) => t.tags.includes('fantasy') || t.tags.includes('adventure'),
+    when: (t) =>
+      t.primaryGenre === 'fantasy' ||
+      (t.secondaryGenres || []).includes('fantasy') ||
+      (t.secondaryGenres || []).includes('adventure') ||
+      t.tags.includes('fantasy') ||
+      t.tags.includes('adventure'),
     fields: [
       { path: 'story', key: 'magic', label: 'Magia' },
       { path: 'story', key: 'fantasyWorld', label: 'Mundo fictício' },
@@ -113,7 +131,11 @@ const NICHE_BLOCKS: NicheBlock[] = [
   {
     id: 'thriller',
     title: 'Aprofundar · Suspense',
-    when: (t) => t.tags.includes('thriller') || t.tags.includes('psychological_thriller'),
+    when: (t) =>
+      t.primaryGenre === 'thriller' ||
+      (t.secondaryGenres || []).includes('thriller') ||
+      t.tags.includes('thriller') ||
+      t.tags.includes('psychological_thriller'),
     fields: [
       { path: 'story', key: 'investigation', label: 'Investigação criminal' },
       { path: 'protagonist', key: 'detective', label: 'Detetive / investigador' },
@@ -130,7 +152,10 @@ const NICHE_BLOCKS: NicheBlock[] = [
   {
     id: 'drama',
     title: 'Aprofundar · Drama',
-    when: (t) => t.tags.includes('drama'),
+    when: (t) =>
+      t.primaryGenre === 'drama' ||
+      (t.secondaryGenres || []).includes('drama') ||
+      t.tags.includes('drama'),
     fields: [
       { path: 'protagonist', key: 'basedOnRealPerson', label: 'Baseado em pessoa real' },
       { path: 'story', key: 'familyIssues', label: 'Problemas familiares' },
@@ -147,7 +172,8 @@ const NICHE_BLOCKS: NicheBlock[] = [
   {
     id: 'romance',
     title: 'Aprofundar · Romance',
-    when: (t) => t.tags.includes('romance'),
+    when: (t) =>
+      (t.secondaryGenres || []).includes('romance') || t.tags.includes('romance'),
     fields: [
       { path: 'story', key: 'coupleLeads', label: 'Casal como protagonistas' },
       { path: 'story', key: 'forbiddenLove', label: 'Romance proibido' },
@@ -162,7 +188,11 @@ const NICHE_BLOCKS: NicheBlock[] = [
   {
     id: 'western',
     title: 'Aprofundar · Faroeste',
-    when: (t) => t.tags.includes('western') || t.tags.includes('spaghetti_western'),
+    when: (t) =>
+      t.primaryGenre === 'western' ||
+      (t.secondaryGenres || []).includes('western') ||
+      t.tags.includes('western') ||
+      t.tags.includes('spaghetti_western'),
     fields: [
       { path: 'story', key: 'oldWest', label: 'Velho Oeste americano' },
       { path: 'protagonist', key: 'gunslinger', label: 'Pistoleiro' },
@@ -193,7 +223,11 @@ const NICHE_BLOCKS: NicheBlock[] = [
   {
     id: 'musical',
     title: 'Aprofundar · Musical',
-    when: (t) => t.tags.includes('musical') || t.production.animatedMusical === true,
+    when: (t) =>
+      t.primaryGenre === 'musical' ||
+      (t.secondaryGenres || []).includes('musical') ||
+      t.tags.includes('musical') ||
+      t.production.animatedMusical === true,
     fields: [
       { path: 'story', key: 'charactersSing', label: 'Personagens cantam' },
       { path: 'story', key: 'musicalNumbers', label: 'Números de dança' },
@@ -224,7 +258,8 @@ const NICHE_BLOCKS: NicheBlock[] = [
     id: 'family',
     title: 'Aprofundar · Infantil / família',
     // Só com tag Infantil — teen/child em terror NÃO abre este bloco
-    when: (t) => t.tags.includes('kids'),
+    when: (t) =>
+      (t.secondaryGenres || []).includes('kids') || t.tags.includes('kids'),
     fields: [
       { path: 'protagonist', key: 'child', label: 'Protagonista criança' },
       { path: 'story', key: 'familyLeads', label: 'Protagonizada por uma família' },
@@ -344,6 +379,18 @@ export function AdminWhoamiPanel() {
     [],
   )
   const [tagsMeta, setTagsMeta] = useState<{ id: string; label: string }[]>([])
+  const [mainGenresMeta, setMainGenresMeta] = useState<
+    { id: string; label: string }[]
+  >([])
+  const [secondaryOptsMeta, setSecondaryOptsMeta] = useState<
+    { id: string; label: string }[]
+  >([])
+  const [subgenresByPrimary, setSubgenresByPrimary] = useState<
+    Record<string, { id: string; label: string }[]>
+  >({})
+  const [subgenreNiches, setSubgenreNiches] = useState<
+    WhoamiSubgenreNicheMeta[]
+  >([])
   const [traits, setTraits] = useState<WhoamiTraits | null>(null)
   const [loadingDetail, setLoadingDetail] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -379,6 +426,10 @@ export function AdminWhoamiPanel() {
       setTraits(structuredClone(res.movie.traits))
       setStudiosMeta(res.meta.studios)
       setTagsMeta(res.meta.tags)
+      setMainGenresMeta(res.meta.mainGenres || [])
+      setSecondaryOptsMeta(res.meta.secondaryGenreOptions || res.meta.tags || [])
+      setSubgenresByPrimary(res.meta.subgenresByPrimary || {})
+      setSubgenreNiches(res.meta.subgenreNiches || [])
     } catch (err) {
       setSaveError((err as Error).message)
       setDetail(null)
@@ -412,10 +463,20 @@ export function AdminWhoamiPanel() {
 
   const openNicheIds = useMemo(() => {
     if (!traits) return new Set<string>()
-    return new Set(
+    const ids = new Set(
       NICHE_BLOCKS.filter((b) => b.when(traits)).map((b) => `niche_${b.id}`),
     )
+    for (const subId of traits.subgenres || []) {
+      ids.add(`niche_sg_${subId}`)
+    }
+    return ids
   }, [traits])
+
+  const activeSubgenreNiches = useMemo(() => {
+    if (!traits?.subgenres?.length) return []
+    const selected = new Set(traits.subgenres)
+    return subgenreNiches.filter((n) => selected.has(n.id))
+  }, [traits, subgenreNiches])
 
   const visiblePreview = useMemo(() => {
     if (!detail) return []
@@ -603,7 +664,7 @@ export function AdminWhoamiPanel() {
             </div>
 
             <ChipMulti
-              label="Estúdios"
+              label="Estúdios (animação + majors)"
               options={studiosMeta}
               selected={traits.studios}
               onToggle={(id) =>
@@ -619,19 +680,123 @@ export function AdminWhoamiPanel() {
                 })
               }
             />
+
+            <label className="flex flex-col gap-1 text-[11px]">
+              <span className="font-bold text-cinema-muted uppercase">
+                Gênero principal (1)
+              </span>
+              <select
+                value={traits.primaryGenre || ''}
+                onChange={(e) => {
+                  const next = e.target.value || null
+                  setTraits((p) => {
+                    if (!p) return p
+                    const allowed = new Set(
+                      (subgenresByPrimary[next || ''] || []).map((s) => s.id),
+                    )
+                    return {
+                      ...p,
+                      primaryGenre: next,
+                      subgenres: (p.subgenres || []).filter((s) =>
+                        allowed.has(s),
+                      ),
+                      secondaryGenres: (p.secondaryGenres || []).filter(
+                        (s) => s !== next,
+                      ),
+                    }
+                  })
+                }}
+                className="guess-input !min-h-0 py-2 text-sm"
+              >
+                <option value="">— escolha —</option>
+                {(mainGenresMeta.length ? mainGenresMeta : tagsMeta).map(
+                  (g) => (
+                    <option key={g.id} value={g.id}>
+                      {g.label}
+                    </option>
+                  ),
+                )}
+              </select>
+            </label>
+
             <ChipMulti
-              label="Tags / gêneros"
-              options={tagsMeta}
-              selected={traits.tags}
+              label="Subgêneros (do principal)"
+              options={
+                traits.primaryGenre
+                  ? subgenresByPrimary[traits.primaryGenre] || []
+                  : []
+              }
+              selected={traits.subgenres || []}
               onToggle={(id) =>
                 setTraits((p) => {
                   if (!p) return p
-                  const has = p.tags.includes(id)
+                  const cur = p.subgenres || []
+                  const has = cur.includes(id)
                   return {
                     ...p,
-                    tags: has
-                      ? p.tags.filter((s) => s !== id)
-                      : [...p.tags, id],
+                    subgenres: has
+                      ? cur.filter((s) => s !== id)
+                      : [...cur, id],
+                  }
+                })
+              }
+            />
+            {!traits.primaryGenre ? (
+              <p className="text-[11px] text-cinema-muted">
+                Escolha o gênero principal pra liberar subgêneros.
+              </p>
+            ) : null}
+
+            {activeSubgenreNiches.map((niche) => (
+              <div key={niche.id} className="flex flex-col gap-2">
+                <h3 className="font-display text-xl text-cinema-gold">
+                  Nicho · {niche.label}
+                </h3>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {niche.questions.map((q) => (
+                    <TriToggle
+                      key={`${niche.id}-${q.key}`}
+                      label={q.label}
+                      value={traits.subDeep?.[niche.id]?.[q.key] ?? null}
+                      onChange={(v) =>
+                        setTraits((p) => {
+                          if (!p) return p
+                          const bag = {
+                            ...(p.subDeep?.[niche.id] || {}),
+                            [q.key]: v,
+                          }
+                          if (v === null) delete bag[q.key]
+                          return {
+                            ...p,
+                            subDeep: {
+                              ...(p.subDeep || {}),
+                              [niche.id]: bag,
+                            },
+                          }
+                        })
+                      }
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+
+            <ChipMulti
+              label="Gêneros secundários"
+              options={secondaryOptsMeta.filter(
+                (g) => g.id !== traits.primaryGenre,
+              )}
+              selected={traits.secondaryGenres || []}
+              onToggle={(id) =>
+                setTraits((p) => {
+                  if (!p) return p
+                  const cur = p.secondaryGenres || []
+                  const has = cur.includes(id)
+                  return {
+                    ...p,
+                    secondaryGenres: has
+                      ? cur.filter((s) => s !== id)
+                      : [...cur, id],
                   }
                 })
               }

@@ -109,17 +109,22 @@ import { CAST_POINTS, scoreRound } from './scoring.js'
 import {
   BOOL_FIELDS,
   BOOL_PATHS,
+  buildWhoamiAskExtras,
   deleteAdminQuestion,
   EQ_PATHS,
   evaluateQuestion,
+  GENRE_ASK_BONUS,
   listAdminQuestions,
   mergeTraitsPatch,
   previewAllAnswers,
   publicAskBank,
+  publicGenreMeta,
+  publicSubgenreNicheMeta,
   publicTraitsForAdmin,
   RULE_TYPES,
   STUDIO_OPTIONS,
   TAG_OPTIONS,
+  meetsWhoamiPlayableThreshold,
   traitsCompleteness,
   traitsFromMovie,
   upsertAdminCategory,
@@ -1001,31 +1006,47 @@ async function getWhoamiPuzzleByDate(dateStr) {
   return rows[0] || null
 }
 
+/** Pool whoami com apuração ≥ WHOAMI_MIN_COMPLETENESS_PCT (filtro temporário). */
+async function listWhoamiPlayableIds() {
+  const { rows } = await query(
+    `SELECT id::text AS id, cast_json FROM movies
+     WHERE cast_json IS NOT NULL
+       AND cast_json != '{}'::jsonb
+       AND year IS NOT NULL
+       AND ${whoamiPoolSql()}`,
+  )
+  return rows
+    .filter((r) => meetsWhoamiPlayableThreshold(r))
+    .map((r) => r.id)
+}
+
 async function ensureWhoamiDaily(dateStr) {
   let puzzle = await getWhoamiPuzzleByDate(dateStr)
-  if (puzzle) return ensureWhoamiTraits(puzzle)
+  if (puzzle) {
+    puzzle = await ensureWhoamiTraits(puzzle)
+    if (meetsWhoamiPlayableThreshold(puzzle)) return puzzle
+  }
 
   const movieId = await drawWithoutReplacement({
     mode: 'whoami',
     dateStr,
-    listEligible: async () => {
-      const { rows } = await query(
-        `SELECT id::text AS id FROM movies
-         WHERE cast_json IS NOT NULL
-           AND cast_json != '{}'::jsonb
-           AND year IS NOT NULL
-           AND ${whoamiPoolSql()}`,
-      )
-      return rows.map((r) => r.id)
-    },
+    listEligible: listWhoamiPlayableIds,
   })
   if (!movieId) return null
-  await query(
-    `INSERT INTO whoami_daily (puzzle_date, movie_id)
-     VALUES ($1::date, $2::uuid)
-     ON CONFLICT (puzzle_date) DO NOTHING`,
-    [dateStr, movieId],
-  )
+
+  if (puzzle) {
+    await query(
+      `UPDATE whoami_daily SET movie_id = $2::uuid WHERE puzzle_date = $1::date`,
+      [dateStr, movieId],
+    )
+  } else {
+    await query(
+      `INSERT INTO whoami_daily (puzzle_date, movie_id)
+       VALUES ($1::date, $2::uuid)
+       ON CONFLICT (puzzle_date) DO NOTHING`,
+      [dateStr, movieId],
+    )
+  }
   puzzle = await getWhoamiPuzzleByDate(dateStr)
   return ensureWhoamiTraits(puzzle)
 }
@@ -1580,34 +1601,22 @@ app.get('/api/whoami/next', async (req, res) => {
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean)
-    const params = []
-    let where = `cast_json IS NOT NULL
-      AND cast_json != '{}'::jsonb
-      AND year IS NOT NULL
-      AND ${whoamiPoolSql()}`
-    if (exclude.length) {
-      params.push(exclude)
-      where += ` AND NOT (id::text = ANY($${params.length}::text[]))`
+    const playable = await listWhoamiPlayableIds()
+    const excludeSet = new Set(exclude)
+    let ids = playable.filter((id) => !excludeSet.has(id))
+    if (!ids.length) ids = playable
+    if (!ids.length) {
+      res.status(404).json({ error: 'Sem filmes' })
+      return
     }
-    let { rows } = await query(
+    const pick = ids[Math.floor(Math.random() * ids.length)]
+    const { rows } = await query(
       `SELECT id::text AS puzzle_key, id AS movie_id,
               title, title_pt, aliases, poster_path, attribution, year,
               director, cast_json, source_url
-       FROM movies WHERE ${where}
-       ORDER BY random() LIMIT 1`,
-      params,
+       FROM movies WHERE id::text = $1`,
+      [pick],
     )
-    if (!rows[0] && exclude.length) {
-      ;({ rows } = await query(
-        `SELECT id::text AS puzzle_key, id AS movie_id,
-                title, title_pt, aliases, poster_path, attribution, year,
-                director, cast_json, source_url
-         FROM movies
-         WHERE cast_json IS NOT NULL AND year IS NOT NULL
-           AND ${whoamiPoolSql()}
-         ORDER BY random() LIMIT 1`,
-      ))
-    }
     if (!rows[0]) {
       res.status(404).json({ error: 'Sem filmes' })
       return
@@ -1624,13 +1633,15 @@ app.post('/api/whoami/ask', async (req, res) => {
     const puzzleId = String(req.body?.puzzleId || '')
     const questionId = String(req.body?.questionId || '')
     const asksUsed = Math.max(0, Number(req.body?.asksUsed) || 0)
+    const asksBonus = Math.max(0, Number(req.body?.asksBonus) || 0)
+    const maxAsks = WHOAMI_MAX_ASKS + asksBonus
     if (!puzzleId || !questionId) {
       res.status(400).json({ error: 'puzzleId e questionId obrigatórios' })
       return
     }
-    if (asksUsed >= WHOAMI_MAX_ASKS) {
+    if (asksUsed >= maxAsks) {
       res.status(400).json({
-        error: `Orçamento esgotado · máx. ${WHOAMI_MAX_ASKS} perguntas`,
+        error: `Orçamento esgotado · máx. ${maxAsks} perguntas`,
       })
       return
     }
@@ -1640,16 +1651,37 @@ app.post('/api/whoami/ask', async (req, res) => {
       return
     }
     const enriched = await ensureWhoamiTraits(puzzle)
+    const traits = traitsFromMovie(enriched)
     const result = await evaluateQuestion(enriched, questionId)
     if (!result.text) {
       res.status(400).json({ error: 'Pergunta inválida' })
       return
     }
+    const extras = buildWhoamiAskExtras(traits, questionId, result.answer)
+    const nextBonus = asksBonus + (extras.askBonus || 0)
+    const nextMax = WHOAMI_MAX_ASKS + nextBonus
+    const nextUsed = asksUsed + 1
+    let answerLabel = result.answerLabel
+    if (extras.answerDetail) {
+      answerLabel = `${answerLabel} · ${extras.answerDetail}`
+    } else if (extras.genreDiscovery) {
+      const g = extras.genreDiscovery
+      if (g.kind === 'genre') {
+        answerLabel = `${answerLabel} · ${g.roleLabel} · ${g.found}/${g.total}`
+      } else if (g.kind === 'subgenre') {
+        answerLabel = `${answerLabel} · subgênero`
+      }
+    }
     res.json({
       ...result,
-      asksUsed: asksUsed + 1,
-      asksLeft: Math.max(0, WHOAMI_MAX_ASKS - (asksUsed + 1)),
-      maxAsks: WHOAMI_MAX_ASKS,
+      answerLabel,
+      asksUsed: nextUsed,
+      asksLeft: Math.max(0, nextMax - nextUsed),
+      maxAsks: nextMax,
+      asksBonus: nextBonus,
+      askBonus: extras.askBonus || 0,
+      genreDiscovery: extras.genreDiscovery,
+      genreAskBonusUnit: GENRE_ASK_BONUS,
     })
   } catch (err) {
     res.status(500).json({ error: String(err.message) })
@@ -3022,10 +3054,13 @@ app.get('/api/admin/clips', authAdminRequired, async (req, res) => {
 /** ——— Admin Quem sou eu (traits + perguntas) ——— */
 app.get('/api/admin/whoami/meta', authAdminRequired, async (_req, res) => {
   try {
+    const genreMeta = publicGenreMeta()
     res.json({
       categories: WHOAMI_CATEGORIES,
       studios: STUDIO_OPTIONS,
       tags: TAG_OPTIONS,
+      ...genreMeta,
+      subgenreNiches: publicSubgenreNicheMeta(),
       ruleTypes: RULE_TYPES,
       boolFields: BOOL_FIELDS,
       boolPaths: BOOL_PATHS,
@@ -3174,6 +3209,8 @@ app.get('/api/admin/whoami/movies/:id', authAdminRequired, async (req, res) => {
         categories: WHOAMI_CATEGORIES,
         studios: STUDIO_OPTIONS,
         tags: TAG_OPTIONS,
+        ...publicGenreMeta(),
+        subgenreNiches: publicSubgenreNicheMeta(),
       },
     })
   } catch (err) {

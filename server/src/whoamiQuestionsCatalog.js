@@ -1,15 +1,32 @@
 /**
- * Quem Sou Eu — catálogo v2
- * - 50 perguntas gerais (sempre disponíveis)
- * - nichos liberados só após SIM na pergunta-pai (unlock.any)
- * Nível 3 (investigação cruzada) fica pra depois.
+ * Quem Sou Eu — catálogo v3
+ * - gerais + gênero principal/secundário
+ * - subgêneros liberados após SIM no gênero (e o jogo só destaca se for o principal)
+ * - nichos liberados após SIM na pergunta-pai (reuso v2)
  */
+
+import {
+  MAIN_GENRES,
+  SUBGENRES_BY_PRIMARY,
+  genreQuestionId,
+  subgenreQuestionId,
+} from './whoamiGenreCatalog.js'
+import {
+  buildSubgenreNicheCategories,
+  buildSubgenreNicheQuestions,
+} from './whoamiSubgenreNiches.js'
 
 function unlockYes(...questionIds) {
   return {
     any: questionIds.map((questionId) => ({ questionId, answer: 'yes' })),
   }
 }
+
+const SUBGENRE_CATEGORIES = MAIN_GENRES.map((g, i) => ({
+  id: `subgenre_${g.id}`,
+  label: `Subgênero · ${g.label}`,
+  sort_order: 70 + i,
+}))
 
 export const WHOAMI_CATEGORIES_V2 = [
   { id: 'identity', label: 'Identidade', sort_order: 10 },
@@ -18,13 +35,14 @@ export const WHOAMI_CATEGORIES_V2 = [
   { id: 'characters', label: 'Personagens', sort_order: 40 },
   { id: 'story', label: 'História', sort_order: 50 },
   { id: 'production', label: 'Curiosidades', sort_order: 60 },
+  ...SUBGENRE_CATEGORIES,
   { id: 'niche_animation', label: 'Aprofundar · Animação', sort_order: 110 },
   { id: 'niche_horror', label: 'Aprofundar · Terror', sort_order: 120 },
   { id: 'niche_scifi', label: 'Aprofundar · Ficção científica', sort_order: 130 },
   { id: 'niche_action', label: 'Aprofundar · Ação', sort_order: 140 },
   { id: 'niche_comedy', label: 'Aprofundar · Comédia', sort_order: 150 },
   { id: 'niche_fantasy', label: 'Aprofundar · Fantasia e aventura', sort_order: 160 },
-  { id: 'niche_thriller', label: 'Aprofundar · Suspense', sort_order: 170 },
+  { id: 'niche_thriller', label: 'Aprofundar · Thriller', sort_order: 170 },
   { id: 'niche_drama', label: 'Aprofundar · Drama', sort_order: 180 },
   { id: 'niche_romance', label: 'Aprofundar · Romance', sort_order: 190 },
   { id: 'niche_western', label: 'Aprofundar · Faroeste', sort_order: 200 },
@@ -32,6 +50,7 @@ export const WHOAMI_CATEGORIES_V2 = [
   { id: 'niche_musical', label: 'Aprofundar · Musical', sort_order: 220 },
   { id: 'niche_documentary', label: 'Aprofundar · Documentário', sort_order: 230 },
   { id: 'niche_family', label: 'Aprofundar · Infantil e família', sort_order: 240 },
+  ...buildSubgenreNicheCategories(300),
 ]
 
 /** 50 gerais */
@@ -56,18 +75,22 @@ const GENERAL = [
   { id: 'from_usa', category_id: 'era', text: 'Sou uma produção americana?', sort_order: 70, rule: { type: 'region', aliases: ['eua', 'usa', 'us', 'united states', 'estados unidos'] } },
   { id: 'from_japan', category_id: 'era', text: 'Sou uma produção japonesa?', sort_order: 80, rule: { type: 'region', aliases: ['japão', 'japan', 'jp', 'japonesa'] } },
 
-  // Gênero 17–26
-  { id: 'tag_comedy', category_id: 'genre', text: 'Sou uma comédia?', sort_order: 10, rule: { type: 'tag', value: 'comedy' } },
-  { id: 'tag_horror', category_id: 'genre', text: 'Sou um filme de terror?', sort_order: 20, rule: { type: 'tag', value: 'horror' } },
-  { id: 'tag_drama', category_id: 'genre', text: 'Sou um drama?', sort_order: 30, rule: { type: 'tag', value: 'drama' } },
-  { id: 'tag_action', category_id: 'genre', text: 'Sou um filme de ação?', sort_order: 40, rule: { type: 'tag', value: 'action' } },
-  { id: 'tag_adventure', category_id: 'genre', text: 'Sou uma aventura?', sort_order: 50, rule: { type: 'tag', value: 'adventure' } },
-  { id: 'tag_thriller', category_id: 'genre', text: 'Sou um suspense ou thriller?', sort_order: 60, rule: { type: 'tag', value: 'thriller' } },
-  { id: 'tag_fantasy', category_id: 'genre', text: 'Sou uma fantasia?', sort_order: 70, rule: { type: 'tag', value: 'fantasy' } },
-  { id: 'tag_scifi', category_id: 'genre', text: 'Sou uma ficção científica?', sort_order: 80, rule: { type: 'tag', value: 'scifi' } },
-  { id: 'tag_romance', category_id: 'genre', text: 'Sou um romance?', sort_order: 90, rule: { type: 'tag', value: 'romance' } },
-  { id: 'tag_western', category_id: 'genre', text: 'Sou um faroeste?', sort_order: 100, rule: { type: 'tag', value: 'western' } },
-  { id: 'tag_kids', category_id: 'genre', text: 'Sou um filme voltado ao público infantil ou familiar?', sort_order: 110, rule: { type: 'tag', value: 'kids' } },
+  // Gêneros principais + secundários possíveis
+  { id: 'tag_action', category_id: 'genre', text: 'Sou um filme de ação?', sort_order: 10, rule: { type: 'genre_film', value: 'action' } },
+  { id: 'tag_comedy', category_id: 'genre', text: 'Sou uma comédia?', sort_order: 20, rule: { type: 'genre_film', value: 'comedy' } },
+  { id: 'tag_drama', category_id: 'genre', text: 'Sou um drama?', sort_order: 30, rule: { type: 'genre_film', value: 'drama' } },
+  { id: 'tag_fantasy', category_id: 'genre', text: 'Sou uma fantasia?', sort_order: 40, rule: { type: 'genre_film', value: 'fantasy' } },
+  { id: 'tag_scifi', category_id: 'genre', text: 'Sou uma ficção científica?', sort_order: 50, rule: { type: 'genre_film', value: 'scifi' } },
+  { id: 'tag_musical', category_id: 'genre', text: 'Sou um musical?', sort_order: 60, rule: { type: 'genre_film', value: 'musical' } },
+  { id: 'tag_horror', category_id: 'genre', text: 'Sou um filme de terror?', sort_order: 70, rule: { type: 'genre_film', value: 'horror' } },
+  { id: 'tag_thriller', category_id: 'genre', text: 'Sou um thriller?', sort_order: 80, rule: { type: 'genre_film', value: 'thriller' } },
+  { id: 'tag_western', category_id: 'genre', text: 'Sou um faroeste?', sort_order: 90, rule: { type: 'genre_film', value: 'western' } },
+  { id: 'tag_noir', category_id: 'genre', text: 'Sou um film noir?', sort_order: 100, rule: { type: 'genre_film', value: 'noir' } },
+  { id: 'tag_adventure', category_id: 'genre', text: 'Sou uma aventura?', sort_order: 110, rule: { type: 'genre_film', value: 'adventure' } },
+  { id: 'tag_romance', category_id: 'genre', text: 'Sou um romance?', sort_order: 120, rule: { type: 'genre_film', value: 'romance' } },
+  { id: 'tag_war', category_id: 'genre', text: 'Sou um filme de guerra?', sort_order: 130, rule: { type: 'genre_film', value: 'war' } },
+  { id: 'tag_documentary', category_id: 'genre', text: 'Sou um documentário?', sort_order: 140, rule: { type: 'genre_film', value: 'documentary' } },
+  { id: 'tag_kids', category_id: 'genre', text: 'Sou um filme voltado ao público infantil ou familiar?', sort_order: 150, rule: { type: 'genre_film', value: 'kids' } },
 
   // Personagens 27–36
   { id: 'prot_male', category_id: 'characters', text: 'Meu protagonista é homem?', sort_order: 10, rule: { type: 'bool_path', path: 'protagonist.male' } },
@@ -298,8 +321,33 @@ const NICHE_FAMILY = niche(
   ],
 )
 
+function buildSubgenreQuestions() {
+  const out = []
+  for (const g of MAIN_GENRES) {
+    const list = SUBGENRES_BY_PRIMARY[g.id] || []
+    const parentQ = genreQuestionId(g.id)
+    list.forEach((sub, i) => {
+      out.push({
+        id: subgenreQuestionId(sub.id),
+        category_id: `subgenre_${g.id}`,
+        text: `Meu subgênero é ${sub.label}?`,
+        sort_order: (i + 1) * 10,
+        rule: { type: 'subgenre', value: sub.id },
+        unlock: unlockYes(parentQ),
+        tier: 'subgenre',
+      })
+    })
+  }
+  return out
+}
+
+const SUBGENRE_QUESTIONS = buildSubgenreQuestions()
+
+const SUBGENRE_NICHE_QUESTIONS = buildSubgenreNicheQuestions(unlockYes)
+
 export const WHOAMI_QUESTIONS_V2 = [
   ...GENERAL,
+  ...SUBGENRE_QUESTIONS,
   ...NICHE_ANIMATION,
   ...NICHE_HORROR,
   ...NICHE_SCIFI,
@@ -314,6 +362,7 @@ export const WHOAMI_QUESTIONS_V2 = [
   ...NICHE_MUSICAL,
   ...NICHE_DOC,
   ...NICHE_FAMILY,
+  ...SUBGENRE_NICHE_QUESTIONS,
 ]
 
 /** Resposta do histórico libera a pergunta? */

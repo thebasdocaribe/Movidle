@@ -10,8 +10,26 @@ import {
   WHOAMI_QUESTIONS_V2,
   isWhoamiQuestionUnlocked,
 } from './whoamiQuestionsCatalog.js'
+import {
+  GENRE_ASK_BONUS,
+  STUDIO_OPTIONS,
+  allGenreIdsOnFilm,
+  genreRoleForId,
+  labelForGenre,
+  labelForSubgenre,
+  normalizeGenreTraits,
+  parentOfSubgenre,
+  publicGenreMeta,
+} from './whoamiGenreCatalog.js'
+import { publicSubgenreNicheMeta } from './whoamiSubgenreNiches.js'
 
 export { isWhoamiQuestionUnlocked }
+export {
+  GENRE_ASK_BONUS,
+  STUDIO_OPTIONS,
+  publicGenreMeta,
+  publicSubgenreNicheMeta,
+}
 
 export const ANSWER_LABEL = {
   yes: 'SIM',
@@ -44,6 +62,9 @@ export const RULE_TYPES = [
   { id: 'format', label: 'Formato (animação / live-action)', needs: 'format' },
   { id: 'studio', label: 'Estúdio', needs: 'studio' },
   { id: 'tag', label: 'Tag / gênero', needs: 'tag' },
+  { id: 'genre_film', label: 'Gênero do filme (principal/secundário)', needs: 'tag' },
+  { id: 'subgenre', label: 'Subgênero', needs: 'tag' },
+  { id: 'subDeep', label: 'Flag de nicho de subgênero', needs: 'path' },
   { id: 'genres_all', label: 'Todos os gêneros TMDB', needs: 'tagList' },
   { id: 'bool', label: 'Campo sim/não do filme', needs: 'boolField' },
   { id: 'bool_path', label: 'Campo aninhado sim/não', needs: 'path' },
@@ -321,9 +342,7 @@ export function traitsFromMovie(movie) {
   const studios = Array.isArray(t.studios)
     ? t.studios.map((s) => String(s).toLowerCase())
     : []
-  const tags = Array.isArray(t.tags)
-    ? t.tags.map((s) => String(s).toLowerCase())
-    : []
+  const genreNorm = normalizeGenreTraits(t)
 
   const year = movie?.year != null ? Number(movie.year) : null
   const runtime =
@@ -372,7 +391,10 @@ export function traitsFromMovie(movie) {
     basedOnTrueEvents: boolOrNull(t.basedOnTrueEvents),
     classic: boolOrNull(t.classic),
     independent: boolOrNull(t.independent),
-    tags,
+    primaryGenre: genreNorm.primaryGenre,
+    subgenres: genreNorm.subgenres,
+    secondaryGenres: genreNorm.secondaryGenres,
+    tags: genreNorm.tags,
     protagonist: {
       ...Object.fromEntries(
         Object.keys(emptyProtagonist())
@@ -397,7 +419,24 @@ export function traitsFromMovie(movie) {
     production: Object.fromEntries(
       Object.keys(emptyProduction()).map((k) => [k, boolOrNull(production[k])]),
     ),
+    subDeep: normalizeSubDeep(t.subDeep),
   }
+}
+
+/** { [subgenreId]: { [key]: bool|null } } — só chaves com valor tri. */
+function normalizeSubDeep(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {}
+  const out = {}
+  for (const [subId, bag] of Object.entries(raw)) {
+    if (!bag || typeof bag !== 'object' || Array.isArray(bag)) continue
+    const next = {}
+    for (const [key, val] of Object.entries(bag)) {
+      const b = boolOrNull(val)
+      if (b !== null) next[key] = b
+    }
+    if (Object.keys(next).length) out[String(subId).toLowerCase()] = next
+  }
+  return out
 }
 
 function getPath(obj, path) {
@@ -452,14 +491,43 @@ export function evaluateRule(traits, rule) {
     return traits.studios.includes(id) ? 'yes' : 'no'
   }
 
-  if (type === 'tag') {
+  if (type === 'tag' || type === 'genre_film') {
     const tag = String(rule.value || '').toLowerCase()
-    if (traits.tags.includes(tag)) return 'yes'
+    const curated = allGenreIdsOnFilm(traits)
+    const hasCuratedStructure =
+      Boolean(traits.primaryGenre) ||
+      (traits.secondaryGenres || []).length > 0 ||
+      (traits.tags || []).length > 0
+
+    if (curated.includes(tag) || (traits.tags || []).includes(tag)) return 'yes'
+
+    // Com curadoria de gênero: não inventa SIM via TMDB (evita nicho oco).
+    if (traits.primaryGenre) {
+      return curated.length || traits.tags.length ? 'no' : 'unknown'
+    }
+
+    // Legado sem primaryGenre: TMDB ainda ajuda.
     const gid = TMDB_GENRE[tag]
     if (gid != null && traits.genres.includes(gid)) return 'yes'
-    if (!traits.tags.length && !traits.genres.length) return 'unknown'
-    if (traits.tags.length || traits.genres.length) return 'no'
+    if (!hasCuratedStructure && !traits.genres.length) return 'unknown'
+    if (hasCuratedStructure || traits.genres.length) return 'no'
     return 'unknown'
+  }
+
+  if (type === 'subgenre') {
+    const id = String(rule.value || '').toLowerCase()
+    const list = traits.subgenres || []
+    if (!traits.primaryGenre && !list.length) return 'unknown'
+    return list.includes(id) ? 'yes' : 'no'
+  }
+
+  if (type === 'subDeep') {
+    const sub = String(rule.subgenre || '').toLowerCase()
+    const key = String(rule.key || '')
+    if (!sub || !key) return 'unknown'
+    const bag = traits.subDeep?.[sub]
+    if (!bag || !(key in bag)) return 'unknown'
+    return fromBool(bag[key])
   }
 
   if (type === 'bool') {
@@ -763,6 +831,9 @@ export function whoamiPoints({ won, asksUsed, wrongGuesses, durationSec = 0 }) {
 export const TRAIT_FIELD_PATHS = [
   'format',
   'studios',
+  'primaryGenre',
+  'subgenres',
+  'secondaryGenres',
   'basedOnBook',
   'franchise',
   'basedOnTrueEvents',
@@ -832,6 +903,13 @@ export function traitsCompleteness(movie) {
   }
 }
 
+/** Por enquanto: diário/endless só com traits bem curados. Subir ou zerar depois. */
+export const WHOAMI_MIN_COMPLETENESS_PCT = 80
+
+export function meetsWhoamiPlayableThreshold(movie) {
+  return traitsCompleteness(movie).pct >= WHOAMI_MIN_COMPLETENESS_PCT
+}
+
 export function mergeTraitsPatch(existingCastJson, patch) {
   const base =
     existingCastJson && typeof existingCastJson === 'object' && !Array.isArray(existingCastJson)
@@ -862,9 +940,30 @@ export function mergeTraitsPatch(existingCastJson, patch) {
   if ('studios' in patch && Array.isArray(patch.studios)) {
     next.studios = patch.studios.map((s) => String(s).toLowerCase())
   }
+  if ('primaryGenre' in patch) {
+    next.primaryGenre =
+      patch.primaryGenre == null || patch.primaryGenre === ''
+        ? null
+        : String(patch.primaryGenre).toLowerCase()
+  }
+  if ('subgenres' in patch && Array.isArray(patch.subgenres)) {
+    next.subgenres = patch.subgenres.map((s) => String(s).toLowerCase())
+  }
+  if ('secondaryGenres' in patch && Array.isArray(patch.secondaryGenres)) {
+    next.secondaryGenres = patch.secondaryGenres.map((s) =>
+      String(s).toLowerCase(),
+    )
+  }
   if ('tags' in patch && Array.isArray(patch.tags)) {
     next.tags = patch.tags.map((s) => String(s).toLowerCase())
   }
+
+  // Sempre normaliza gênero na gravação (preserva tags legadas + deriva novas)
+  const normalized = normalizeGenreTraits(next)
+  next.primaryGenre = normalized.primaryGenre
+  next.subgenres = normalized.subgenres
+  next.secondaryGenres = normalized.secondaryGenres
+  next.tags = normalized.tags
   for (const key of [
     'basedOnBook',
     'isAdaptation',
@@ -922,6 +1021,24 @@ export function mergeTraitsPatch(existingCastJson, patch) {
     }
     next.production = production
   }
+  if ('subDeep' in patch && patch.subDeep && typeof patch.subDeep === 'object') {
+    const merged = {
+      ...normalizeSubDeep(prev.subDeep),
+    }
+    for (const [subId, bag] of Object.entries(patch.subDeep)) {
+      const sid = String(subId).toLowerCase()
+      if (!bag || typeof bag !== 'object' || Array.isArray(bag)) continue
+      const cur = { ...(merged[sid] || {}) }
+      for (const [key, val] of Object.entries(bag)) {
+        const b = boolOrNull(val)
+        if (b === null) delete cur[key]
+        else cur[key] = b
+      }
+      if (Object.keys(cur).length) merged[sid] = cur
+      else delete merged[sid]
+    }
+    next.subDeep = merged
+  }
 
   base._traits = next
   return base
@@ -942,44 +1059,84 @@ export function publicTraitsForAdmin(movie) {
     basedOnTrueEvents: t.basedOnTrueEvents,
     classic: t.classic,
     independent: t.independent,
+    primaryGenre: t.primaryGenre,
+    subgenres: t.subgenres,
+    secondaryGenres: t.secondaryGenres,
     tags: t.tags,
     protagonist: t.protagonist,
     antagonist: t.antagonist,
     story: t.story,
     production: t.production,
+    subDeep: t.subDeep || {},
   }
 }
 
-export const STUDIO_OPTIONS = [
-  { id: 'disney', label: 'Disney' },
-  { id: 'pixar', label: 'Pixar' },
-  { id: 'dreamworks', label: 'DreamWorks' },
-  { id: 'illumination', label: 'Illumination' },
-  { id: 'sony', label: 'Sony' },
-  { id: 'ghibli', label: 'Ghibli' },
-]
+/** Compat: admin antigo ainda importa TAG_OPTIONS. */
+export const TAG_OPTIONS = publicGenreMeta().tags
 
-export const TAG_OPTIONS = [
-  { id: 'comedy', label: 'Comédia' },
-  { id: 'horror', label: 'Terror' },
-  { id: 'action', label: 'Ação' },
-  { id: 'adventure', label: 'Aventura' },
-  { id: 'fantasy', label: 'Fantasia' },
-  { id: 'parody', label: 'Paródia' },
-  { id: 'musical', label: 'Musical' },
-  { id: 'kids', label: 'Infantil' },
-  { id: 'scifi', label: 'Ficção científica' },
-  { id: 'drama', label: 'Drama' },
-  { id: 'romance', label: 'Romance' },
-  { id: 'thriller', label: 'Suspense' },
-  { id: 'psychological_thriller', label: 'Thriller psicológico' },
-  { id: 'crime', label: 'Policial / crime' },
-  { id: 'war', label: 'Guerra' },
-  { id: 'western', label: 'Faroeste' },
-  { id: 'spaghetti_western', label: 'Faroeste spaghetti' },
-  { id: 'slasher', label: 'Slasher' },
-  { id: 'documentary', label: 'Documentário' },
-]
+/**
+ * Extra de resposta quando a pergunta acerta gênero/subgênero/Hollywood.
+ * Usado no /api/whoami/ask.
+ */
+export function buildWhoamiAskExtras(traits, questionId, answer) {
+  const extras = {
+    askBonus: 0,
+    genreDiscovery: null,
+    answerDetail: null,
+  }
+  if (answer !== 'yes') return extras
+
+  const qid = String(questionId || '')
+
+  if (qid === 'from_hollywood' || qid === 'from_usa') {
+    const studioLabels = (traits.studios || [])
+      .map((id) => STUDIO_OPTIONS.find((s) => s.id === id)?.label || id)
+      .filter(Boolean)
+    if (studioLabels.length) {
+      extras.answerDetail = studioLabels.join(' · ')
+    }
+    return extras
+  }
+
+  if (qid.startsWith('tag_')) {
+    const genreId = qid.slice(4)
+    const role = genreRoleForId(traits, genreId)
+    if (!role) return extras
+    const all = allGenreIdsOnFilm(traits)
+    const foundIndex = all.indexOf(genreId)
+    extras.askBonus = GENRE_ASK_BONUS
+    extras.genreDiscovery = {
+      kind: 'genre',
+      genreId,
+      label: labelForGenre(genreId),
+      role,
+      roleLabel: role === 'primary' ? 'principal' : 'secundário',
+      found: foundIndex >= 0 ? foundIndex + 1 : 1,
+      total: Math.max(1, all.length),
+      unlockSubgenres: role === 'primary',
+    }
+    return extras
+  }
+
+  if (qid.startsWith('sub_')) {
+    const subId = qid.slice(4)
+    if (!(traits.subgenres || []).includes(subId)) return extras
+    extras.askBonus = GENRE_ASK_BONUS
+    extras.genreDiscovery = {
+      kind: 'subgenre',
+      subgenreId: subId,
+      label: labelForSubgenre(subId),
+      parent: parentOfSubgenre(subId),
+      role: 'subgenre',
+      roleLabel: 'subgênero',
+      found: 1,
+      total: Math.max(1, (traits.subgenres || []).length),
+      unlockSubgenres: false,
+    }
+  }
+
+  return extras
+}
 
 /** Orçamento do modo difícil: investiga com limite, depois tem que chutar. */
 export const WHOAMI_MAX_ASKS = 20

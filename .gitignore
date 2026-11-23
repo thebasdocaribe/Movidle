@@ -5,6 +5,7 @@ dist/
 web/dist/
 .env
 server/.env
+server/data/
 *.log
 .DS_Store
 .Railway/

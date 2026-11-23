@@ -192,13 +192,45 @@ function formatElapsed(sec: number) {
 }
 
 function categoryMeta(id: string, fallbackLabel: string) {
-  return (
-    CATEGORY_META[id] || {
+  if (CATEGORY_META[id]) return CATEGORY_META[id]
+  if (id.startsWith('subgenre_')) {
+    return {
+      title: fallbackLabel.replace(/^Subgênero\s*·\s*/i, 'Subgênero · '),
+      blurb: 'Afinar o subgênero…',
+      Icon: IconStar,
+    }
+  }
+  if (id.startsWith('niche_')) {
+    return {
       title: fallbackLabel,
-      blurb: 'Perguntas desta categoria',
+      blurb: 'Perguntas de aprofundamento…',
       Icon: IconSearch,
     }
-  )
+  }
+  return {
+    title: fallbackLabel,
+    blurb: 'Perguntas desta categoria',
+    Icon: IconSearch,
+  }
+}
+
+function playWhoamiUnlockSound() {
+  try {
+    const audio = new Audio('/sfx/whoami-unlock.mp3')
+    audio.volume = 0.75
+    void audio.play().catch(() => {
+      /* autoplay / gesture */
+    })
+  } catch {
+    /* ignore */
+  }
+}
+
+type UnlockNotice = {
+  key: string
+  titles: string[]
+  categoryIds: string[]
+  askBonus: number
 }
 
 export function WhoAmIScreen({
@@ -224,6 +256,18 @@ export function WhoAmIScreen({
   const [categoryId, setCategoryId] = useState<string | null>(null)
   const [history, setHistory] = useState<WhoamiHistoryItem[]>([])
   const [asksUsed, setAsksUsed] = useState(0)
+  const [asksBonus, setAsksBonus] = useState(0)
+  const [genreProgress, setGenreProgress] = useState<{
+    found: number
+    total: number
+  } | null>(null)
+  const [unlockedPrimaryGenres, setUnlockedPrimaryGenres] = useState<
+    Set<string>
+  >(() => new Set())
+  const [freshCategoryIds, setFreshCategoryIds] = useState<Set<string>>(
+    () => new Set(),
+  )
+  const [unlockNotice, setUnlockNotice] = useState<UnlockNotice | null>(null)
   const [wrong, setWrong] = useState(0)
   const [guess, setGuess] = useState('')
   const [busy, setBusy] = useState(false)
@@ -249,7 +293,7 @@ export function WhoAmIScreen({
   const startedAt = useRef<number>(Date.now())
 
   const prog = modeProgress(progress, 'whoami')
-  const maxAsks = puzzle?.maxAsks ?? 20
+  const maxAsks = (puzzle?.maxAsks ?? 20) + asksBonus
   const maxWrong = puzzle?.maxWrong ?? 5
   const asksLeft = Math.max(0, maxAsks - asksUsed)
   const wrongLeft = Math.max(0, maxWrong - wrong)
@@ -274,15 +318,19 @@ export function WhoAmIScreen({
   }, [puzzle, categoryId, answerById])
   const visibleCategories = useMemo(() => {
     if (!puzzle) return []
-    return categories.filter((c) =>
-      puzzle.askBank.questions.some(
+    return categories.filter((c) => {
+      if (c.id.startsWith('subgenre_')) {
+        const parent = c.id.slice('subgenre_'.length)
+        if (!unlockedPrimaryGenres.has(parent)) return false
+      }
+      return puzzle.askBank.questions.some(
         (q) =>
           q.category === c.id &&
           !askedIds.has(q.id) &&
           isQuestionUnlocked(q, answerById),
-      ),
-    )
-  }, [puzzle, categories, askedIds, answerById])
+      )
+    })
+  }, [puzzle, categories, askedIds, answerById, unlockedPrimaryGenres])
 
   function durationSec() {
     return Math.max(0, Math.floor((Date.now() - startedAt.current) / 1000))
@@ -298,6 +346,11 @@ export function WhoAmIScreen({
       setPuzzle(data)
       setHistory([])
       setAsksUsed(0)
+      setAsksBonus(0)
+      setGenreProgress(null)
+      setUnlockedPrimaryGenres(new Set())
+      setFreshCategoryIds(new Set())
+      setUnlockNotice(null)
       setWrong(0)
       setGuess('')
       setEnded(false)
@@ -365,6 +418,63 @@ export function WhoAmIScreen({
     }, 200)
   }
 
+  function listVisibleCategoryIds(
+    answerMap: Map<string, WhoamiAnswer>,
+    usedIds: Set<string>,
+    primaryUnlocked: Set<string>,
+  ) {
+    if (!puzzle) return [] as string[]
+    return categories
+      .filter((c) => {
+        if (c.id.startsWith('subgenre_')) {
+          const parent = c.id.slice('subgenre_'.length)
+          if (!primaryUnlocked.has(parent)) return false
+        }
+        return puzzle.askBank.questions.some(
+          (q) =>
+            q.category === c.id &&
+            !usedIds.has(q.id) &&
+            isQuestionUnlocked(q, answerMap),
+        )
+      })
+      .map((c) => c.id)
+  }
+
+  function announceUnlocks(
+    newlyIds: string[],
+    askBonus: number,
+    hintExtra: string | null,
+  ) {
+    if (!newlyIds.length) {
+      if (hintExtra) setHint(hintExtra)
+      return
+    }
+    const titles = newlyIds.map((id) => {
+      const cat = categories.find((c) => c.id === id)
+      return categoryMeta(id, cat?.label || id).title
+    })
+    setFreshCategoryIds(new Set(newlyIds))
+    setUnlockNotice({
+      key: `${Date.now()}`,
+      titles,
+      categoryIds: newlyIds,
+      askBonus,
+    })
+    playWhoamiUnlockSound()
+    const bonusBit = askBonus ? ` · +${askBonus} perguntas` : ''
+    setHint(
+      (hintExtra ? `${hintExtra} · ` : '') +
+        `Nova categoria: ${titles.join(' · ')}${bonusBit}`,
+    )
+    window.setTimeout(() => {
+      setFreshCategoryIds((prev) => {
+        const next = new Set(prev)
+        for (const id of newlyIds) next.delete(id)
+        return next
+      })
+    }, 10000)
+  }
+
   async function askQuestion(questionId: string) {
     if (!puzzle || busy || ended) return
     if (asksExhausted) {
@@ -382,7 +492,30 @@ export function WhoAmIScreen({
         puzzleId: puzzle.puzzleId,
         questionId,
         asksUsed,
+        asksBonus,
       })
+      const nextAnswers = new Map(answerById)
+      nextAnswers.set(res.questionId, res.answer)
+      const nextUsed = new Set(askedIds)
+      nextUsed.add(res.questionId)
+      let nextPrimary = unlockedPrimaryGenres
+      if (
+        res.genreDiscovery?.kind === 'genre' &&
+        res.genreDiscovery.unlockSubgenres &&
+        res.genreDiscovery.genreId
+      ) {
+        nextPrimary = new Set(unlockedPrimaryGenres)
+        nextPrimary.add(res.genreDiscovery.genreId)
+      }
+
+      const prevVisible = new Set(visibleCategories.map((c) => c.id))
+      const nextVisible = listVisibleCategoryIds(
+        nextAnswers,
+        nextUsed,
+        nextPrimary,
+      )
+      const newlyUnlocked = nextVisible.filter((id) => !prevVisible.has(id))
+
       setHistory((prev) => [
         ...prev,
         {
@@ -393,17 +526,36 @@ export function WhoAmIScreen({
           key: `${res.questionId}-${Date.now()}`,
         },
       ])
-      // setStudioBoard((prev) =>
-      //   applyStudioBoardAnswer(prev, res.questionId, res.answer),
-      // )
-      // setClueBoard((prev) =>
-      //   applyClueBoardAnswer(prev, res.questionId, res.answer),
-      // )
+      const nextBonus = res.asksBonus ?? asksBonus + (res.askBonus || 0)
+      setAsksBonus(nextBonus)
+      if (nextPrimary !== unlockedPrimaryGenres) {
+        setUnlockedPrimaryGenres(nextPrimary)
+      }
+
+      let hintExtra: string | null = null
+      if (res.genreDiscovery?.kind === 'genre') {
+        setGenreProgress({
+          found: res.genreDiscovery.found,
+          total: res.genreDiscovery.total,
+        })
+        const g = res.genreDiscovery
+        hintExtra = `Gênero ${g.label} (${g.roleLabel}) · ${g.found}/${g.total}`
+      } else if (res.genreDiscovery?.kind === 'subgenre') {
+        const g = res.genreDiscovery
+        hintExtra = `Subgênero: ${g.label}`
+      } else if (res.askBonus) {
+        hintExtra = `+${res.askBonus} perguntas`
+      }
+
+      announceUnlocks(newlyUnlocked, res.askBonus || 0, hintExtra)
+
       const nextAsks = res.asksUsed ?? asksUsed + 1
+      const nextMax = res.maxAsks ?? (puzzle?.maxAsks ?? 20) + nextBonus
       setAsksUsed(nextAsks)
-      if (nextAsks >= maxAsks) {
+      if (nextAsks >= nextMax) {
         setHint(`Última pergunta usada · agora é chutar (${maxWrong} tentativas)`)
         setCategoryId(null)
+        setUnlockNotice(null)
       }
     } catch (err) {
       setHint((err as Error).message)
@@ -566,6 +718,9 @@ export function WhoAmIScreen({
                   : 'Diário'}{' '}
               · {formatElapsed(elapsed)} · perguntas {asksUsed}/{maxAsks} ·
               chutes {wrong}/{maxWrong}
+              {genreProgress
+                ? ` · gêneros ${genreProgress.found}/${genreProgress.total}`
+                : ''}
             </span>
             {!endless && onPickArchiveDate && activeDate ? (
               <DailyCalendarButton
@@ -670,11 +825,37 @@ export function WhoAmIScreen({
                       <div className="flex flex-col gap-2">
                         <button
                           type="button"
-                          onClick={() => setCategoryId(null)}
+                          onClick={() => {
+                            setCategoryId(null)
+                            setUnlockNotice(null)
+                          }}
                           className="self-start border border-cinema-line px-2 py-1 text-[10px] font-bold tracking-wide text-cinema-gold uppercase hover:border-cinema-gold"
                         >
                           ← Categorias
                         </button>
+                        {unlockNotice ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCategoryId(null)
+                              setUnlockNotice(null)
+                            }}
+                            className="whoami-unlock-banner"
+                          >
+                            <span className="whoami-unlock-banner-kicker">
+                              Nova categoria desbloqueada
+                              {unlockNotice.askBonus
+                                ? ` · +${unlockNotice.askBonus} perguntas`
+                                : ''}
+                            </span>
+                            <span className="whoami-unlock-banner-title">
+                              {unlockNotice.titles.join(' · ')}
+                            </span>
+                            <span className="whoami-unlock-banner-cta">
+                              Voltar às categorias pra investigar →
+                            </span>
+                          </button>
+                        ) : null}
                         <div className="mb-1 flex items-center gap-2 border-b border-cinema-line/60 pb-2">
                           <span className="text-cinema-gold">
                             <selectedMeta.Icon />
@@ -722,19 +903,39 @@ export function WhoAmIScreen({
                               !askedIds.has(q.id) &&
                               isQuestionUnlocked(q, answerById),
                           ).length
+                          const isFresh = freshCategoryIds.has(c.id)
                           return (
                             <button
                               key={c.id}
                               type="button"
-                              onClick={() => setCategoryId(c.id)}
-                              className="whoami-cat-card"
+                              onClick={() => {
+                                setCategoryId(c.id)
+                                setUnlockNotice(null)
+                                if (isFresh) {
+                                  setFreshCategoryIds((prev) => {
+                                    const next = new Set(prev)
+                                    next.delete(c.id)
+                                    return next
+                                  })
+                                }
+                              }}
+                              className={`whoami-cat-card ${
+                                isFresh ? 'whoami-cat-card-fresh' : ''
+                              }`}
                             >
                               <span className="whoami-cat-icon">
                                 <meta.Icon />
                               </span>
                               <span className="min-w-0 flex-1 text-left">
-                                <span className="block font-display text-lg leading-none text-cinema-gold">
-                                  {meta.title.toUpperCase()}
+                                <span className="flex items-center gap-1.5">
+                                  <span className="block font-display text-lg leading-none text-cinema-gold">
+                                    {meta.title.toUpperCase()}
+                                  </span>
+                                  {isFresh ? (
+                                    <span className="whoami-cat-new-pill">
+                                      NOVO
+                                    </span>
+                                  ) : null}
                                 </span>
                                 <span className="mt-0.5 block text-[10px] leading-snug text-cinema-muted">
                                   {meta.blurb}
@@ -918,6 +1119,35 @@ export function WhoAmIScreen({
           </>
         ) : null}
       </div>
+
+      {unlockNotice && !categoryId ? (
+        <div className="whoami-unlock-toast" role="status" aria-live="polite">
+          <div className="whoami-unlock-toast-icon" aria-hidden>
+            ★
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] font-bold tracking-[0.14em] text-cinema-gold uppercase">
+              Categoria desbloqueada
+              {unlockNotice.askBonus
+                ? ` · +${unlockNotice.askBonus} perguntas`
+                : ''}
+            </p>
+            <p className="truncate font-display text-xl leading-none text-white">
+              {unlockNotice.titles.join(' · ')}
+            </p>
+            <p className="mt-0.5 text-[11px] text-cinema-muted">
+              Abra a carta marcada como NOVO pra continuar.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="shrink-0 border border-cinema-line px-2 py-1 text-[10px] font-bold uppercase text-cinema-muted hover:border-cinema-gold hover:text-cinema-gold"
+            onClick={() => setUnlockNotice(null)}
+          >
+            OK
+          </button>
+        </div>
+      ) : null}
     </div>
   )
 }

@@ -44,6 +44,17 @@ type CastScreenProps = {
 }
 
 const MAX_TAKE = 7
+
+/** Ignora vazio / "?" do primaryTitle quando outra fonte tem o nome real. */
+function pickRevealTitle(
+  ...candidates: Array<string | null | undefined>
+): string {
+  for (const c of candidates) {
+    const t = String(c || '').trim()
+    if (t && t !== '?') return t
+  }
+  return '?'
+}
 const ENDLESS_STREAK_GOAL = 50
 const ENDLESS_RUN_KEY = 'cineblitz.castEndless.run'
 
@@ -321,7 +332,7 @@ export function CastScreen({
         setWon(Boolean(pr.won))
         setEnded(true)
         setPoints(pr.points ?? 0)
-        setRevealTitle(pr.titlePt || pr.title || '?')
+        setRevealTitle(pickRevealTitle(pr.titlePt, pr.title))
         setRevealYear(pr.year)
         setAttempt(MAX_TAKE - 1)
         setHint('Você já jogou · resultado do dia')
@@ -424,14 +435,27 @@ export function CastScreen({
     if (attempt + 1 >= MAX_TAKE) {
       setBusy(true)
       try {
+        // Guest não chama persist — precisa do guess pra revelar o título
+        const result = await postCastGuess({
+          puzzleId: daily.puzzleId,
+          attempt: MAX_TAKE,
+          guess: '',
+        })
         const finished = user ? await persist('lose', MAX_TAKE) : null
         setWon(false)
         setEnded(true)
         if (!endless && !isArchive && !user) onCastPlayed()
         setPoints(0)
         applyEndlessLose()
-        setRevealTitle(finished?.titlePt || finished?.title || '?')
-        setRevealYear(finished?.year)
+        setRevealTitle(
+          pickRevealTitle(
+            finished?.titlePt,
+            finished?.title,
+            result.titlePt,
+            result.title,
+          ),
+        )
+        setRevealYear(finished?.year ?? result.year)
         setHint(null)
       } catch (err) {
         setHint((err as Error).message)
@@ -477,11 +501,13 @@ export function CastScreen({
         setPoints(finished?.points ?? result.points)
         applyEndlessWin()
         setRevealTitle(
-          finished?.titlePt ||
-            finished?.title ||
-            result.titlePt ||
-            result.title ||
+          pickRevealTitle(
+            finished?.titlePt,
+            finished?.title,
+            result.titlePt,
+            result.title,
             typed,
+          ),
         )
         setRevealYear(finished?.year ?? result.year)
         setHint(user ? null : 'Guest · entre pra salvar no rank')
@@ -502,11 +528,12 @@ export function CastScreen({
         setPoints(0)
         applyEndlessLose()
         setRevealTitle(
-          finished?.titlePt ||
-            finished?.title ||
-            result.titlePt ||
-            result.title ||
-            '?',
+          pickRevealTitle(
+            finished?.titlePt,
+            finished?.title,
+            result.titlePt,
+            result.title,
+          ),
         )
         setRevealYear(finished?.year ?? result.year)
         return

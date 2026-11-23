@@ -1511,6 +1511,112 @@ input:disabled {
   background: linear-gradient(120deg, rgba(58, 28, 48, 0.98), rgba(24, 12, 24, 0.98));
 }
 
+.whoami-cat-card-fresh {
+  border-color: rgba(255, 196, 77, 0.95);
+  box-shadow:
+    0 0 0 1px rgba(255, 196, 77, 0.35),
+    0 0 18px rgba(255, 196, 77, 0.22);
+  animation: whoami-cat-pulse 1.4s ease-in-out infinite;
+}
+
+.whoami-cat-new-pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 196, 77, 0.85);
+  background: rgba(255, 196, 77, 0.16);
+  color: #ffc44d;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+
+@keyframes whoami-cat-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(255, 196, 77, 0.3),
+      0 0 10px rgba(255, 196, 77, 0.12);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(255, 196, 77, 0.7),
+      0 0 22px rgba(255, 196, 77, 0.35);
+  }
+}
+
+.whoami-unlock-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  width: 100%;
+  border: 1.5px solid rgba(255, 196, 77, 0.85);
+  border-radius: 4px;
+  background: linear-gradient(
+    120deg,
+    rgba(90, 40, 20, 0.95),
+    rgba(30, 12, 18, 0.98)
+  );
+  padding: 0.7rem 0.75rem;
+  text-align: left;
+  animation: whoami-cat-pulse 1.6s ease-in-out infinite;
+}
+
+.whoami-unlock-banner-kicker {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffc44d;
+}
+
+.whoami-unlock-banner-title {
+  font-family: var(--font-display, inherit);
+  font-size: 1.15rem;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.whoami-unlock-banner-cta {
+  margin-top: 0.15rem;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.whoami-unlock-toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 85;
+  display: flex;
+  width: min(22rem, calc(100vw - 1.5rem));
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid rgba(255, 196, 77, 0.65);
+  background: linear-gradient(135deg, #1a0f18 0%, #0a060c 100%);
+  padding: 0.75rem 0.85rem;
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 42, 60, 0.12);
+  animation: ach-toast-pop 320ms ease-out;
+  pointer-events: auto;
+}
+
+.whoami-unlock-toast-icon {
+  display: flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 196, 77, 0.7);
+  background: rgba(255, 196, 77, 0.12);
+  color: #ffc44d;
+  font-size: 1.25rem;
+}
+
 .whoami-cat-icon {
   display: grid;
   place-items: center;

@@ -315,10 +315,24 @@ export function fetchWhoamiNext(excludeIds: string[] = []) {
   )
 }
 
+export type WhoamiGenreDiscovery = {
+  kind: 'genre' | 'subgenre'
+  genreId?: string
+  subgenreId?: string
+  label: string
+  role: 'primary' | 'secondary' | 'subgenre'
+  roleLabel: string
+  found: number
+  total: number
+  unlockSubgenres?: boolean
+  parent?: string | null
+}
+
 export function postWhoamiAsk(body: {
   puzzleId: string
   questionId: string
   asksUsed: number
+  asksBonus?: number
 }) {
   return fetch('/api/whoami/ask', {
     method: 'POST',
@@ -333,6 +347,9 @@ export function postWhoamiAsk(body: {
       asksUsed?: number
       asksLeft?: number
       maxAsks?: number
+      asksBonus?: number
+      askBonus?: number
+      genreDiscovery?: WhoamiGenreDiscovery | null
     }>(r),
   )
 }
@@ -429,7 +446,15 @@ export type WhoamiTraits = {
   basedOnTrueEvents: WhoamiTri
   classic: WhoamiTri
   independent: WhoamiTri
+  /** Gênero principal (1). */
+  primaryGenre?: string | null
+  /** Subgêneros do principal. */
+  subgenres?: string[]
+  /** Outros gêneros do filme. */
+  secondaryGenres?: string[]
   tags: string[]
+  /** Nichos por subgênero: subDeep[subgenreId][key] = tri. */
+  subDeep?: Record<string, Record<string, WhoamiTri>>
   protagonist: Record<string, WhoamiTri | string | null> & {
     species: string | null
     color: string | null
@@ -437,6 +462,13 @@ export type WhoamiTraits = {
   antagonist: Record<string, WhoamiTri>
   story: Record<string, WhoamiTri>
   production: Record<string, WhoamiTri>
+}
+
+export type WhoamiSubgenreNicheMeta = {
+  id: string
+  parent: string
+  label: string
+  questions: { key: string; label: string; text: string }[]
 }
 
 export type AdminWhoamiMovieCard = {
@@ -476,6 +508,10 @@ export function fetchAdminWhoamiMovie(id: string) {
       parseJson<{
         movie: AdminWhoamiMovieDetail
         meta: {
+          mainGenres?: { id: string; label: string }[]
+          secondaryGenreOptions?: { id: string; label: string }[]
+          subgenresByPrimary?: Record<string, { id: string; label: string }[]>
+          subgenreNiches?: WhoamiSubgenreNicheMeta[]
           categories: WhoamiCategory[]
           studios: { id: string; label: string }[]
           tags: { id: string; label: string }[]
