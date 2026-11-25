@@ -19,6 +19,7 @@ import {
   type WhoamiAnswer,
   type WhoamiHistoryItem,
   type WhoamiPayload,
+  type WhoamiQuestion,
 } from '../api'
 import {
   DailyModeNav,
@@ -191,6 +192,24 @@ function formatElapsed(sec: number) {
   return `${m}:${String(s).padStart(2, '0')}`
 }
 
+/** Subgênero compartilhado aparece em todas as famílias (q.families). */
+function inCategory(q: WhoamiQuestion, catId: string) {
+  if (q.category === catId) return true
+  if (catId.startsWith('subgenre_') && q.families?.length) {
+    return q.families.includes(catId.slice('subgenre_'.length))
+  }
+  return false
+}
+
+/** v4: família de subgêneros abre com SIM no gênero (principal ou secundário). */
+function subgenreFamilyOpen(
+  catId: string,
+  answers: Map<string, WhoamiAnswer>,
+) {
+  if (!catId.startsWith('subgenre_')) return true
+  return answers.get(`tag_${catId.slice('subgenre_'.length)}`) === 'yes'
+}
+
 function categoryMeta(id: string, fallbackLabel: string) {
   if (CATEGORY_META[id]) return CATEGORY_META[id]
   if (id.startsWith('subgenre_')) {
@@ -261,9 +280,10 @@ export function WhoAmIScreen({
     found: number
     total: number
   } | null>(null)
-  const [unlockedPrimaryGenres, setUnlockedPrimaryGenres] = useState<
-    Set<string>
-  >(() => new Set())
+  const [subgenreProgress, setSubgenreProgress] = useState<{
+    found: number
+    total: number
+  } | null>(null)
   const [freshCategoryIds, setFreshCategoryIds] = useState<Set<string>>(
     () => new Set(),
   )
@@ -298,10 +318,24 @@ export function WhoAmIScreen({
   const asksLeft = Math.max(0, maxAsks - asksUsed)
   const wrongLeft = Math.max(0, maxWrong - wrong)
   const asksExhausted = asksUsed >= maxAsks
-  const askedIds = useMemo(
-    () => new Set(history.map((h) => h.questionId)),
-    [history],
-  )
+  /** Perguntas de texto idêntico (nichos de subgêneros diferentes) contam como já feitas. */
+  const twinIdsByText = useMemo(() => {
+    const m = new Map<string, string[]>()
+    for (const q of puzzle?.askBank.questions ?? []) {
+      const list = m.get(q.text)
+      if (list) list.push(q.id)
+      else m.set(q.text, [q.id])
+    }
+    return m
+  }, [puzzle])
+  const askedIds = useMemo(() => {
+    const out = new Set<string>()
+    for (const h of history) {
+      out.add(h.questionId)
+      for (const id of twinIdsByText.get(h.text) ?? []) out.add(id)
+    }
+    return out
+  }, [history, twinIdsByText])
   const answerById = useMemo(() => {
     const m = new Map<string, WhoamiAnswer>()
     for (const h of history) m.set(h.questionId, h.answer)
@@ -313,24 +347,21 @@ export function WhoAmIScreen({
   const questions = useMemo(() => {
     if (!puzzle || !categoryId) return []
     return puzzle.askBank.questions.filter(
-      (q) => q.category === categoryId && isQuestionUnlocked(q, answerById),
+      (q) => inCategory(q, categoryId) && isQuestionUnlocked(q, answerById),
     )
   }, [puzzle, categoryId, answerById])
   const visibleCategories = useMemo(() => {
     if (!puzzle) return []
     return categories.filter((c) => {
-      if (c.id.startsWith('subgenre_')) {
-        const parent = c.id.slice('subgenre_'.length)
-        if (!unlockedPrimaryGenres.has(parent)) return false
-      }
+      if (!subgenreFamilyOpen(c.id, answerById)) return false
       return puzzle.askBank.questions.some(
         (q) =>
-          q.category === c.id &&
+          inCategory(q, c.id) &&
           !askedIds.has(q.id) &&
           isQuestionUnlocked(q, answerById),
       )
     })
-  }, [puzzle, categories, askedIds, answerById, unlockedPrimaryGenres])
+  }, [puzzle, categories, askedIds, answerById])
 
   function durationSec() {
     return Math.max(0, Math.floor((Date.now() - startedAt.current) / 1000))
@@ -348,7 +379,7 @@ export function WhoAmIScreen({
       setAsksUsed(0)
       setAsksBonus(0)
       setGenreProgress(null)
-      setUnlockedPrimaryGenres(new Set())
+      setSubgenreProgress(null)
       setFreshCategoryIds(new Set())
       setUnlockNotice(null)
       setWrong(0)
@@ -421,18 +452,14 @@ export function WhoAmIScreen({
   function listVisibleCategoryIds(
     answerMap: Map<string, WhoamiAnswer>,
     usedIds: Set<string>,
-    primaryUnlocked: Set<string>,
   ) {
     if (!puzzle) return [] as string[]
     return categories
       .filter((c) => {
-        if (c.id.startsWith('subgenre_')) {
-          const parent = c.id.slice('subgenre_'.length)
-          if (!primaryUnlocked.has(parent)) return false
-        }
+        if (!subgenreFamilyOpen(c.id, answerMap)) return false
         return puzzle.askBank.questions.some(
           (q) =>
-            q.category === c.id &&
+            inCategory(q, c.id) &&
             !usedIds.has(q.id) &&
             isQuestionUnlocked(q, answerMap),
         )
@@ -498,22 +525,9 @@ export function WhoAmIScreen({
       nextAnswers.set(res.questionId, res.answer)
       const nextUsed = new Set(askedIds)
       nextUsed.add(res.questionId)
-      let nextPrimary = unlockedPrimaryGenres
-      if (
-        res.genreDiscovery?.kind === 'genre' &&
-        res.genreDiscovery.unlockSubgenres &&
-        res.genreDiscovery.genreId
-      ) {
-        nextPrimary = new Set(unlockedPrimaryGenres)
-        nextPrimary.add(res.genreDiscovery.genreId)
-      }
-
+      for (const id of twinIdsByText.get(res.text) ?? []) nextUsed.add(id)
       const prevVisible = new Set(visibleCategories.map((c) => c.id))
-      const nextVisible = listVisibleCategoryIds(
-        nextAnswers,
-        nextUsed,
-        nextPrimary,
-      )
+      const nextVisible = listVisibleCategoryIds(nextAnswers, nextUsed)
       const newlyUnlocked = nextVisible.filter((id) => !prevVisible.has(id))
 
       setHistory((prev) => [
@@ -528,21 +542,28 @@ export function WhoAmIScreen({
       ])
       const nextBonus = res.asksBonus ?? asksBonus + (res.askBonus || 0)
       setAsksBonus(nextBonus)
-      if (nextPrimary !== unlockedPrimaryGenres) {
-        setUnlockedPrimaryGenres(nextPrimary)
-      }
 
       let hintExtra: string | null = null
       if (res.genreDiscovery?.kind === 'genre') {
-        setGenreProgress({
-          found: res.genreDiscovery.found,
-          total: res.genreDiscovery.total,
-        })
         const g = res.genreDiscovery
-        hintExtra = `Gênero ${g.label} (${g.roleLabel}) · ${g.found}/${g.total}`
+        const found = (genreProgress?.found ?? 0) + 1
+        setGenreProgress({ found, total: g.total })
+        if (g.subgenreTotal != null) {
+          setSubgenreProgress((prev) => ({
+            found: prev?.found ?? 0,
+            total: g.subgenreTotal ?? 0,
+          }))
+        }
+        const here = g.subgenresHere ?? 0
+        const subBit = here
+          ? ` · ${here} ${here === 1 ? 'subgênero' : 'subgêneros'} aqui`
+          : ' · nenhum subgênero aqui'
+        hintExtra = `Gênero ${g.label} (${g.roleLabel}) · ${found}/${g.total}${subBit}`
       } else if (res.genreDiscovery?.kind === 'subgenre') {
         const g = res.genreDiscovery
-        hintExtra = `Subgênero: ${g.label}`
+        const found = (subgenreProgress?.found ?? 0) + 1
+        setSubgenreProgress({ found, total: g.total })
+        hintExtra = `Subgênero: ${g.label} · ${found}/${g.total}`
       } else if (res.askBonus) {
         hintExtra = `+${res.askBonus} perguntas`
       }
@@ -720,6 +741,9 @@ export function WhoAmIScreen({
               chutes {wrong}/{maxWrong}
               {genreProgress
                 ? ` · gêneros ${genreProgress.found}/${genreProgress.total}`
+                : ''}
+              {subgenreProgress && subgenreProgress.total > 0
+                ? ` · subgêneros ${subgenreProgress.found}/${subgenreProgress.total}`
                 : ''}
             </span>
             {!endless && onPickArchiveDate && activeDate ? (
@@ -899,7 +923,7 @@ export function WhoAmIScreen({
                           const meta = categoryMeta(c.id, c.label)
                           const remaining = puzzle.askBank.questions.filter(
                             (q) =>
-                              q.category === c.id &&
+                              inCategory(q, c.id) &&
                               !askedIds.has(q.id) &&
                               isQuestionUnlocked(q, answerById),
                           ).length

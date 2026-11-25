@@ -1,487 +1,3650 @@
 {
+  "action_martial_arts": {
+    "items": [
+      {
+        "label": "Torneio de luta",
+        "text": "Minha história gira em torno de um torneio ou campeonato de luta?"
+      },
+      {
+        "label": "Mestre e discípulo",
+        "text": "Meu protagonista é treinado por um mestre?"
+      },
+      {
+        "label": "Ninjas ou samurais",
+        "text": "Tenho ninjas, samurais ou artes marciais japonesas?"
+      },
+      {
+        "label": "Kung fu ou Shaolin",
+        "text": "Tenho kung fu chinês ou monges Shaolin?"
+      },
+      {
+        "label": "Armas brancas",
+        "text": "As lutas usam espadas, bastões ou outras armas brancas?"
+      },
+      {
+        "label": "Gun fu",
+        "text": "Misturo artes marciais com tiroteios coreografados?"
+      },
+      {
+        "label": "Matador profissional",
+        "text": "Meu protagonista é um matador profissional?"
+      },
+      {
+        "label": "Saltos impossíveis (wuxia)",
+        "text": "Meus lutadores voam ou dão saltos impossíveis?"
+      },
+      {
+        "label": "Luta em país estrangeiro",
+        "text": "Meu herói luta longe do próprio país?"
+      },
+      {
+        "label": "Lutador real",
+        "text": "Sou baseado na vida de um lutador real?"
+      }
+    ]
+  },
+  "action_police": {
+    "items": [
+      {
+        "label": "Dupla de parceiros",
+        "text": "Meu protagonista trabalha em dupla com um parceiro?"
+      },
+      {
+        "label": "Policial infiltrado",
+        "text": "Meu protagonista é um policial infiltrado?"
+      },
+      {
+        "label": "Policial corrupto",
+        "text": "Tenho um policial corrupto na trama?"
+      },
+      {
+        "label": "Herói afastado",
+        "text": "Meu protagonista foi suspenso ou afastado da polícia?"
+      },
+      {
+        "label": "Tropa de elite",
+        "text": "Acompanho uma tropa de elite ou equipe SWAT?"
+      },
+      {
+        "label": "Agente federal",
+        "text": "Meu protagonista é agente federal (FBI, DEA…)?"
+      },
+      {
+        "label": "Tráfico de drogas",
+        "text": "Minha trama gira em torno de tráfico de drogas?"
+      },
+      {
+        "label": "Bomba ou contagem regressiva",
+        "text": "Tenho uma bomba ou uma contagem regressiva?"
+      },
+      {
+        "label": "Perto de se aposentar",
+        "text": "Meu protagonista está perto de se aposentar?"
+      }
+    ]
+  },
+  "action_spy": {
+    "items": [
+      {
+        "label": "Guerra Fria",
+        "text": "Minha história se passa durante a Guerra Fria?"
+      },
+      {
+        "label": "Traidor na agência",
+        "text": "Existe um traidor dentro da agência?"
+      },
+      {
+        "label": "Agente sem memória",
+        "text": "Meu espião perdeu a memória?"
+      },
+      {
+        "label": "Esconde da família",
+        "text": "Meu espião esconde a profissão da própria família?"
+      },
+      {
+        "label": "Gadgets",
+        "text": "Meu espião usa gadgets e engenhocas?"
+      },
+      {
+        "label": "Novato recrutado",
+        "text": "Meu protagonista é um novato sendo recrutado?"
+      },
+      {
+        "label": "Inocente confundido com espião",
+        "text": "Meu protagonista é um inocente confundido com espião?"
+      },
+      {
+        "label": "Romance com o lado inimigo",
+        "text": "Meu espião se envolve com alguém do lado inimigo?"
+      },
+      {
+        "label": "Espionagem realista",
+        "text": "Sou uma espionagem realista, mais de escritório do que de ação?"
+      }
+    ]
+  },
+  "action_military": {
+    "items": [
+      {
+        "label": "Forças especiais",
+        "text": "Acompanho uma equipe de forças especiais?"
+      },
+      {
+        "label": "Atrás das linhas inimigas",
+        "text": "Minha missão acontece atrás das linhas inimigas?"
+      },
+      {
+        "label": "Oriente Médio ou Afeganistão",
+        "text": "Minha missão se passa no Oriente Médio ou no Afeganistão?"
+      },
+      {
+        "label": "Combate aéreo",
+        "text": "Tenho combates aéreos ou pilotos de caça?"
+      },
+      {
+        "label": "Equipe de desajustados",
+        "text": "Minha equipe é formada por desajustados ou condenados?"
+      },
+      {
+        "label": "Um contra um exército",
+        "text": "Meu herói enfrenta sozinho um exército inteiro?"
+      },
+      {
+        "label": "Inimigo não humano",
+        "text": "O inimigo não é humano?"
+      },
+      {
+        "label": "Equipe morre",
+        "text": "A maior parte da equipe morre?"
+      }
+    ]
+  },
+  "action_revenge": {
+    "items": [
+      {
+        "label": "Família assassinada",
+        "text": "Meu vingador perdeu a família assassinada?"
+      },
+      {
+        "label": "Vingadora",
+        "text": "Quem busca vingança é uma mulher?"
+      },
+      {
+        "label": "Deixado para morrer",
+        "text": "Meu vingador foi deixado para morrer?"
+      },
+      {
+        "label": "Cidadão comum",
+        "text": "Meu vingador é um cidadão comum, sem treino?"
+      },
+      {
+        "label": "Ex-profissional letal",
+        "text": "Meu vingador é um ex-agente, soldado ou matador?"
+      },
+      {
+        "label": "Vingança planejada",
+        "text": "A vingança é planejada em segredo por muito tempo?"
+      },
+      {
+        "label": "Anos depois do crime",
+        "text": "Passam-se anos entre o crime e a vingança?"
+      },
+      {
+        "label": "Motivo revelado no final",
+        "text": "O motivo da vingança só é revelado no final?"
+      },
+      {
+        "label": "Elemento sobrenatural",
+        "text": "Minha vingança tem algum elemento sobrenatural?"
+      },
+      {
+        "label": "Vingador morre",
+        "text": "Meu vingador morre no final?"
+      }
+    ]
+  },
+  "action_superhero": {
+    "items": [
+      {
+        "label": "Filme de origem",
+        "text": "Conto a origem do herói?"
+      },
+      {
+        "label": "Equipe de heróis",
+        "text": "Tenho uma equipe de heróis?"
+      },
+      {
+        "label": "Herói sem superpoderes",
+        "text": "Meu herói não tem superpoderes?"
+      },
+      {
+        "label": "Poderes por acidente ou mutação",
+        "text": "Os poderes do meu herói vieram de um acidente ou mutação?"
+      },
+      {
+        "label": "Herói divino ou mágico",
+        "text": "Meu herói é um deus ou tem poderes mágicos?"
+      },
+      {
+        "label": "Anti-herói",
+        "text": "Meu protagonista é um anti-herói?"
+      },
+      {
+        "label": "Governo contra os heróis",
+        "text": "O governo está contra os heróis?"
+      },
+      {
+        "label": "Universo compartilhado",
+        "text": "Faço parte de um universo compartilhado de heróis?"
+      },
+      {
+        "label": "Multiverso",
+        "text": "Minha história envolve multiverso ou outras dimensões?"
+      }
+    ]
+  },
+  "action_chase": {
+    "items": [
+      {
+        "label": "Perseguidor implacável",
+        "text": "Meu protagonista é perseguido por alguém implacável?"
+      },
+      {
+        "label": "Acusado injustamente",
+        "text": "Meu herói foge depois de ser acusado injustamente?"
+      },
+      {
+        "label": "Piloto profissional",
+        "text": "Meu protagonista é motorista ou piloto profissional?"
+      },
+      {
+        "label": "Rachas",
+        "text": "Tenho rachas ou corridas de rua?"
+      },
+      {
+        "label": "Deserto",
+        "text": "Minhas perseguições acontecem no deserto?"
+      },
+      {
+        "label": "Fugindo da polícia",
+        "text": "Meu protagonista foge da polícia?"
+      },
+      {
+        "label": "Perseguição a pé",
+        "text": "Tenho perseguições a pé, por ruas ou telhados?"
+      },
+      {
+        "label": "Escoltando alguém",
+        "text": "Meu protagonista escolta ou transporta alguém?"
+      },
+      {
+        "label": "Contra o relógio",
+        "text": "Tudo é uma corrida contra o relógio?"
+      }
+    ]
+  },
+  "action_disaster": {
+    "items": [
+      {
+        "label": "Terremoto",
+        "text": "A catástrofe é um terremoto?"
+      },
+      {
+        "label": "Tsunami ou inundação",
+        "text": "A catástrofe é um tsunami ou inundação?"
+      },
+      {
+        "label": "Tornado ou furacão",
+        "text": "A catástrofe é um tornado ou furacão?"
+      },
+      {
+        "label": "Vulcão",
+        "text": "A catástrofe é um vulcão?"
+      },
+      {
+        "label": "Meteoro ou cometa",
+        "text": "Um meteoro ou cometa ameaça a Terra?"
+      },
+      {
+        "label": "Clima global",
+        "text": "O clima do planeta inteiro entra em colapso?"
+      },
+      {
+        "label": "Desastre causado pelo homem",
+        "text": "A catástrofe é causada pelo homem (incêndio, navio, prédio)?"
+      },
+      {
+        "label": "Cientista ignorado",
+        "text": "Um cientista avisa e ninguém escuta?"
+      },
+      {
+        "label": "Família separada",
+        "text": "Uma família separada tenta se reencontrar?"
+      },
+      {
+        "label": "Monumentos destruídos",
+        "text": "Monumentos famosos são destruídos?"
+      }
+    ]
+  },
+  "action_survival": {
+    "items": [
+      {
+        "label": "Queda de avião",
+        "text": "Tudo começa com a queda de um avião?"
+      },
+      {
+        "label": "Frio ou montanha",
+        "text": "Sobrevivo na neve, no gelo ou numa montanha?"
+      },
+      {
+        "label": "Mar ou naufrágio",
+        "text": "Sobrevivo no mar, num naufrágio ou debaixo d’água?"
+      },
+      {
+        "label": "Selva ou floresta",
+        "text": "Sobrevivo numa selva ou floresta?"
+      },
+      {
+        "label": "Ataque de animal",
+        "text": "A ameaça é um animal?"
+      },
+      {
+        "label": "Sozinho",
+        "text": "Meu protagonista enfrenta tudo sozinho?"
+      },
+      {
+        "label": "Caçado por pessoas",
+        "text": "Meu protagonista é caçado por outras pessoas?"
+      },
+      {
+        "label": "Espaço apertado",
+        "text": "Meu protagonista fica preso num espaço apertado?"
+      },
+      {
+        "label": "Jogo mortal",
+        "text": "Sobrevivo a um jogo mortal com regras?"
+      },
+      {
+        "label": "Sobreviventes em conflito",
+        "text": "Os sobreviventes acabam brigando entre si?"
+      }
+    ]
+  },
+  "adventure_treasure": {
+    "items": [
+      {
+        "label": "Mapa do tesouro",
+        "text": "Sigo um mapa do tesouro?"
+      },
+      {
+        "label": "Arqueólogo",
+        "text": "Meu protagonista é arqueólogo?"
+      },
+      {
+        "label": "Templos com armadilhas",
+        "text": "Tenho ruínas ou templos cheios de armadilhas?"
+      },
+      {
+        "label": "Rivais na busca",
+        "text": "Um grupo rival também busca o tesouro?"
+      },
+      {
+        "label": "Enigmas",
+        "text": "É preciso decifrar enigmas para avançar?"
+      },
+      {
+        "label": "Cidade perdida",
+        "text": "A busca leva a uma cidade perdida?"
+      },
+      {
+        "label": "Vários países",
+        "text": "Viajo por vários países?"
+      },
+      {
+        "label": "Selva ou deserto",
+        "text": "A busca passa por selva ou deserto?"
+      }
+    ]
+  },
+  "adventure_pirates": {
+    "items": [
+      {
+        "label": "Protagonista pirata",
+        "text": "Meu protagonista é um pirata?"
+      },
+      {
+        "label": "Navio como cenário",
+        "text": "A maior parte da história se passa num navio?"
+      },
+      {
+        "label": "Tesouro enterrado",
+        "text": "Tenho um tesouro enterrado?"
+      },
+      {
+        "label": "Maldição",
+        "text": "Tenho uma maldição ou elemento sobrenatural?"
+      },
+      {
+        "label": "Marinha como inimiga",
+        "text": "A marinha ou a coroa é inimiga?"
+      },
+      {
+        "label": "Ilha deserta",
+        "text": "Alguém fica preso numa ilha deserta?"
+      },
+      {
+        "label": "Motim",
+        "text": "Tenho um motim a bordo?"
+      },
+      {
+        "label": "Monstro marinho",
+        "text": "Tenho um monstro marinho?"
+      },
+      {
+        "label": "Época colonial",
+        "text": "Minha história se passa entre os séculos XVII e XVIII?"
+      },
+      {
+        "label": "Batalha naval",
+        "text": "Tenho uma batalha entre navios?"
+      }
+    ]
+  },
+  "adventure_expedition": {
+    "items": [
+      {
+        "label": "Dinossauros",
+        "text": "Encontro dinossauros ou animais pré-históricos?"
+      },
+      {
+        "label": "Expedição científica",
+        "text": "É uma expedição científica?"
+      },
+      {
+        "label": "Selva",
+        "text": "A expedição atravessa uma selva?"
+      },
+      {
+        "label": "Polo ou gelo",
+        "text": "A expedição vai a um polo ou região gelada?"
+      },
+      {
+        "label": "Subterrâneo",
+        "text": "A expedição desce para o subterrâneo ou o centro da Terra?"
+      },
+      {
+        "label": "Ilha inexplorada",
+        "text": "A expedição chega a uma ilha inexplorada?"
+      },
+      {
+        "label": "Guia local",
+        "text": "O grupo depende de um guia local?"
+      },
+      {
+        "label": "Criatura desconhecida",
+        "text": "O grupo encontra uma criatura desconhecida?"
+      },
+      {
+        "label": "Expedição de resgate",
+        "text": "É uma expedição de resgate?"
+      },
+      {
+        "label": "Membros morrem",
+        "text": "Membros da expedição morrem pelo caminho?"
+      }
+    ]
+  },
+  "adventure_youth": {
+    "items": [
+      {
+        "label": "Turma de amigos",
+        "text": "Acompanho uma turma de amigos?"
+      },
+      {
+        "label": "Bicicletas",
+        "text": "A turma anda de bicicleta pra todo lado?"
+      },
+      {
+        "label": "Mapa ou tesouro",
+        "text": "A aventura começa com um mapa ou tesouro?"
+      },
+      {
+        "label": "Férias de verão",
+        "text": "Tudo acontece nas férias de verão?"
+      },
+      {
+        "label": "Cidade pequena",
+        "text": "Minha história se passa numa cidade pequena?"
+      },
+      {
+        "label": "Adultos não acreditam",
+        "text": "Os adultos não acreditam nas crianças?"
+      },
+      {
+        "label": "Anos 80",
+        "text": "Minha história se passa nos anos 80?"
+      },
+      {
+        "label": "Valentões",
+        "text": "Tenho valentões ou uma turma rival?"
+      },
+      {
+        "label": "Fuga de casa",
+        "text": "Alguém foge de casa?"
+      },
+      {
+        "label": "Mistério na vizinhança",
+        "text": "A turma investiga um mistério na vizinhança?"
+      }
+    ]
+  },
   "comedy_slapstick": {
-    "parent": "comedy",
-    "label": "Comédia física (Slapstick)",
-    "items": ["Mudo ou quase sem falas", "Personagem de uma série de filmes", "Armadilhas caseiras", "Dupla cômica", "Animal causando confusão", "Transformação mágica ou científica", "Investigador ou agente desastrado", "Mesmo ator em vários papéis", "Protagonista criança", "Voltado ao público infantil"]
+    "items": [
+      {
+        "label": "Mudo",
+        "text": "Sou mudo ou quase sem falas?"
+      },
+      {
+        "label": "Armadilhas caseiras",
+        "text": "Tenho armadilhas caseiras?"
+      },
+      {
+        "label": "Animal causando confusão",
+        "text": "Um animal causa a confusão?"
+      },
+      {
+        "label": "Transformação",
+        "text": "Meu protagonista passa por uma transformação mágica ou científica?"
+      },
+      {
+        "label": "Agente desastrado",
+        "text": "Meu protagonista é um investigador ou agente desastrado?"
+      },
+      {
+        "label": "Vários papéis",
+        "text": "O mesmo ator faz vários papéis?"
+      }
+    ]
   },
   "comedy_romantic": {
-    "parent": "comedy",
-    "label": "Comédia romântica",
-    "items": ["Casamento como evento central", "Namoro de mentira ou aposta", "Diferença de classe ou fama", "Amigos que viram casal", "Rivais que se apaixonam", "Elemento mágico ou fantástico", "Várias histórias de casais", "Se conhecem à distância (cartas, internet)", "Triângulo amoroso", "Casal não fica junto no final"]
-  },
-  "comedy_manners": {
-    "parent": "comedy",
-    "label": "Comédia de costumes",
-    "items": ["Choque entre duas famílias", "Alta sociedade", "Ambientado em época passada", "Jantar ou festa como cenário principal", "Choque cultural ou regional", "Ricos e pobres convivendo", "Adaptado de peça ou romance", "Casamento ou noivado no centro", "Ambiente escolar", "Fingir ser quem não é"]
-  },
-  "comedy_errors": {
-    "parent": "comedy",
-    "label": "Comédia de erros",
-    "items": ["Gêmeos ou sósias", "Troca de corpos", "Disfarce do sexo oposto", "Confundido com outra pessoa", "Cadáver para esconder", "Objeto trocado ou perdido", "Tudo em um dia ou uma noite", "Quase tudo em um único local", "Vários grupos cujas tramas se cruzam", "Disputa por dinheiro ou tesouro"]
+    "items": [
+      {
+        "label": "Casamento",
+        "text": "Um casamento é o evento central?"
+      },
+      {
+        "label": "Namoro de mentira",
+        "text": "Começa com um namoro de mentira ou uma aposta?"
+      },
+      {
+        "label": "Um dos dois é famoso",
+        "text": "Um dos dois é famoso?"
+      },
+      {
+        "label": "Amigos que viram casal",
+        "text": "Os protagonistas são amigos que viram casal?"
+      },
+      {
+        "label": "Rivais",
+        "text": "Os protagonistas começam como rivais?"
+      },
+      {
+        "label": "Vários casais",
+        "text": "Acompanho as histórias de vários casais?"
+      },
+      {
+        "label": "Se conhecem à distância",
+        "text": "O casal se conhece à distância (cartas, internet)?"
+      },
+      {
+        "label": "Não ficam juntos",
+        "text": "O casal não fica junto no final?"
+      }
+    ]
   },
   "comedy_dark": {
-    "parent": "comedy",
-    "label": "Comédia de humor negro",
-    "items": ["Protagonista é assassino ou criminoso", "Crime planejado que dá errado", "Velório ou funeral", "Família disfuncional", "Política ou guerra", "Personagem idoso central", "Suicídio como tema", "Violência gráfica", "Baseado em fatos reais", "Ambiente escolar ou adolescente"]
+    "items": [
+      {
+        "label": "Protagonista criminoso",
+        "text": "Meu protagonista é assassino ou criminoso?"
+      },
+      {
+        "label": "Crime que dá errado",
+        "text": "Um crime planejado dá errado?"
+      },
+      {
+        "label": "Velório ou funeral",
+        "text": "Tenho um velório ou funeral?"
+      },
+      {
+        "label": "Família disfuncional",
+        "text": "Acompanho uma família disfuncional?"
+      },
+      {
+        "label": "Política ou guerra",
+        "text": "Faço humor com política ou guerra?"
+      },
+      {
+        "label": "Idoso central",
+        "text": "Um personagem idoso é central?"
+      },
+      {
+        "label": "Suicídio como tema",
+        "text": "O suicídio é um tema da história?"
+      },
+      {
+        "label": "Violência gráfica",
+        "text": "Tenho violência gráfica?"
+      }
+    ]
   },
   "comedy_satire": {
-    "parent": "comedy",
-    "label": "Comédia satírica",
-    "items": ["Alvo: política ou governo", "Alvo: mídia ou televisão", "Alvo: empresas ou consumismo", "Alvo: religião", "Alvo: moda, fama ou Hollywood", "Ditador ou líder ridicularizado", "Formato de falso documentário", "Futuro exagerado", "Ingênuo confundido com gênio", "Pessoas reais retratadas"]
+    "items": [
+      {
+        "label": "Política",
+        "text": "Satirizo a política ou o governo?"
+      },
+      {
+        "label": "Mídia",
+        "text": "Satirizo a mídia ou a televisão?"
+      },
+      {
+        "label": "Empresas e consumo",
+        "text": "Satirizo empresas ou o consumismo?"
+      },
+      {
+        "label": "Religião",
+        "text": "Satirizo a religião?"
+      },
+      {
+        "label": "Fama e Hollywood",
+        "text": "Satirizo a fama, a moda ou Hollywood?"
+      },
+      {
+        "label": "Ditador ridicularizado",
+        "text": "Ridicularizo um ditador ou líder?"
+      },
+      {
+        "label": "Falso documentário",
+        "text": "Sou um falso documentário?"
+      },
+      {
+        "label": "Ingênuo visto como gênio",
+        "text": "Um ingênuo é confundido com um gênio?"
+      },
+      {
+        "label": "Pessoas reais",
+        "text": "Retrato pessoas reais?"
+      }
+    ]
   },
   "comedy_parody": {
-    "parent": "comedy",
-    "label": "Paródia",
-    "items": ["Parodia filmes de terror", "Parodia ficção científica", "Parodia espionagem", "Parodia ação ou policial", "Parodia medieval ou contos de fadas", "Parodia guerra ou faroeste", "Parodia vários filmes de uma vez", "Quebra a quarta parede", "Personagens de ficção no mundo real", "Números musicais"]
+    "items": [
+      {
+        "label": "Terror",
+        "text": "Parodio filmes de terror?"
+      },
+      {
+        "label": "Ficção científica",
+        "text": "Parodio ficção científica?"
+      },
+      {
+        "label": "Espionagem",
+        "text": "Parodio filmes de espionagem?"
+      },
+      {
+        "label": "Ação ou policial",
+        "text": "Parodio filmes de ação ou policiais?"
+      },
+      {
+        "label": "Medieval ou contos de fadas",
+        "text": "Parodio filmes medievais ou contos de fadas?"
+      },
+      {
+        "label": "Guerra ou faroeste",
+        "text": "Parodio filmes de guerra ou faroestes?"
+      },
+      {
+        "label": "Vários filmes",
+        "text": "Parodio vários filmes de uma vez?"
+      },
+      {
+        "label": "Quarta parede",
+        "text": "Quebro a quarta parede?"
+      }
+    ]
   },
   "comedy_absurd": {
-    "parent": "comedy",
-    "label": "Comédia absurda",
-    "items": ["Formato de esquetes", "Objetos ou animais com vida própria", "Multiverso ou realidades paralelas", "Quebra a quarta parede", "Sociedade com regras bizarras", "Protagonista bobo ou ingênuo", "Jornada ou viagem", "Drogas ou alucinação", "Feito por grupo humorístico", "Tom melancólico ou filosófico"]
-  },
-  "comedy_screwball": {
-    "parent": "comedy",
-    "label": "Comédia maluca (Screwball)",
-    "items": ["Ex-casal se reaproximando", "Herdeira ou herdeiro rico", "Homem certinho ou intelectual", "Golpista ou identidade falsa", "Jornalista na trama", "Viagem de ônibus, trem ou navio", "Noivado com outra pessoa", "Patrões e empregados", "Advogados ou tribunal", "Animal causando confusão"]
+    "items": [
+      {
+        "label": "Esquetes",
+        "text": "Sou feito de esquetes?"
+      },
+      {
+        "label": "Objetos com vida",
+        "text": "Objetos ou animais ganham vida própria?"
+      },
+      {
+        "label": "Multiverso",
+        "text": "Tenho multiverso ou realidades paralelas?"
+      },
+      {
+        "label": "Quarta parede",
+        "text": "Quebro a quarta parede?"
+      },
+      {
+        "label": "Regras bizarras",
+        "text": "Minha sociedade tem regras bizarras?"
+      },
+      {
+        "label": "Protagonista ingênuo",
+        "text": "Meu protagonista é bobo ou ingênuo?"
+      },
+      {
+        "label": "Drogas ou alucinação",
+        "text": "Tenho drogas ou alucinações?"
+      },
+      {
+        "label": "Grupo humorístico",
+        "text": "Sou feito por um grupo humorístico?"
+      },
+      {
+        "label": "Tom melancólico",
+        "text": "Meu humor tem um tom melancólico ou filosófico?"
+      }
+    ]
   },
   "comedy_teen": {
-    "parent": "comedy",
-    "label": "Comédia adolescente",
-    "items": ["Ambientado na faculdade", "Perder a virgindade como meta", "Festa como clímax", "Fim do ano letivo ou formatura", "Protagonista mulher", "Panelinha de populares", "Transformação de visual", "Adulto se passando por aluno", "Competição em equipe", "Elemento fantástico"]
+    "items": [
+      {
+        "label": "Faculdade",
+        "text": "Minha história se passa na faculdade?"
+      },
+      {
+        "label": "Perder a virgindade",
+        "text": "Perder a virgindade é a meta?"
+      },
+      {
+        "label": "Festa como clímax",
+        "text": "Uma festa é o clímax?"
+      },
+      {
+        "label": "Fim do ano letivo",
+        "text": "Tudo acontece no fim do ano letivo ou na formatura?"
+      },
+      {
+        "label": "Populares",
+        "text": "Tenho uma panelinha de populares?"
+      },
+      {
+        "label": "Transformação de visual",
+        "text": "Alguém passa por uma transformação de visual?"
+      },
+      {
+        "label": "Adulto como aluno",
+        "text": "Um adulto se passa por aluno?"
+      },
+      {
+        "label": "Competição em equipe",
+        "text": "A turma disputa uma competição?"
+      }
+    ]
   },
-  "comedy_improv": {
-    "parent": "comedy",
-    "label": "Comédia de improviso",
-    "items": ["Falso documentário", "Pegadinhas com pessoas reais", "Atores como eles mesmos", "Elenco grande de comediantes", "Banda ou carreira musical", "Competição ou concurso", "Viagem ou road trip", "Erros de gravação nos créditos", "Amizade masculina no centro", "Personagem vindo da TV ou internet"]
-  },
-  "comedy_observational": {
-    "parent": "comedy",
-    "label": "Comédia de observação",
-    "items": ["Ambiente de trabalho", "Relação de casal ao longo do tempo", "Comediante de stand-up na trama", "Personagem fala com a câmera", "Cidade grande como personagem", "Trama episódica, sem grande objetivo", "Família de várias gerações", "Crise da meia-idade", "Protagonista neurótico", "Vida de solteiro e encontros"]
-  },
-  "drama_melodrama": {
-    "parent": "drama",
-    "label": "Melodrama",
-    "items": ["Doença terminal", "Mãe que se sacrifica pelo filho", "Amor impedido por classe social", "Família separada que se reencontra", "Segredo de família revelado", "Amizade feminina ao longo dos anos", "Narrado em flashback", "Animal de estimação central", "Protagonista morre", "Ambientado em outra época"]
-  },
-  "drama_psychological": {
-    "parent": "drama",
-    "label": "Drama psicológico",
-    "items": ["Doença mental diagnosticada", "Clínica psiquiátrica", "Vício em drogas ou álcool", "Luto como tema central", "Obsessão por perfeição artística", "Terapeuta na trama", "Alucinações ou dupla personalidade", "Linha do tempo embaralhada", "Protagonista solitário e isolado", "Casamento em crise"]
-  },
-  "drama_family": {
-    "parent": "drama",
-    "label": "Drama familiar",
-    "items": ["Divórcio dos pais", "Morte na família como ponto de partida", "Família imigrante", "Adoção ou família não biológica", "Pai ou mãe solo", "Irmãos adultos reunidos", "Viagem em família", "Membro com deficiência", "Dificuldade financeira", "Herança ou propriedade em disputa"]
-  },
-  "drama_romantic": {
-    "parent": "drama",
-    "label": "Drama romântico",
-    "items": ["Casal LGBTQIA+", "Casal não fica junto no final", "Um dos dois morre", "Traição ou caso extraconjugal", "Guerra como pano de fundo", "Reencontro após anos", "Elemento fantástico", "Diferença de classe social", "Romance de poucos dias", "Casal já casado em crise"]
-  },
-  "drama_historical": {
-    "parent": "drama",
-    "label": "Drama histórico",
-    "items": ["Antiguidade (Roma, Egito, Grécia)", "Idade Média", "Segunda Guerra ou Holocausto", "Escravidão", "Ditadura militar", "Realeza ou corte", "Revolta ou revolução", "Ciência ou invenção", "Povos indígenas em destaque", "Protagonista fictício"]
+  "comedy_errors": {
+    "items": [
+      {
+        "label": "Gêmeos ou sósias",
+        "text": "Tenho gêmeos ou sósias causando confusão?"
+      },
+      {
+        "label": "Troca de corpos",
+        "text": "Tenho uma troca de corpos?"
+      },
+      {
+        "label": "Disfarce do sexo oposto",
+        "text": "Alguém se disfarça do sexo oposto?"
+      },
+      {
+        "label": "Confundido com outra pessoa",
+        "text": "Meu protagonista é confundido com outra pessoa?"
+      },
+      {
+        "label": "Cadáver para esconder",
+        "text": "Tem um cadáver que precisa ser escondido?"
+      },
+      {
+        "label": "Objeto trocado ou perdido",
+        "text": "A confusão começa com um objeto trocado ou perdido?"
+      },
+      {
+        "label": "Um dia ou uma noite",
+        "text": "Tudo acontece em um único dia ou noite?"
+      },
+      {
+        "label": "Tramas que se cruzam",
+        "text": "Tenho vários grupos cujas tramas se cruzam?"
+      },
+      {
+        "label": "Ex-casal se reaproximando",
+        "text": "Tenho um ex-casal se reaproximando?"
+      },
+      {
+        "label": "Casal que vive discutindo",
+        "text": "Meu casal protagonista vive discutindo?"
+      }
+    ]
   },
   "drama_biographical": {
-    "parent": "drama",
-    "label": "Drama biográfico",
-    "items": ["Músico ou cantor", "Atleta", "Cientista ou inventor", "Político ou líder", "Empresário", "Artista, escritor ou ator", "Criminoso ou golpista", "Biografada é mulher", "Vício em drogas ou álcool", "Abrange décadas da vida"]
+    "items": [
+      {
+        "label": "Músico ou cantor",
+        "text": "Sou a biografia de um músico ou cantor?"
+      },
+      {
+        "label": "Atleta",
+        "text": "Sou a biografia de um atleta?"
+      },
+      {
+        "label": "Cientista ou inventor",
+        "text": "Sou a biografia de um cientista ou inventor?"
+      },
+      {
+        "label": "Político ou líder",
+        "text": "Sou a biografia de um político ou líder?"
+      },
+      {
+        "label": "Empresário",
+        "text": "Sou a biografia de um empresário?"
+      },
+      {
+        "label": "Artista, escritor ou ator",
+        "text": "Sou a biografia de um artista, escritor ou ator?"
+      },
+      {
+        "label": "Criminoso ou golpista",
+        "text": "Sou a biografia de um criminoso ou golpista?"
+      },
+      {
+        "label": "Décadas de vida",
+        "text": "Acompanho décadas da vida do biografado?"
+      },
+      {
+        "label": "Morreu jovem",
+        "text": "Meu biografado morreu jovem?"
+      }
+    ]
+  },
+  "drama_family": {
+    "items": [
+      {
+        "label": "Divórcio",
+        "text": "Os pais estão se divorciando?"
+      },
+      {
+        "label": "Morte na família",
+        "text": "Uma morte na família dá início à história?"
+      },
+      {
+        "label": "Família imigrante",
+        "text": "Acompanho uma família imigrante?"
+      },
+      {
+        "label": "Adoção",
+        "text": "Tenho adoção ou uma família não biológica?"
+      },
+      {
+        "label": "Pai ou mãe solo",
+        "text": "Um pai ou mãe cria os filhos sozinho?"
+      },
+      {
+        "label": "Irmãos adultos",
+        "text": "Irmãos adultos se reúnem?"
+      },
+      {
+        "label": "Deficiência",
+        "text": "Alguém da família tem uma deficiência?"
+      },
+      {
+        "label": "Dificuldade financeira",
+        "text": "A família passa por dificuldade financeira?"
+      },
+      {
+        "label": "Herança",
+        "text": "A família disputa uma herança ou propriedade?"
+      }
+    ]
   },
   "drama_social": {
-    "parent": "drama",
-    "label": "Drama social",
-    "items": ["Periferia ou favela", "Trabalho doméstico", "Racismo", "Desemprego ou burocracia", "Greve ou sindicato", "Criança protagonista", "AIDS ou epidemia", "Violência policial", "Migração ou refugiados", "Falta de moradia"]
-  },
-  "drama_political": {
-    "parent": "drama",
-    "label": "Drama político",
-    "items": ["Campanha eleitoral", "Jornalistas investigando o poder", "Presidente real como personagem", "Regime autoritário", "Militância ou luta armada", "Desaparecidos políticos", "Crise internacional", "Realeza", "Políticos fictícios", "Escândalo de corrupção"]
+    "items": [
+      {
+        "label": "Periferia ou favela",
+        "text": "Minha história se passa numa periferia ou favela?"
+      },
+      {
+        "label": "Desemprego ou burocracia",
+        "text": "Meu protagonista luta contra o desemprego ou a burocracia?"
+      },
+      {
+        "label": "Greve ou sindicato",
+        "text": "Tenho uma greve ou luta sindical?"
+      },
+      {
+        "label": "Violência policial",
+        "text": "Abordo violência policial?"
+      },
+      {
+        "label": "Migração ou refúgio",
+        "text": "Meus personagens são imigrantes ou refugiados?"
+      },
+      {
+        "label": "Epidemia",
+        "text": "Abordo uma epidemia, como a AIDS?"
+      },
+      {
+        "label": "Ditadura",
+        "text": "Minha história se passa sob uma ditadura?"
+      },
+      {
+        "label": "Campanha eleitoral",
+        "text": "Acompanho uma campanha eleitoral?"
+      },
+      {
+        "label": "Jornalistas e poder",
+        "text": "Tenho jornalistas investigando o poder?"
+      }
+    ]
   },
   "drama_courtroom": {
-    "parent": "drama",
-    "label": "Drama judicial",
-    "items": ["Júri em destaque", "Pena de morte", "Advogado desacreditado", "Processo contra empresa", "Tribunal militar", "Inocente condenado", "Racismo no caso", "Guarda de filhos", "Julgamento histórico real", "Protagonista é o acusado"]
+    "items": [
+      {
+        "label": "Júri em destaque",
+        "text": "O júri tem papel de destaque?"
+      },
+      {
+        "label": "Pena de morte",
+        "text": "O réu pode ser condenado à morte?"
+      },
+      {
+        "label": "Advogado desacreditado",
+        "text": "Meu advogado protagonista está desacreditado?"
+      },
+      {
+        "label": "Processo contra empresa",
+        "text": "O processo é contra uma grande empresa?"
+      },
+      {
+        "label": "Tribunal militar",
+        "text": "O julgamento acontece num tribunal militar?"
+      },
+      {
+        "label": "Inocente condenado",
+        "text": "Um inocente foi ou pode ser condenado?"
+      },
+      {
+        "label": "Guarda de filhos",
+        "text": "A disputa é pela guarda de filhos?"
+      },
+      {
+        "label": "Julgamento real",
+        "text": "Retrato um julgamento real e histórico?"
+      },
+      {
+        "label": "Cliente culpado",
+        "text": "O cliente do advogado se revela culpado?"
+      }
+    ]
   },
   "drama_coming_of_age": {
-    "parent": "drama",
-    "label": "Drama de amadurecimento",
-    "items": ["Protagonista criança", "Protagonista já adulto", "Descoberta da sexualidade", "Grupo de amigos", "Professor ou mentor marcante", "Sonho artístico", "Férias de verão", "Morte de alguém próximo", "Várias fases da vida", "Adulto relembrando a infância"]
-  },
-  "drama_tragedy": {
-    "parent": "drama",
-    "label": "Tragédia",
-    "items": ["Adaptação de Shakespeare", "Mito ou tragédia grega", "Ascensão e queda", "Rixa entre famílias", "Ciúme como motor", "Disputa por trono ou herança", "Criança como vítima", "Profecia ou presságio", "Começa pelo desfecho", "Ambiente rural isolado"]
+    "items": [
+      {
+        "label": "Já adulto",
+        "text": "Meu protagonista já é adulto?"
+      },
+      {
+        "label": "Sexualidade",
+        "text": "Meu protagonista descobre a própria sexualidade?"
+      },
+      {
+        "label": "Grupo de amigos",
+        "text": "Acompanho um grupo de amigos?"
+      },
+      {
+        "label": "Mentor marcante",
+        "text": "Um professor ou mentor marca o protagonista?"
+      },
+      {
+        "label": "Sonho artístico",
+        "text": "Meu protagonista tem um sonho artístico?"
+      },
+      {
+        "label": "Férias de verão",
+        "text": "Tudo acontece nas férias de verão?"
+      },
+      {
+        "label": "Morte próxima",
+        "text": "A morte de alguém próximo marca o protagonista?"
+      },
+      {
+        "label": "Várias fases",
+        "text": "Acompanho várias fases da vida?"
+      },
+      {
+        "label": "Adulto relembrando",
+        "text": "Um adulto relembra a infância?"
+      }
+    ]
   },
   "drama_sports": {
-    "parent": "drama",
-    "label": "Drama esportivo",
-    "items": ["Boxe ou luta", "Futebol", "Esporte americano (futebol americano, beisebol, basquete)", "Automobilismo", "Olimpíadas", "Treinador como protagonista", "Atleta mulher", "Baseado em história real", "Protagonista perde a disputa final", "Preconceito como obstáculo"]
+    "items": [
+      {
+        "label": "Boxe ou luta",
+        "text": "Meu esporte é boxe ou luta?"
+      },
+      {
+        "label": "Futebol",
+        "text": "Meu esporte é futebol?"
+      },
+      {
+        "label": "Esporte americano",
+        "text": "Meu esporte é futebol americano, beisebol ou basquete?"
+      },
+      {
+        "label": "Automobilismo",
+        "text": "Meu esporte é automobilismo?"
+      },
+      {
+        "label": "Olimpíadas",
+        "text": "Chego às Olimpíadas?"
+      },
+      {
+        "label": "Treinador",
+        "text": "Meu protagonista é o treinador?"
+      },
+      {
+        "label": "Time de azarões",
+        "text": "Acompanho um time de azarões?"
+      },
+      {
+        "label": "Perde a final",
+        "text": "Meu protagonista perde a disputa final?"
+      }
+    ]
   },
-  "drama_war": {
-    "parent": "drama",
-    "label": "Drama de guerra",
-    "items": ["Primeira Guerra Mundial", "Segunda Guerra Mundial", "Guerra do Vietnã", "Iraque ou Afeganistão", "Visto pelo lado derrotado ou inimigo", "Civis como protagonistas", "Campo de prisioneiros", "Volta para casa e trauma", "Treinamento militar", "Combate no mar ou no ar"]
+  "drama_psychological": {
+    "items": [
+      {
+        "label": "Doença mental",
+        "text": "Meu protagonista tem uma doença mental diagnosticada?"
+      },
+      {
+        "label": "Clínica psiquiátrica",
+        "text": "Minha história passa por uma clínica psiquiátrica?"
+      },
+      {
+        "label": "Luto",
+        "text": "O luto é o tema central?"
+      },
+      {
+        "label": "Perfeição artística",
+        "text": "Meu protagonista é obcecado pela perfeição artística?"
+      },
+      {
+        "label": "Terapeuta",
+        "text": "Tenho um terapeuta na trama?"
+      },
+      {
+        "label": "Alucinações",
+        "text": "Meu protagonista tem alucinações ou dupla personalidade?"
+      },
+      {
+        "label": "Fora de ordem",
+        "text": "Conto a história fora de ordem?"
+      },
+      {
+        "label": "Isolamento",
+        "text": "Meu protagonista é solitário e isolado?"
+      },
+      {
+        "label": "Casamento em crise",
+        "text": "Acompanho um casamento em crise?"
+      }
+    ]
   },
-  "drama_period": {
-    "parent": "drama",
-    "label": "Drama de época",
-    "items": ["Adaptação de romance clássico", "Antes de 1800", "Século XIX", "Entre 1900 e 1960", "Casamento arranjado ou por interesse", "Herança ou dinheiro de família", "Criados e patrões", "Irmãs como protagonistas", "Adultério", "Protagonista artista ou escritora"]
-  },
-  "fantasy_high": {
-    "parent": "fantasy",
-    "label": "Alta fantasia",
-    "items": ["Elfos ou anões", "Dragões", "Objeto mágico em disputa", "Escolhido por uma profecia", "Grupo de aventureiros", "Mago como mentor", "Protagonista não humano", "Batalha entre exércitos", "Adaptado de livro ou jogo", "Criaturas feitas com bonecos"]
-  },
-  "fantasy_low": {
-    "parent": "fantasy",
-    "label": "Baixa fantasia",
-    "items": ["Mundo real reconhecível", "Cavaleiros e espadas", "Um único elemento mágico", "Maldição", "Fantasma ou espírito", "Bruxas", "Imortalidade ou idade anormal", "Realismo mágico latino", "Criatura misteriosa", "Romance no centro"]
-  },
-  "fantasy_dark": {
-    "parent": "fantasy",
-    "label": "Fantasia sombria",
-    "items": ["Protagonista criança", "Guerra ou ditadura como pano de fundo", "Releitura de conto de fadas", "Caçador de monstros", "Stop-motion", "Mundo dos mortos", "Pacto com criatura", "Bruxa como vilã", "Clima gótico ou vitoriano", "Final trágico"]
-  },
-  "fantasy_urban": {
-    "parent": "fantasy",
-    "label": "Fantasia urbana",
-    "items": ["Mundo mágico escondido", "Cidade grande reconhecível", "Vampiros ou lobisomens", "Investigador do sobrenatural", "Escola ou treinamento de magia", "Anjos e demônios", "Criaturas soltas na cidade", "Personagens de ficção no mundo real", "Adolescente descobre ser especial", "Romance entre humano e criatura"]
+  "drama_historical": {
+    "items": [
+      {
+        "label": "Antiguidade",
+        "text": "Minha história se passa na Antiguidade (Roma, Egito, Grécia)?"
+      },
+      {
+        "label": "Idade Média",
+        "text": "Minha história se passa na Idade Média?"
+      },
+      {
+        "label": "Século XIX",
+        "text": "Minha história se passa no século XIX?"
+      },
+      {
+        "label": "1900 a 1960",
+        "text": "Minha história se passa entre 1900 e 1960?"
+      },
+      {
+        "label": "Escravidão",
+        "text": "Abordo a escravidão?"
+      },
+      {
+        "label": "Ditadura militar",
+        "text": "Abordo uma ditadura militar?"
+      },
+      {
+        "label": "Realeza ou corte",
+        "text": "Retrato a realeza ou uma corte?"
+      },
+      {
+        "label": "Revolução",
+        "text": "Minha história envolve uma revolta ou revolução?"
+      },
+      {
+        "label": "Romance clássico",
+        "text": "Sou adaptado de um romance clássico da literatura?"
+      },
+      {
+        "label": "Casamento por interesse",
+        "text": "Tenho um casamento arranjado ou por interesse?"
+      }
+    ]
   },
   "fantasy_epic": {
-    "parent": "fantasy",
-    "label": "Fantasia épica",
-    "items": ["Guerra entre reinos", "Herdeiro do trono no exílio", "Exército de mortos ou das trevas", "Inspirado em cultura não europeia", "Cerco a castelo ou cidade", "Criaturas gigantes em batalha", "Morte do mentor", "Traição dentro do reino", "Guerreira protagonista", "Vilão é um tirano humano"]
+    "items": [
+      {
+        "label": "Elfos ou anões",
+        "text": "Tenho elfos ou anões?"
+      },
+      {
+        "label": "Herdeiro no exílio",
+        "text": "Tenho um herdeiro do trono no exílio?"
+      },
+      {
+        "label": "Exército das trevas",
+        "text": "Tenho um exército de mortos ou das trevas?"
+      },
+      {
+        "label": "Grupo de aventureiros",
+        "text": "Acompanho um grupo de aventureiros numa missão?"
+      },
+      {
+        "label": "Mago mentor",
+        "text": "Meu protagonista tem um mago como mentor?"
+      },
+      {
+        "label": "Bárbaro solitário",
+        "text": "Meu herói é um guerreiro bárbaro solitário?"
+      },
+      {
+        "label": "Cultura não europeia",
+        "text": "Meu mundo se inspira numa cultura não europeia?"
+      },
+      {
+        "label": "Traição no reino",
+        "text": "Tenho uma traição dentro do reino?"
+      },
+      {
+        "label": "Senhor das trevas",
+        "text": "Meu grande vilão é um feiticeiro ou senhor das trevas?"
+      }
+    ]
   },
-  "fantasy_sword_sorcery": {
-    "parent": "fantasy",
-    "label": "Espada e feitiçaria",
-    "items": ["Herói bárbaro solitário", "Heroína guerreira", "Motivado por vingança", "Escravizado no início", "Fala com animais", "Seita ou culto maligno", "Arma lendária", "Princesa a resgatar", "Grupo de mercenários ou ladrões", "Tom cômico ou paródico"]
+  "fantasy_dark": {
+    "items": [
+      {
+        "label": "Guerra ou ditadura",
+        "text": "Uma guerra ou ditadura real é pano de fundo?"
+      },
+      {
+        "label": "Releitura sombria",
+        "text": "Sou uma releitura sombria de conto de fadas?"
+      },
+      {
+        "label": "Caçador de monstros",
+        "text": "Meu protagonista caça monstros?"
+      },
+      {
+        "label": "Mundo dos mortos",
+        "text": "Visito o mundo dos mortos?"
+      },
+      {
+        "label": "Pacto",
+        "text": "Alguém faz um pacto com uma criatura?"
+      },
+      {
+        "label": "Bruxa vilã",
+        "text": "A vilã é uma bruxa?"
+      },
+      {
+        "label": "Clima gótico",
+        "text": "Tenho clima gótico ou vitoriano?"
+      },
+      {
+        "label": "Final trágico",
+        "text": "Tenho um final trágico?"
+      }
+    ]
+  },
+  "fantasy_urban": {
+    "items": [
+      {
+        "label": "Mundo mágico escondido",
+        "text": "Existe um mundo mágico escondido no nosso?"
+      },
+      {
+        "label": "Vampiros ou lobisomens",
+        "text": "Tenho vampiros ou lobisomens?"
+      },
+      {
+        "label": "Investigador do sobrenatural",
+        "text": "Tenho um investigador do sobrenatural?"
+      },
+      {
+        "label": "Escola de magia",
+        "text": "Tenho uma escola ou treinamento de magia?"
+      },
+      {
+        "label": "Anjos e demônios",
+        "text": "Tenho anjos e demônios?"
+      },
+      {
+        "label": "Desejo realizado",
+        "text": "Tudo começa com um desejo que se realiza?"
+      },
+      {
+        "label": "Troca de corpos",
+        "text": "Tenho uma troca de corpos?"
+      },
+      {
+        "label": "Brinquedo ganha vida",
+        "text": "Um brinquedo ou boneco ganha vida?"
+      },
+      {
+        "label": "Fantasma entre vivos",
+        "text": "Um fantasma convive com os vivos?"
+      },
+      {
+        "label": "Humano e criatura",
+        "text": "Tenho um romance entre um humano e uma criatura?"
+      }
+    ]
   },
   "fantasy_fairy_tale": {
-    "parent": "fantasy",
-    "label": "Fantasia de contos de fadas",
-    "items": ["Princesa protagonista", "Releitura moderna ou irônica", "Ponto de vista do vilão", "Madrasta ou bruxa má", "Maldição quebrada pelo amor", "Transformação em animal", "Vários contos misturados", "Parte no mundo real atual", "Personagens cantam", "Fada ou fada-madrinha"]
+    "items": [
+      {
+        "label": "Princesa",
+        "text": "Minha protagonista é uma princesa?"
+      },
+      {
+        "label": "Releitura moderna",
+        "text": "Sou uma releitura moderna ou irônica?"
+      },
+      {
+        "label": "Ponto de vista do vilão",
+        "text": "Conto a história pelo ponto de vista do vilão?"
+      },
+      {
+        "label": "Madrasta ou bruxa",
+        "text": "Tenho uma madrasta ou bruxa má?"
+      },
+      {
+        "label": "Maldição e amor",
+        "text": "Uma maldição é quebrada pelo amor?"
+      },
+      {
+        "label": "Transformação em animal",
+        "text": "Alguém é transformado em animal?"
+      },
+      {
+        "label": "Vários contos",
+        "text": "Misturo vários contos de fadas?"
+      },
+      {
+        "label": "Mundo real",
+        "text": "Parte da história se passa no mundo real atual?"
+      },
+      {
+        "label": "Fada-madrinha",
+        "text": "Tenho uma fada ou fada-madrinha?"
+      }
+    ]
   },
   "fantasy_mythological": {
-    "parent": "fantasy",
-    "label": "Fantasia mitológica",
-    "items": ["Mitologia grega", "Mitologia nórdica", "Mitologia egípcia", "Mitologia asiática ou polinésia", "Mito em cenário moderno", "Protagonista semideus", "Deuses aparecem em cena", "Monstros mitológicos clássicos", "Visita ao mundo dos mortos", "Viagem pelo mar"]
+    "items": [
+      {
+        "label": "Grega",
+        "text": "Uso a mitologia grega?"
+      },
+      {
+        "label": "Nórdica",
+        "text": "Uso a mitologia nórdica?"
+      },
+      {
+        "label": "Egípcia",
+        "text": "Uso a mitologia egípcia?"
+      },
+      {
+        "label": "Asiática ou polinésia",
+        "text": "Uso uma mitologia asiática ou polinésia?"
+      },
+      {
+        "label": "Mito moderno",
+        "text": "Trago um mito para os dias de hoje?"
+      },
+      {
+        "label": "Semideus",
+        "text": "Meu protagonista é um semideus?"
+      },
+      {
+        "label": "Deuses em cena",
+        "text": "Deuses aparecem em cena?"
+      },
+      {
+        "label": "Mundo dos mortos",
+        "text": "Visito o mundo dos mortos?"
+      }
+    ]
   },
   "fantasy_portal": {
-    "parent": "fantasy",
-    "label": "Fantasia de portal",
-    "items": ["Portal é um objeto comum", "Entram num livro, jogo ou tela", "Algo do outro mundo invade o nosso", "Protagonista criança", "Irmãos vão juntos", "Precisa resgatar alguém", "Esperado por uma profecia", "Tempo passa diferente lá", "Pode ter sido um sonho", "Bruxa ou rainha má governa o outro mundo"]
-  },
-  "fantasy_contemporary": {
-    "parent": "fantasy",
-    "label": "Fantasia contemporânea",
-    "items": ["Desejo que se realiza", "Troca de corpos", "Loop temporal", "Objeto mágico", "Brinquedo ou boneco ganha vida", "Deus ou anjo aparece", "Criança com poderes", "Bruxas", "Família inteira mágica", "Fantasma convivendo com vivos"]
-  },
-  "fantasy_superhero": {
-    "parent": "fantasy",
-    "label": "Fantasia de super-heróis",
-    "items": ["Poderes mágicos ou místicos", "Deuses ou seres míticos", "Viagem a outro mundo ou dimensão", "Multiverso", "Herói original, não vindo de HQ", "Tom realista e sério", "Herói que vira vilão", "Vilão como protagonista", "Família ou escola de heróis", "Paródia ou comédia"]
-  },
-  "scifi_hard": {
-    "parent": "scifi",
-    "label": "Ficção científica hard",
-    "items": ["Missão no espaço", "Astronauta sozinho", "Viagem a Marte", "Cientista protagonista", "Computador ou IA de bordo", "Contato com alienígenas", "Terra em crise ambiental", "Invenção de laboratório", "Tempo não linear", "Vírus ou ameaça biológica"]
-  },
-  "scifi_soft": {
-    "parent": "scifi",
-    "label": "Ficção científica soft",
-    "items": ["Memória apagada ou implantada", "Sonho ou realidade simulada", "Encolher ou crescer", "Droga ou chip que amplia a mente", "Transformação após experimento", "Clonagem ou cópias humanas", "Romance no centro", "Alienígena amigável", "Crianças protagonistas", "Cientista excêntrico"]
+    "items": [
+      {
+        "label": "Objeto comum",
+        "text": "O portal é um objeto comum (armário, espelho, porta)?"
+      },
+      {
+        "label": "Livro, jogo ou tela",
+        "text": "Entro num livro, jogo ou tela?"
+      },
+      {
+        "label": "Invasão do nosso mundo",
+        "text": "Algo do outro mundo invade o nosso?"
+      },
+      {
+        "label": "Irmãos juntos",
+        "text": "Irmãos atravessam juntos?"
+      },
+      {
+        "label": "Resgate",
+        "text": "Atravesso para resgatar alguém?"
+      },
+      {
+        "label": "Tempo diferente",
+        "text": "O tempo passa diferente do outro lado?"
+      },
+      {
+        "label": "Foi um sonho?",
+        "text": "Tudo pode ter sido um sonho?"
+      },
+      {
+        "label": "Rainha má",
+        "text": "Uma bruxa ou rainha má governa o outro mundo?"
+      }
+    ]
   },
   "scifi_space_opera": {
-    "parent": "scifi",
-    "label": "Ópera espacial",
-    "items": ["Império galáctico tirano", "Herdeiro de família nobre", "Poderes místicos", "Contrabandistas ou foras da lei", "Planeta deserto", "Humano comum levado ao espaço", "Robôs ajudantes", "Duelos com espadas", "Tripulação de nave oficial", "Revelação de parentesco"]
+    "items": [
+      {
+        "label": "Império galáctico",
+        "text": "Tenho um império galáctico tirano?"
+      },
+      {
+        "label": "Poderes místicos",
+        "text": "Meus personagens têm poderes místicos?"
+      },
+      {
+        "label": "Contrabandistas",
+        "text": "Tenho contrabandistas ou foras da lei espaciais?"
+      },
+      {
+        "label": "Planeta deserto",
+        "text": "Passo por um planeta deserto?"
+      },
+      {
+        "label": "Duelos com espadas",
+        "text": "Tenho duelos com espadas?"
+      },
+      {
+        "label": "Tripulação oficial",
+        "text": "Acompanho a tripulação de uma nave oficial?"
+      },
+      {
+        "label": "Revelação de parentesco",
+        "text": "Tenho uma revelação de parentesco?"
+      },
+      {
+        "label": "Inimigo inseto ou criatura",
+        "text": "Os humanos lutam contra insetos ou criaturas alienígenas?"
+      },
+      {
+        "label": "Robôs gigantes ou armaduras",
+        "text": "Tenho robôs gigantes pilotados ou exoesqueletos?"
+      }
+    ]
   },
   "scifi_cyberpunk": {
-    "parent": "scifi",
-    "label": "Cyberpunk",
-    "items": ["Implantes ou corpo cibernético", "Realidade virtual", "Androides idênticos a humanos", "Megacorporação vilã", "Hacker protagonista", "Policial ou caçador de recompensas", "Memórias gravadas ou vendidas", "Poderes psíquicos", "Mente transferida para outro corpo", "Elite vive separada dos pobres"]
-  },
-  "scifi_steampunk": {
-    "parent": "scifi",
-    "label": "Steampunk",
-    "items": ["Dirigíveis ou naves a vapor", "Adaptação de Júlio Verne ou H.G. Wells", "Personagens literários famosos", "Cidade ou castelo que se move", "Londres vitoriana", "Velho Oeste", "Inventor protagonista", "Autômato ou robô mecânico", "Magia junto da tecnologia", "Mundo pós-catástrofe"]
+    "items": [
+      {
+        "label": "Implantes",
+        "text": "Meus personagens têm implantes ou corpos cibernéticos?"
+      },
+      {
+        "label": "Megacorporação",
+        "text": "Uma megacorporação é a vilã?"
+      },
+      {
+        "label": "Hacker",
+        "text": "Meu protagonista é hacker?"
+      },
+      {
+        "label": "Policial ou caçador",
+        "text": "Meu protagonista é policial ou caçador de recompensas?"
+      },
+      {
+        "label": "Memórias",
+        "text": "Memórias são gravadas, vendidas ou implantadas?"
+      },
+      {
+        "label": "Mente transferida",
+        "text": "Uma mente é transferida para outro corpo?"
+      },
+      {
+        "label": "Elite separada",
+        "text": "A elite vive separada dos pobres?"
+      },
+      {
+        "label": "Clima noir",
+        "text": "Tenho clima noir, com cidade escura e chuvosa?"
+      }
+    ]
   },
   "scifi_post_apocalyptic": {
-    "parent": "scifi",
-    "label": "Pós-apocalíptico",
-    "items": ["Guerra nuclear", "Vírus ou pandemia", "Criaturas ou monstros", "Desastre climático", "Causa nunca explicada", "Pais protegendo um filho", "Último sobrevivente", "Jornada até um destino", "Robôs ou máquinas", "Mostra o colapso acontecendo"]
+    "items": [
+      {
+        "label": "Guerra nuclear",
+        "text": "O apocalipse veio de uma guerra nuclear?"
+      },
+      {
+        "label": "Pandemia",
+        "text": "O apocalipse veio de um vírus ou pandemia?"
+      },
+      {
+        "label": "Criaturas",
+        "text": "O mundo foi tomado por criaturas ou monstros?"
+      },
+      {
+        "label": "Desastre climático",
+        "text": "O apocalipse veio de um desastre climático?"
+      },
+      {
+        "label": "Causa misteriosa",
+        "text": "A causa do apocalipse nunca é explicada?"
+      },
+      {
+        "label": "Pais protegendo",
+        "text": "Um pai ou mãe protege o filho?"
+      },
+      {
+        "label": "Último sobrevivente",
+        "text": "Meu protagonista parece ser o último sobrevivente?"
+      },
+      {
+        "label": "Colapso em cena",
+        "text": "Mostro o colapso acontecendo?"
+      }
+    ]
   },
   "scifi_dystopia": {
-    "parent": "scifi",
-    "label": "Distopia",
-    "items": ["Protagonista adolescente", "Jogo ou competição mortal", "Livros ou emoções proibidos", "Vigilância total", "Castas ou controle genético", "Tempo de vida controlado", "Clones", "Sociedade aparentemente perfeita", "Protagonista trabalha para o regime", "Lavagem cerebral"]
-  },
-  "scifi_utopia": {
-    "parent": "scifi",
-    "label": "Utopia",
-    "items": ["Utopia se revela falsa", "Lugar escondido do mundo", "Forasteiro chega à utopia", "Acordado no futuro", "Tecnologia resolve tudo", "Comunidade religiosa ou seita", "Mundo de brinquedo ou de TV", "Harmonia com a natureza", "Juventude ou vida eterna", "Protagonista foge no final"]
+    "items": [
+      {
+        "label": "Jogo mortal",
+        "text": "Minha sociedade tem um jogo ou competição mortal?"
+      },
+      {
+        "label": "Coisas proibidas",
+        "text": "Livros, emoções ou sentimentos são proibidos?"
+      },
+      {
+        "label": "Vigilância total",
+        "text": "O governo vigia tudo?"
+      },
+      {
+        "label": "Castas",
+        "text": "A sociedade é dividida em castas ou pela genética?"
+      },
+      {
+        "label": "Tempo de vida",
+        "text": "O tempo de vida das pessoas é controlado?"
+      },
+      {
+        "label": "Clones",
+        "text": "Tenho clones?"
+      },
+      {
+        "label": "Falsa perfeição",
+        "text": "A sociedade parece perfeita?"
+      },
+      {
+        "label": "Trabalha para o regime",
+        "text": "Meu protagonista trabalha para o regime?"
+      },
+      {
+        "label": "Lavagem cerebral",
+        "text": "As pessoas passam por lavagem cerebral?"
+      }
+    ]
   },
   "scifi_time_travel": {
-    "parent": "scifi",
-    "label": "Viagem no tempo",
-    "items": ["Máquina ou veículo do tempo", "Loop temporal", "Missão para mudar o passado", "Encontra a si mesmo", "Alguém do passado vem ao presente", "Ida ao futuro distante", "Romance através do tempo", "Comunicação entre épocas", "Viaja por dom natural, sem máquina", "Paradoxo de ciclo fechado"]
+    "items": [
+      {
+        "label": "Máquina do tempo",
+        "text": "Viajo numa máquina ou veículo do tempo?"
+      },
+      {
+        "label": "Loop temporal",
+        "text": "Alguém fica preso num loop temporal?"
+      },
+      {
+        "label": "Mudar o passado",
+        "text": "A missão é mudar o passado?"
+      },
+      {
+        "label": "Encontra a si mesmo",
+        "text": "Alguém encontra a si mesmo em outra época?"
+      },
+      {
+        "label": "Do passado ao presente",
+        "text": "Alguém do passado chega ao presente?"
+      },
+      {
+        "label": "Futuro distante",
+        "text": "Alguém vai ao futuro distante?"
+      },
+      {
+        "label": "Romance no tempo",
+        "text": "Tenho um romance através do tempo?"
+      },
+      {
+        "label": "Comunicação entre épocas",
+        "text": "Pessoas de épocas diferentes se comunicam?"
+      },
+      {
+        "label": "Sem máquina",
+        "text": "A viagem acontece sem máquina, por dom ou acaso?"
+      },
+      {
+        "label": "Paradoxo",
+        "text": "Tenho um paradoxo em que o futuro causa o passado?"
+      }
+    ]
   },
   "scifi_alien_invasion": {
-    "parent": "scifi",
-    "label": "Invasão alienígena",
-    "items": ["Aliens disfarçados de humanos", "Naves gigantes sobre cidades", "Família no centro", "Foco em um grupo pequeno", "Militares na linha de frente", "Fraqueza dos aliens descoberta", "Tom de comédia", "Monstros gigantes", "Cidade pequena ou zona rural", "Presidente ou governo em cena"]
+    "items": [
+      {
+        "label": "Disfarçados de humanos",
+        "text": "Os aliens se disfarçam de humanos?"
+      },
+      {
+        "label": "Naves gigantes",
+        "text": "Naves gigantes pairam sobre as cidades?"
+      },
+      {
+        "label": "Família no centro",
+        "text": "Acompanho uma família durante a invasão?"
+      },
+      {
+        "label": "Militares",
+        "text": "Os militares estão na linha de frente?"
+      },
+      {
+        "label": "Fraqueza descoberta",
+        "text": "Os humanos descobrem uma fraqueza dos aliens?"
+      },
+      {
+        "label": "Monstros gigantes",
+        "text": "Os invasores são monstros gigantes?"
+      },
+      {
+        "label": "Zona rural",
+        "text": "A invasão chega a uma cidade pequena ou zona rural?"
+      },
+      {
+        "label": "Governo em cena",
+        "text": "O presidente ou o governo aparece em cena?"
+      }
+    ]
   },
   "scifi_first_contact": {
-    "parent": "scifi",
-    "label": "Primeiro contato",
-    "items": ["Decifrar linguagem ou sinais", "Alien amigo de criança", "Alien chega sozinho", "Alien com aparência humana", "Contato no fundo do mar", "Humanos vão até eles", "Governo tenta capturar o alien", "Alerta para a humanidade", "Cientista protagonista", "Forma alienígena incompreensível"]
-  },
-  "scifi_military": {
-    "parent": "scifi",
-    "label": "Ficção científica militar",
-    "items": ["Inimigo é inseto ou criatura", "Inimigo é IA ou robôs", "Exoesqueleto ou armadura", "Robôs gigantes pilotados", "Super-soldados modificados", "Jovens recrutados", "Batalhas entre naves", "Humanos como invasores", "Viagem no tempo ou loop", "Protagonista mulher"]
-  },
-  "scifi_biopunk": {
-    "parent": "scifi",
-    "label": "Biopunk",
-    "items": ["Clones humanos", "Descobre ser clone ou criado", "Híbrido humano-animal", "Animal geneticamente modificado", "Seleção genética de pessoas", "Órgãos como mercadoria", "Vírus criado em laboratório", "Empresa de biotecnologia vilã", "Criação foge do controle", "Tecnologia orgânica (carne e máquina)"]
+    "items": [
+      {
+        "label": "Decifrar sinais",
+        "text": "É preciso decifrar a linguagem ou os sinais dos aliens?"
+      },
+      {
+        "label": "Amigo de criança",
+        "text": "O alien vira amigo de uma criança?"
+      },
+      {
+        "label": "Chega sozinho",
+        "text": "O alien chega sozinho?"
+      },
+      {
+        "label": "Aparência humana",
+        "text": "O alien tem aparência humana?"
+      },
+      {
+        "label": "Humanos vão até eles",
+        "text": "Os humanos vão até os aliens?"
+      },
+      {
+        "label": "Governo quer capturar",
+        "text": "O governo tenta capturar o alien?"
+      },
+      {
+        "label": "Alerta",
+        "text": "O alien traz um alerta para a humanidade?"
+      },
+      {
+        "label": "Cientista",
+        "text": "Meu protagonista é cientista?"
+      },
+      {
+        "label": "Forma incompreensível",
+        "text": "A forma alienígena é incompreensível?"
+      }
+    ]
   },
   "scifi_ai_robots": {
-    "parent": "scifi",
-    "label": "Robôs e inteligência artificial",
-    "items": ["IA sem corpo físico", "Robô é o protagonista", "Robô amigo de criança", "Máquina quer ser humana", "Romance com máquina", "Máquinas contra a humanidade", "Aparência humana perfeita", "Robôs gigantes", "Mente humana em máquina", "Robô doméstico ou assistente"]
+    "items": [
+      {
+        "label": "IA sem corpo",
+        "text": "Minha inteligência artificial não tem corpo físico?"
+      },
+      {
+        "label": "Amigo de criança",
+        "text": "Um robô vira amigo de uma criança?"
+      },
+      {
+        "label": "Quer ser humana",
+        "text": "A máquina quer ser humana?"
+      },
+      {
+        "label": "Romance com máquina",
+        "text": "Alguém se apaixona por uma máquina?"
+      },
+      {
+        "label": "Contra a humanidade",
+        "text": "As máquinas se voltam contra a humanidade?"
+      },
+      {
+        "label": "Aparência humana",
+        "text": "A máquina tem aparência humana perfeita?"
+      },
+      {
+        "label": "Robôs gigantes",
+        "text": "Tenho robôs gigantes?"
+      },
+      {
+        "label": "Mente em máquina",
+        "text": "Uma mente humana vai para uma máquina?"
+      },
+      {
+        "label": "Robô doméstico",
+        "text": "O robô é doméstico ou assistente?"
+      }
+    ]
+  },
+  "scifi_biopunk": {
+    "items": [
+      {
+        "label": "Clones",
+        "text": "Tenho clones humanos?"
+      },
+      {
+        "label": "Criado em laboratório",
+        "text": "Alguém descobre que foi clonado ou criado em laboratório?"
+      },
+      {
+        "label": "Híbrido",
+        "text": "Tenho um híbrido de humano e animal?"
+      },
+      {
+        "label": "Animal modificado",
+        "text": "Um animal foi modificado geneticamente?"
+      },
+      {
+        "label": "Seleção genética",
+        "text": "As pessoas são selecionadas pela genética?"
+      },
+      {
+        "label": "Órgãos à venda",
+        "text": "Órgãos humanos viram mercadoria?"
+      },
+      {
+        "label": "Vírus de laboratório",
+        "text": "Um vírus foi criado em laboratório?"
+      },
+      {
+        "label": "Empresa vilã",
+        "text": "Uma empresa de biotecnologia é a vilã?"
+      },
+      {
+        "label": "Fora de controle",
+        "text": "A criação foge do controle?"
+      },
+      {
+        "label": "Carne e máquina",
+        "text": "Tenho tecnologia orgânica, misturando carne e máquina?"
+      }
+    ]
+  },
+  "war_ww2": {
+    "items": [
+      {
+        "label": "Dia D",
+        "text": "Mostro o Dia D ou o desembarque na Normandia?"
+      },
+      {
+        "label": "Front oriental",
+        "text": "Minha guerra se passa no front oriental, com soviéticos?"
+      },
+      {
+        "label": "Pacífico",
+        "text": "Minha guerra se passa no Pacífico, contra o Japão?"
+      },
+      {
+        "label": "Ocupação e resistência",
+        "text": "Mostro um país ocupado ou a resistência?"
+      },
+      {
+        "label": "Lado alemão",
+        "text": "Mostro a guerra pelo lado alemão?"
+      },
+      {
+        "label": "Guerra aérea",
+        "text": "Acompanho pilotos ou a guerra aérea?"
+      },
+      {
+        "label": "Marinha ou submarino",
+        "text": "Acompanho a marinha ou um submarino?"
+      },
+      {
+        "label": "Atrás das linhas",
+        "text": "Meus soldados estão numa missão atrás das linhas inimigas?"
+      },
+      {
+        "label": "Fuga de prisioneiros",
+        "text": "Tenho uma fuga de prisioneiros de guerra?"
+      },
+      {
+        "label": "Evacuação ou retirada",
+        "text": "Mostro uma evacuação ou retirada?"
+      }
+    ]
+  },
+  "war_ww1": {
+    "items": [
+      {
+        "label": "Trincheiras",
+        "text": "Minha guerra é nas trincheiras?"
+      },
+      {
+        "label": "Ataque com gás",
+        "text": "Tenho um ataque com gás?"
+      },
+      {
+        "label": "Pilotos",
+        "text": "Acompanho pilotos de avião?"
+      },
+      {
+        "label": "Lado alemão",
+        "text": "Mostro a guerra pelo lado alemão?"
+      },
+      {
+        "label": "Mensagem a entregar",
+        "text": "Meu soldado precisa atravessar o front com uma mensagem?"
+      },
+      {
+        "label": "Oriente Médio",
+        "text": "Minha guerra se passa no Oriente Médio?"
+      },
+      {
+        "label": "Trégua",
+        "text": "Tenho uma trégua entre inimigos?"
+      },
+      {
+        "label": "Corte marcial",
+        "text": "Tenho uma corte marcial ou um fuzilamento?"
+      },
+      {
+        "label": "Cavalos",
+        "text": "Cavalos têm papel importante?"
+      }
+    ]
+  },
+  "war_vietnam": {
+    "items": [
+      {
+        "label": "Patrulha na selva",
+        "text": "Acompanho uma patrulha na selva?"
+      },
+      {
+        "label": "Treinamento militar",
+        "text": "Mostro o treinamento militar?"
+      },
+      {
+        "label": "Volta para casa",
+        "text": "Mostro a volta para casa e o trauma?"
+      },
+      {
+        "label": "Prisioneiro de guerra",
+        "text": "Tenho um prisioneiro de guerra?"
+      },
+      {
+        "label": "Lado vietnamita",
+        "text": "Mostro a guerra pelo lado vietnamita?"
+      },
+      {
+        "label": "Helicópteros",
+        "text": "Helicópteros têm papel importante?"
+      },
+      {
+        "label": "Massacre de civis",
+        "text": "Mostro um massacre de civis?"
+      },
+      {
+        "label": "Drogas entre soldados",
+        "text": "Mostro o uso de drogas entre os soldados?"
+      },
+      {
+        "label": "Jornalista",
+        "text": "Meu protagonista é jornalista ou fotógrafo?"
+      },
+      {
+        "label": "Subindo o rio",
+        "text": "Minha missão sobe um rio de barco?"
+      }
+    ]
+  },
+  "war_modern": {
+    "items": [
+      {
+        "label": "Iraque",
+        "text": "Minha guerra se passa no Iraque?"
+      },
+      {
+        "label": "Afeganistão",
+        "text": "Minha guerra se passa no Afeganistão?"
+      },
+      {
+        "label": "Atirador de elite",
+        "text": "Meu protagonista é atirador de elite?"
+      },
+      {
+        "label": "Desarmar bombas",
+        "text": "Meu protagonista desarma bombas?"
+      },
+      {
+        "label": "Drones",
+        "text": "Mostro drones ou guerra tecnológica?"
+      },
+      {
+        "label": "Forças especiais",
+        "text": "Acompanho uma missão real das forças especiais?"
+      },
+      {
+        "label": "Mercenários",
+        "text": "Tenho mercenários ou soldados contratados?"
+      },
+      {
+        "label": "Jornalista",
+        "text": "Meu protagonista é jornalista?"
+      },
+      {
+        "label": "Trauma na volta",
+        "text": "Mostro o trauma de quem volta para casa?"
+      },
+      {
+        "label": "África ou Bálcãs",
+        "text": "Minha guerra se passa na África ou nos Bálcãs?"
+      }
+    ]
+  },
+  "war_ancient": {
+    "items": [
+      {
+        "label": "Roma",
+        "text": "Minha guerra envolve o Império Romano?"
+      },
+      {
+        "label": "Grécia ou Esparta",
+        "text": "Minha guerra envolve gregos ou espartanos?"
+      },
+      {
+        "label": "Gladiadores",
+        "text": "Tenho gladiadores?"
+      },
+      {
+        "label": "Cruzadas",
+        "text": "Minha guerra se passa nas Cruzadas?"
+      },
+      {
+        "label": "Reinos britânicos",
+        "text": "Minha guerra se passa na Escócia ou Inglaterra medieval?"
+      },
+      {
+        "label": "Vikings",
+        "text": "Tenho vikings?"
+      },
+      {
+        "label": "Samurais",
+        "text": "Minha guerra se passa no Japão feudal?"
+      },
+      {
+        "label": "Grande batalha",
+        "text": "Tenho uma grande batalha campal?"
+      },
+      {
+        "label": "Rei ou imperador",
+        "text": "Meu protagonista é rei ou imperador?"
+      },
+      {
+        "label": "Disputa pelo trono",
+        "text": "Tenho uma disputa pelo trono?"
+      }
+    ]
+  },
+  "mystery_whodunit": {
+    "items": [
+      {
+        "label": "Suspeitos isolados",
+        "text": "Os suspeitos estão presos num só lugar?"
+      },
+      {
+        "label": "Família rica e herança",
+        "text": "Tenho uma família rica e uma herança em jogo?"
+      },
+      {
+        "label": "Durante uma viagem",
+        "text": "O crime acontece durante uma viagem (trem, navio, ilha)?"
+      },
+      {
+        "label": "Caso antigo reaberto",
+        "text": "Um caso antigo é reaberto?"
+      },
+      {
+        "label": "Detetive envolvido com suspeito",
+        "text": "O investigador se envolve com um suspeito?"
+      },
+      {
+        "label": "Mais de uma morte",
+        "text": "O assassino ataca mais de uma vez?"
+      },
+      {
+        "label": "Todos têm motivo",
+        "text": "Quase todos os suspeitos tinham motivo?"
+      },
+      {
+        "label": "Revelação com todos reunidos",
+        "text": "O culpado é revelado com todos reunidos?"
+      },
+      {
+        "label": "Culpado da família",
+        "text": "O culpado é alguém da família da vítima?"
+      }
+    ]
+  },
+  "mystery_detective": {
+    "items": [
+      {
+        "label": "Detetive da literatura",
+        "text": "Meu detetive é um personagem clássico da literatura?"
+      },
+      {
+        "label": "Detetive particular",
+        "text": "Meu detetive é particular, e não da polícia?"
+      },
+      {
+        "label": "Detetive amador",
+        "text": "Meu detetive é amador?"
+      },
+      {
+        "label": "Parceiro fiel",
+        "text": "Meu detetive tem um parceiro ou ajudante fiel?"
+      },
+      {
+        "label": "Arqui-inimigo",
+        "text": "Meu detetive tem um arqui-inimigo?"
+      },
+      {
+        "label": "Métodos excêntricos",
+        "text": "Meu detetive tem métodos excêntricos de dedução?"
+      },
+      {
+        "label": "Passado traumático",
+        "text": "Meu detetive é atormentado pelo passado?"
+      },
+      {
+        "label": "Vários casos",
+        "text": "Meu detetive resolve mais de um caso?"
+      },
+      {
+        "label": "Inglaterra",
+        "text": "Minha história se passa na Inglaterra?"
+      }
+    ]
+  },
+  "mystery_noir": {
+    "items": [
+      {
+        "label": "Detetive cínico",
+        "text": "Meu protagonista é um detetive particular cínico?"
+      },
+      {
+        "label": "Femme fatale",
+        "text": "Tenho uma femme fatale?"
+      },
+      {
+        "label": "Narração em off",
+        "text": "Meu protagonista narra a história em off?"
+      },
+      {
+        "label": "Preto e branco",
+        "text": "Sou em preto e branco?"
+      },
+      {
+        "label": "Noir clássico",
+        "text": "Sou um noir clássico dos anos 40 ou 50?"
+      },
+      {
+        "label": "Neo-noir",
+        "text": "Sou um neo-noir moderno?"
+      },
+      {
+        "label": "Cidade à noite",
+        "text": "Minha história se passa numa cidade noturna e chuvosa?"
+      },
+      {
+        "label": "Inocente arrastado",
+        "text": "Meu protagonista é um homem comum arrastado para o crime?"
+      },
+      {
+        "label": "Crime por dinheiro",
+        "text": "O crime é por dinheiro ou seguro de vida?"
+      },
+      {
+        "label": "Final pessimista",
+        "text": "Tenho um final pessimista?"
+      }
+    ]
+  },
+  "mystery_puzzle": {
+    "items": [
+      {
+        "label": "Perda de memória",
+        "text": "Meu protagonista perdeu a memória?"
+      },
+      {
+        "label": "Narrador não confiável",
+        "text": "Meu narrador não é confiável?"
+      },
+      {
+        "label": "Fora de ordem",
+        "text": "Conto a história fora de ordem?"
+      },
+      {
+        "label": "Realidade ou imaginação",
+        "text": "É difícil saber o que é real e o que é imaginação?"
+      },
+      {
+        "label": "Dupla personalidade",
+        "text": "Tenho um personagem com dupla personalidade?"
+      },
+      {
+        "label": "Hospital psiquiátrico",
+        "text": "Minha história passa por um hospital psiquiátrico?"
+      },
+      {
+        "label": "Eventos se repetem",
+        "text": "Os mesmos eventos se repetem?"
+      },
+      {
+        "label": "Pistas escondidas",
+        "text": "Escondo pistas que só se notam vendo de novo?"
+      },
+      {
+        "label": "Protagonista faz parte do mistério",
+        "text": "Meu protagonista descobre que faz parte do mistério?"
+      },
+      {
+        "label": "Final aberto",
+        "text": "Tenho um final aberto à interpretação?"
+      }
+    ]
+  },
+  "mystery_missing": {
+    "items": [
+      {
+        "label": "Criança desaparecida",
+        "text": "Quem desapareceu é uma criança?"
+      },
+      {
+        "label": "Cônjuge desaparecido",
+        "text": "Quem desapareceu é a esposa ou o marido?"
+      },
+      {
+        "label": "Adolescente desaparecido",
+        "text": "Quem desapareceu é um adolescente?"
+      },
+      {
+        "label": "Família investiga",
+        "text": "A família investiga por conta própria?"
+      },
+      {
+        "label": "Cidade com segredos",
+        "text": "Uma cidade pequena esconde segredos?"
+      },
+      {
+        "label": "Família sob suspeita",
+        "text": "A polícia suspeita de alguém da família?"
+      },
+      {
+        "label": "Sumiu em viagem",
+        "text": "O desaparecimento acontece numa viagem?"
+      },
+      {
+        "label": "Contado por telas",
+        "text": "Conto a história por telas de computador e celular?"
+      },
+      {
+        "label": "Pessoa reaparece",
+        "text": "A pessoa desaparecida reaparece?"
+      },
+      {
+        "label": "Anos de sumiço",
+        "text": "A pessoa sumiu há anos?"
+      }
+    ]
+  },
+  "mystery_supernatural": {
+    "items": [
+      {
+        "label": "Fantasma revela crime",
+        "text": "Um fantasma ajuda a revelar um crime?"
+      },
+      {
+        "label": "Médium ou vidente",
+        "text": "Tenho um médium ou vidente?"
+      },
+      {
+        "label": "Visões do futuro",
+        "text": "Alguém tem visões do futuro?"
+      },
+      {
+        "label": "Lenda local",
+        "text": "O mistério gira em torno de uma lenda local?"
+      },
+      {
+        "label": "Vila isolada",
+        "text": "Minha história se passa numa vila ou ilha isolada?"
+      },
+      {
+        "label": "Livro ou objeto oculto",
+        "text": "Tenho um livro ou objeto oculto?"
+      },
+      {
+        "label": "Quase-morte",
+        "text": "Alguém passa por uma experiência de quase-morte?"
+      },
+      {
+        "label": "Explicação racional",
+        "text": "O mistério tem explicação racional no final?"
+      },
+      {
+        "label": "Seita",
+        "text": "Tenho uma seita ou culto?"
+      }
+    ]
   },
   "musical_backstage": {
-    "parent": "musical",
-    "label": "Musical de bastidores",
-    "items": ["Espetáculo de teatro ou Broadway", "Indústria do cinema", "Cabaré ou boate", "Circo", "Grupo vocal ou banda", "Novata substitui a estrela", "Uma carreira sobe, outra cai", "Produtor ou diretor protagonista", "Escola de artes", "Baseado em pessoas reais"]
-  },
-  "musical_integrated": {
-    "parent": "musical",
-    "label": "Musical integrado",
-    "items": ["Adaptado da Broadway", "Totalmente cantado", "Gangues ou grupos rivais", "Babá ou governanta", "Guerra ou revolução", "Órfãos ou pobreza", "Comunidade imigrante", "Vigarista protagonista", "Assassinato na trama", "Casal não fica junto"]
-  },
-  "musical_revue": {
-    "parent": "musical",
-    "label": "Musical de revista",
-    "items": ["Sem enredo contínuo", "Mestre de cerimônias", "Animação", "Música clássica", "Carnaval ou marchinhas", "Entreter tropas na guerra", "Estrelas como elas mesmas", "Rádio como fio condutor", "Trechos de filmes antigos", "Ritmos latino-americanos"]
-  },
-  "musical_romantic": {
-    "parent": "musical",
-    "label": "Musical romântico",
-    "items": ["Par de dançarinos", "Paris como cenário", "Amor entre mundos diferentes", "Casal não fica junto", "Um dos amantes morre", "Casal faz música junto", "Ambiente escolar", "Triângulo amoroso", "Carreira versus amor", "Transformação de visual"]
-  },
-  "musical_comedy": {
-    "parent": "musical",
-    "label": "Musical de comédia",
-    "items": ["Freira ou ambiente religioso", "Banda ou grupo se forma", "Bonecos ou animação", "Humor ácido ou paródia", "Golpe ou trapaça", "Elenco infantil", "Disfarce ou identidade falsa", "Pé na estrada", "Toques de terror ou ficção científica", "Competição ou programa de TV"]
-  },
-  "musical_dramatic": {
-    "parent": "musical",
-    "label": "Musical dramático",
-    "items": ["Protagonista morre", "Crime ou prisão", "Doença grave", "Figura religiosa", "Ditadura ou perseguição política", "Ópera rock", "Anos 60 e contracultura", "Carreira em colapso", "Vingança", "Totalmente cantado"]
-  },
-  "musical_biographical": {
-    "parent": "musical",
-    "label": "Musical biográfico",
-    "items": ["Biografada é mulher", "Banda ou grupo", "Música erudita", "Rock", "Rap ou hip-hop", "Country ou sertanejo", "Artista morre jovem", "Vício em drogas ou álcool", "Empresário ou pai controlador", "Números de fantasia, além dos shows"]
+    "items": [
+      {
+        "label": "Teatro ou Broadway",
+        "text": "Mostro os bastidores de uma peça ou da Broadway?"
+      },
+      {
+        "label": "Cinema",
+        "text": "Mostro os bastidores da indústria do cinema?"
+      },
+      {
+        "label": "Cabaré ou boate",
+        "text": "Mostro os bastidores de um cabaré ou boate?"
+      },
+      {
+        "label": "Circo",
+        "text": "Mostro os bastidores de um circo?"
+      },
+      {
+        "label": "Novata no lugar da estrela",
+        "text": "Uma novata substitui a estrela?"
+      },
+      {
+        "label": "Uma sobe, outra cai",
+        "text": "Uma carreira sobe enquanto outra cai?"
+      },
+      {
+        "label": "Produtor ou diretor",
+        "text": "Meu protagonista é produtor ou diretor?"
+      }
+    ]
   },
   "musical_jukebox": {
-    "parent": "musical",
-    "label": "Jukebox Musical",
-    "items": ["Canções de um só artista", "Canções dos Beatles", "Protagonista quer ser estrela", "Personagens animais", "Protagonista fã de um artista", "Competição de canto", "Também conta a vida do artista", "Casamento na trama", "Casa de shows ou boate", "Adaptado da Broadway"]
+    "items": [
+      {
+        "label": "Um só artista",
+        "text": "Uso canções de um só artista?"
+      },
+      {
+        "label": "Beatles",
+        "text": "Uso canções dos Beatles?"
+      },
+      {
+        "label": "Quer ser estrela",
+        "text": "Meu protagonista quer ser uma estrela?"
+      },
+      {
+        "label": "Fã de um artista",
+        "text": "Meu protagonista é fã de um artista?"
+      },
+      {
+        "label": "Competição de canto",
+        "text": "Tenho uma competição de canto?"
+      },
+      {
+        "label": "Vida do artista",
+        "text": "Também conto a vida do artista?"
+      },
+      {
+        "label": "Casamento",
+        "text": "Tenho um casamento na trama?"
+      },
+      {
+        "label": "Casa de shows",
+        "text": "Uma casa de shows ou boate é cenário central?"
+      }
+    ]
   },
   "musical_rock": {
-    "parent": "musical",
-    "label": "Rock Musical",
-    "items": ["Punk ou tribo urbana", "Baseado em álbum de banda", "Tema religioso", "Hippies e contracultura", "Glam rock e androginia", "Formação de uma banda", "Terror ou ficção científica", "Pacto com o diabo", "Protagonista jovem", "Quase sem diálogos falados"]
+    "items": [
+      {
+        "label": "Punk",
+        "text": "Retrato o punk ou uma tribo urbana?"
+      },
+      {
+        "label": "Álbum de banda",
+        "text": "Sou baseado no álbum de uma banda?"
+      },
+      {
+        "label": "Tema religioso",
+        "text": "Tenho tema religioso?"
+      },
+      {
+        "label": "Contracultura",
+        "text": "Retrato hippies e a contracultura?"
+      },
+      {
+        "label": "Glam rock",
+        "text": "Tenho glam rock e androginia?"
+      },
+      {
+        "label": "Terror ou ficção",
+        "text": "Misturo rock com terror ou ficção científica?"
+      },
+      {
+        "label": "Pacto com o diabo",
+        "text": "Alguém faz um pacto com o diabo?"
+      },
+      {
+        "label": "Sem falas",
+        "text": "Quase não tenho diálogos falados?"
+      }
+    ]
   },
-  "musical_animation": {
-    "parent": "musical",
-    "label": "Musical de animação",
-    "items": ["Princesa protagonista", "Animais protagonistas", "Stop-motion", "Animação 2D tradicional", "Cultura não ocidental", "Vilão tem sua própria música", "Morte de pai ou mãe", "Mundo dos mortos", "Baseado em figura ou fato histórico", "Usa hits pop conhecidos"]
+  "musical_dance": {
+    "items": [
+      {
+        "label": "Competição de dança",
+        "text": "Minha história gira em torno de uma competição de dança?"
+      },
+      {
+        "label": "Dança de rua",
+        "text": "Tenho dança de rua ou hip-hop?"
+      },
+      {
+        "label": "Balé",
+        "text": "Tenho balé?"
+      },
+      {
+        "label": "Dança de salão ou latina",
+        "text": "Tenho dança de salão ou ritmos latinos?"
+      },
+      {
+        "label": "Professor e aluno",
+        "text": "Tenho um professor e um aluno de dança?"
+      },
+      {
+        "label": "Par de dançarinos",
+        "text": "Meus protagonistas formam um par de dançarinos?"
+      },
+      {
+        "label": "Dança proibida",
+        "text": "Dançar é proibido ou malvisto onde me passo?"
+      },
+      {
+        "label": "Escola de artes",
+        "text": "Minha história se passa numa escola de artes?"
+      },
+      {
+        "label": "Mundos diferentes",
+        "text": "Os dançarinos vêm de mundos sociais diferentes?"
+      },
+      {
+        "label": "Audição",
+        "text": "Tenho um teste ou audição decisiva?"
+      }
+    ]
   },
-  "musical_fantasy": {
-    "parent": "musical",
-    "label": "Musical de fantasia",
-    "items": ["Babá ou tutora mágica", "Doces ou fábrica", "Terra de Oz", "Bruxas", "Objeto voador mágico", "Animação misturada a atores", "Conto de Natal", "Criança protagonista", "Remake de animação", "Bonecos ou marionetes"]
+  "romance_period": {
+    "items": [
+      {
+        "label": "Jane Austen ou clássico",
+        "text": "Sou adaptado de Jane Austen ou de outro romance clássico?"
+      },
+      {
+        "label": "Casamento arranjado",
+        "text": "Tenho um casamento arranjado?"
+      },
+      {
+        "label": "Bailes e alta sociedade",
+        "text": "Tenho bailes e alta sociedade?"
+      },
+      {
+        "label": "Irmãs",
+        "text": "Acompanho um grupo de irmãs?"
+      },
+      {
+        "label": "Antes de 1800",
+        "text": "Meu romance se passa antes de 1800?"
+      },
+      {
+        "label": "Século XIX",
+        "text": "Meu romance se passa no século XIX?"
+      },
+      {
+        "label": "Início do século XX",
+        "text": "Meu romance se passa no início do século XX?"
+      },
+      {
+        "label": "Herança",
+        "text": "Uma herança atrapalha ou move o romance?"
+      },
+      {
+        "label": "Cartas",
+        "text": "Cartas têm papel importante no romance?"
+      }
+    ]
   },
-  "horror_slasher": {
-    "parent": "horror",
-    "label": "Slasher",
-    "items": ["Assassino mascarado", "Assassino sobrenatural", "Identidade do assassino é mistério", "Data comemorativa", "Acampamento ou floresta", "Personagens citam filmes de terror", "Assassino é boneco ou criança", "Família de assassinos", "Vingança por algo do passado", "Invasão de casa"]
+  "romance_tragic": {
+    "items": [
+      {
+        "label": "Doença terminal",
+        "text": "Um dos amantes tem uma doença terminal?"
+      },
+      {
+        "label": "Um dos dois morre",
+        "text": "Um dos amantes morre?"
+      },
+      {
+        "label": "Não ficam juntos",
+        "text": "O casal não fica junto no final?"
+      },
+      {
+        "label": "Romance de poucos dias",
+        "text": "Meu romance dura poucos dias?"
+      },
+      {
+        "label": "Traição",
+        "text": "Tenho uma traição ou caso extraconjugal?"
+      },
+      {
+        "label": "Narrado em flashback",
+        "text": "Sou narrado em flashback?"
+      },
+      {
+        "label": "Casal em crise",
+        "text": "Acompanho um casal já casado em crise?"
+      },
+      {
+        "label": "Carreira ou amor",
+        "text": "Alguém precisa escolher entre a carreira e o amor?"
+      }
+    ]
   },
-  "horror_supernatural": {
-    "parent": "horror",
-    "label": "Terror sobrenatural",
-    "items": ["Possessão demoníaca", "Exorcismo ou padre", "Maldição passada de pessoa a pessoa", "Objeto amaldiçoado", "Filho do diabo", "Investigadores paranormais", "Inspirado em caso real", "Criança como alvo", "Seita ou culto", "Alguém já estava morto"]
+  "romance_teen": {
+    "items": [
+      {
+        "label": "Escola",
+        "text": "Meu romance acontece na escola?"
+      },
+      {
+        "label": "Primeiro amor",
+        "text": "É o primeiro amor do protagonista?"
+      },
+      {
+        "label": "Doença grave",
+        "text": "Um dos dois tem uma doença grave?"
+      },
+      {
+        "label": "Namoro de mentira",
+        "text": "Começa com uma aposta ou namoro de mentira?"
+      },
+      {
+        "label": "Popular e excluído",
+        "text": "É um romance entre alguém popular e alguém excluído?"
+      },
+      {
+        "label": "Baile de formatura",
+        "text": "Tenho um baile de formatura?"
+      },
+      {
+        "label": "Verão",
+        "text": "Meu romance acontece num verão?"
+      },
+      {
+        "label": "Pais contra",
+        "text": "Os pais são contra o romance?"
+      },
+      {
+        "label": "Mudança de cidade",
+        "text": "Alguém acabou de se mudar de cidade?"
+      },
+      {
+        "label": "Mensagens secretas",
+        "text": "Tenho cartas ou mensagens secretas?"
+      }
+    ]
   },
-  "horror_psychological": {
-    "parent": "horror",
-    "label": "Terror psicológico",
-    "items": ["Protagonista perde a sanidade", "Luto como gatilho", "Isolamento em lugar remoto", "Mãe e filho no centro", "Gravidez ou maternidade", "Ninguém acredita na vítima", "Duplos ou sósias", "Visita a anfitriões estranhos", "Fanatismo religioso", "Fica ambíguo se é real"]
+  "romance_fantasy": {
+    "items": [
+      {
+        "label": "Vampiro ou lobisomem",
+        "text": "Um dos amantes é vampiro ou lobisomem?"
+      },
+      {
+        "label": "Fantasma",
+        "text": "Um dos amantes é um fantasma?"
+      },
+      {
+        "label": "Viagem no tempo",
+        "text": "Meu romance envolve viagem no tempo?"
+      },
+      {
+        "label": "Ser divino",
+        "text": "Um dos amantes é um anjo ou ser divino?"
+      },
+      {
+        "label": "Criatura aquática",
+        "text": "Um dos amantes é uma sereia ou criatura aquática?"
+      },
+      {
+        "label": "Imortal",
+        "text": "Um dos amantes é imortal?"
+      },
+      {
+        "label": "Comunicação no tempo",
+        "text": "O casal se comunica através do tempo?"
+      },
+      {
+        "label": "Reencarnação",
+        "text": "Meu romance envolve reencarnação?"
+      },
+      {
+        "label": "Feitiço ou maldição",
+        "text": "Um feitiço ou maldição atrapalha o casal?"
+      },
+      {
+        "label": "Inteligência artificial",
+        "text": "Um dos amantes é uma inteligência artificial?"
+      }
+    ]
   },
-  "horror_body": {
-    "parent": "horror",
-    "label": "Body horror",
-    "items": ["Transformação gradual", "Experimento científico", "Parasita ou infecção", "Fusão com máquina", "Canibalismo", "Cirurgia ou médico", "Busca por juventude ou beleza", "Gravidez monstruosa", "Sexualidade como ameaça", "Origem alienígena"]
-  },
-  "horror_zombie": {
-    "parent": "horror",
-    "label": "Zumbis",
-    "items": ["Zumbis rápidos", "Zumbi como protagonista", "Refúgio em local fechado", "Tom de comédia", "Origem científica", "Mostra o início do surto", "Busca por cura ou imunidade", "Ambientado no passado", "Pai ou mãe protegendo filho", "Militares na trama"]
-  },
-  "horror_found_footage": {
-    "parent": "horror",
-    "label": "Found footage",
-    "items": ["Câmeras de segurança fixas", "Tela de computador", "Equipe de TV ou documentário", "Estudantes gravando projeto", "Floresta", "Monstro ou criatura", "Antologia de fitas", "Prédio em quarentena", "Possessão ou demônio", "Assassino segura a câmera"]
-  },
-  "horror_haunted": {
-    "parent": "horror",
-    "label": "Casa mal-assombrada",
-    "items": ["Família recém-mudada", "Hotel, escola ou orfanato", "Mansão antiga isolada", "Investigação paranormal", "Crime antigo na casa", "Visão do fantasma", "Tom de comédia", "Funcionária cuida da casa ou das crianças", "Desafio de passar a noite", "A própria casa é viva"]
-  },
-  "horror_creature": {
-    "parent": "horror",
-    "label": "Criatura / monstro",
-    "items": ["Ataque na água", "Monstro gigante destrói cidade", "Animal real agressivo", "No espaço ou em nave", "Caverna ou subterrâneo", "Monstro clássico (Drácula, Frankenstein, Múmia)", "Criado por radiação ou experimento", "Monstro desperta compaixão", "Cidade pequena aterrorizada", "Vários monstros, não só um"]
-  },
-  "horror_folk": {
-    "parent": "horror",
-    "label": "Folk horror",
-    "items": ["Forasteiro em comunidade isolada", "Sacrifício ritual", "Bruxaria", "Época antiga", "Festival ou celebração", "Floresta ameaçadora", "Crianças no culto", "Ilha", "Família isolada no campo", "Folclore não europeu"]
-  },
-  "horror_comedy": {
-    "parent": "horror",
-    "label": "Terror-comédia",
-    "items": ["Zumbis", "Vampiros", "Fantasmas", "Assassino mascarado", "Lobisomem ou monstro", "Falso documentário", "Gore exagerado", "Brinca com clichês do terror", "Data comemorativa", "Loop temporal ou troca de corpos"]
+  "romance_lgbt": {
+    "items": [
+      {
+        "label": "Entre homens",
+        "text": "Meu romance é entre homens?"
+      },
+      {
+        "label": "Entre mulheres",
+        "text": "Meu romance é entre mulheres?"
+      },
+      {
+        "label": "Personagem trans",
+        "text": "Tenho uma personagem trans no romance?"
+      },
+      {
+        "label": "Época de repressão",
+        "text": "Meu romance precisa ser escondido por causa da época?"
+      },
+      {
+        "label": "Sair do armário",
+        "text": "Alguém precisa se assumir para a família?"
+      },
+      {
+        "label": "Adolescentes",
+        "text": "Os apaixonados são adolescentes?"
+      },
+      {
+        "label": "Interior ou campo",
+        "text": "Meu romance se passa no interior ou no campo?"
+      },
+      {
+        "label": "Verão",
+        "text": "Meu romance acontece num verão ou nas férias?"
+      },
+      {
+        "label": "Final feliz",
+        "text": "O casal tem final feliz?"
+      },
+      {
+        "label": "Um dos dois é casado",
+        "text": "Um dos dois é casado?"
+      }
+    ]
   },
   "thriller_psychological": {
-    "parent": "thriller",
-    "label": "Thriller psicológico",
-    "items": ["Memória falha ou narrador duvidoso", "Obsessão por outra pessoa", "Cônjuge perigoso", "Dupla personalidade", "Assume a identidade de outro", "Fazem a vítima duvidar da sanidade", "Testemunha algo pela janela", "Infiltrado em família rica", "Vítima mantida em cativeiro", "Protagonista é o vilão"]
-  },
-  "thriller_police": {
-    "parent": "thriller",
-    "label": "Thriller policial",
-    "items": ["Assassino em série", "Agente do FBI", "Ajuda de um criminoso preso", "Criança desaparecida", "Baseado em caso real", "Assassino provoca a polícia", "Policial corrupto", "Policial infiltrado", "Narcotráfico", "Cenário gelado ou remoto"]
-  },
-  "thriller_spy": {
-    "parent": "thriller",
-    "label": "Thriller de espionagem",
-    "items": ["Guerra Fria", "Agente duplo infiltrado", "Troca de prisioneiros", "Inocente confundido com espião", "Terrorismo no Oriente Médio", "Baseado em fatos reais", "Romance com agente inimigo", "Escutas e vigilância", "Segunda Guerra Mundial", "Protagonista é analista de escritório"]
+    "items": [
+      {
+        "label": "Narrador duvidoso",
+        "text": "Meu protagonista tem memória falha ou não é confiável?"
+      },
+      {
+        "label": "Obsessão",
+        "text": "Alguém é obcecado por outra pessoa?"
+      },
+      {
+        "label": "Cônjuge perigoso",
+        "text": "O cônjuge é perigoso?"
+      },
+      {
+        "label": "Dupla personalidade",
+        "text": "Tenho dupla personalidade?"
+      },
+      {
+        "label": "Identidade roubada",
+        "text": "Alguém assume a identidade de outra pessoa?"
+      },
+      {
+        "label": "Duvidar da sanidade",
+        "text": "Fazem a vítima duvidar da própria sanidade?"
+      },
+      {
+        "label": "Testemunha pela janela",
+        "text": "Alguém testemunha algo pela janela?"
+      },
+      {
+        "label": "Família rica",
+        "text": "Alguém se infiltra numa família rica?"
+      },
+      {
+        "label": "Protagonista vilão",
+        "text": "Meu protagonista é o vilão?"
+      }
+    ]
   },
   "thriller_political": {
-    "parent": "thriller",
-    "label": "Thriller político",
-    "items": ["Atentado contra um líder", "Golpe de Estado", "Jornalista investigando", "Lavagem cerebral", "Guarda-costas ou serviço secreto", "Ataque à sede do governo", "Crise nuclear", "Interesses de grandes empresas", "Inspirado em evento real", "Protagonista é político ou assessor"]
-  },
-  "thriller_legal": {
-    "parent": "thriller",
-    "label": "Thriller jurídico",
-    "items": ["Cliente se revela culpado", "Escritório de advocacia corrupto", "Júri manipulado", "Advogado vira suspeito", "Promotor como protagonista", "Tribunal militar", "Racismo no caso", "Romance com o cliente", "Brecha na lei", "Empresa poderosa como ré"]
-  },
-  "thriller_conspiracy": {
-    "parent": "thriller",
-    "label": "Thriller de conspiração",
-    "items": ["Governo por trás", "Empresa por trás", "Evento falso encenado", "Caçado após descobrir algo", "Ninguém acredita no protagonista", "Delator de dentro", "Tecnologia e vigilância", "Encobrimento de alienígenas", "Comunidade perfeita esconde segredo", "Gravação ou foto como prova"]
-  },
-  "thriller_action": {
-    "parent": "thriller",
-    "label": "Thriller de ação",
-    "items": ["Reféns sequestrados", "Dentro de um avião", "Trem, metrô ou ônibus", "Preso em um único local", "Quase em tempo real", "Filho ou filha sequestrado", "Herói acusado injustamente", "Negociador em ação", "Ex-agente aposentado", "Bomba com contagem regressiva"]
+    "items": [
+      {
+        "label": "Atentado contra líder",
+        "text": "Tenho um atentado contra um líder?"
+      },
+      {
+        "label": "Golpe de Estado",
+        "text": "Tenho um golpe de Estado?"
+      },
+      {
+        "label": "Jornalista investigando",
+        "text": "Um jornalista investiga a conspiração?"
+      },
+      {
+        "label": "Lavagem cerebral",
+        "text": "Tenho lavagem cerebral?"
+      },
+      {
+        "label": "Guarda-costas",
+        "text": "Meu protagonista é guarda-costas ou do serviço secreto?"
+      },
+      {
+        "label": "Crise nuclear",
+        "text": "Tenho uma crise nuclear?"
+      },
+      {
+        "label": "Empresa por trás",
+        "text": "Uma grande empresa está por trás de tudo?"
+      },
+      {
+        "label": "Governo por trás",
+        "text": "O próprio governo está por trás de tudo?"
+      },
+      {
+        "label": "Ninguém acredita",
+        "text": "Ninguém acredita no meu protagonista?"
+      }
+    ]
   },
   "thriller_erotic": {
-    "parent": "thriller",
-    "label": "Thriller erótico",
-    "items": ["Femme fatale manipuladora", "Amante obsessivo", "Traição conjugal", "Plano para matar o cônjuge", "Detetive envolvido com suspeita", "Casal do mesmo sexo", "Golpe por dinheiro", "Voyeurismo", "Assédio no trabalho", "Ambientado no passado"]
+    "items": [
+      {
+        "label": "Femme fatale",
+        "text": "Tenho uma femme fatale manipuladora?"
+      },
+      {
+        "label": "Amante obsessivo",
+        "text": "Um amante fica obcecado?"
+      },
+      {
+        "label": "Traição conjugal",
+        "text": "Tenho uma traição conjugal?"
+      },
+      {
+        "label": "Matar o cônjuge",
+        "text": "Alguém planeja matar o cônjuge?"
+      },
+      {
+        "label": "Investigador e suspeita",
+        "text": "O investigador se envolve com a suspeita?"
+      },
+      {
+        "label": "Mesmo sexo",
+        "text": "O casal é do mesmo sexo?"
+      },
+      {
+        "label": "Golpe",
+        "text": "Tudo é um golpe por dinheiro?"
+      },
+      {
+        "label": "Voyeurismo",
+        "text": "Tenho voyeurismo?"
+      },
+      {
+        "label": "Assédio no trabalho",
+        "text": "Tenho assédio no trabalho?"
+      }
+    ]
   },
   "thriller_tech": {
-    "parent": "thriller",
-    "label": "Thriller tecnológico",
-    "items": ["Hacker protagonista", "Inteligência artificial vilã", "Redes sociais no centro", "Identidade apagada ou roubada", "Vigilância do governo", "Trama na tela do computador", "Ataque à infraestrutura", "Jogo ou desafio online", "Grande empresa de tecnologia", "Chip ou implante no corpo"]
+    "items": [
+      {
+        "label": "Hacker",
+        "text": "Meu protagonista é hacker?"
+      },
+      {
+        "label": "IA vilã",
+        "text": "Uma inteligência artificial é a vilã?"
+      },
+      {
+        "label": "Redes sociais",
+        "text": "As redes sociais estão no centro?"
+      },
+      {
+        "label": "Identidade apagada",
+        "text": "A identidade de alguém é apagada ou roubada?"
+      },
+      {
+        "label": "Vigilância",
+        "text": "O governo vigia o protagonista?"
+      },
+      {
+        "label": "Na tela",
+        "text": "Conto a história pela tela do computador?"
+      },
+      {
+        "label": "Ataque à infraestrutura",
+        "text": "Tenho um ataque à infraestrutura (energia, bancos)?"
+      },
+      {
+        "label": "Desafio online",
+        "text": "Tenho um jogo ou desafio online?"
+      },
+      {
+        "label": "Big tech",
+        "text": "Uma grande empresa de tecnologia está no centro?"
+      },
+      {
+        "label": "Chip no corpo",
+        "text": "Tenho um chip ou implante no corpo?"
+      }
+    ]
   },
-  "thriller_survival": {
-    "parent": "thriller",
-    "label": "Thriller de sobrevivência",
-    "items": ["Preso em espaço apertado", "Jogo mortal com regras", "Ataque de animal", "Caçado por pessoas", "Invasão de casa", "No mar ou debaixo d'água", "Protagonista sozinho", "Deficiência física em jogo", "Baseado em história real", "Frio extremo ou neve"]
+  "thriller_serial_killer": {
+    "items": [
+      {
+        "label": "Assinatura ritual",
+        "text": "Meu assassino deixa uma assinatura ou ritual?"
+      },
+      {
+        "label": "Ajuda de preso",
+        "text": "Os investigadores pedem ajuda a um criminoso preso?"
+      },
+      {
+        "label": "Provoca a polícia",
+        "text": "O assassino provoca a polícia?"
+      },
+      {
+        "label": "Ponto de vista do assassino",
+        "text": "Acompanho o ponto de vista do assassino?"
+      },
+      {
+        "label": "Identidade no final",
+        "text": "A identidade do assassino só é revelada no final?"
+      },
+      {
+        "label": "Cenário gelado ou remoto",
+        "text": "Minha história se passa num lugar gelado ou remoto?"
+      },
+      {
+        "label": "Pistas religiosas",
+        "text": "O assassino deixa enigmas ou pistas religiosas?"
+      },
+      {
+        "label": "Assassino próximo",
+        "text": "O assassino é alguém próximo do protagonista?"
+      },
+      {
+        "label": "Vítimas jovens mulheres",
+        "text": "As vítimas são principalmente jovens mulheres?"
+      }
+    ]
   },
-  "thriller_supernatural": {
-    "parent": "thriller",
-    "label": "Thriller sobrenatural",
-    "items": ["Médium ou vidente", "Visões do futuro", "Fantasma revela um crime", "Experiência de quase-morte", "Investigador policial", "Diabo em pessoa", "Sinais religiosos", "Profecia de fim do mundo", "Protagonista médico ou psicólogo", "Livro ou objeto oculto"]
+  "thriller_kidnapping": {
+    "items": [
+      {
+        "label": "Criança sequestrada",
+        "text": "Uma criança é sequestrada?"
+      },
+      {
+        "label": "Invasão de casa",
+        "text": "Criminosos invadem uma casa?"
+      },
+      {
+        "label": "Resgate pago",
+        "text": "Os sequestradores exigem um resgate?"
+      },
+      {
+        "label": "Cativeiro",
+        "text": "Acompanho a vítima presa em cativeiro?"
+      },
+      {
+        "label": "Pai ou mãe resgata",
+        "text": "O pai ou a mãe vai pessoalmente atrás da vítima?"
+      },
+      {
+        "label": "Negociador",
+        "text": "Tenho um negociador?"
+      },
+      {
+        "label": "Sequestrador conhecido",
+        "text": "O sequestrador conhece a vítima?"
+      },
+      {
+        "label": "Vítima escapa sozinha",
+        "text": "A vítima tenta escapar sozinha?"
+      },
+      {
+        "label": "Quarto do pânico",
+        "text": "Alguém se esconde num cômodo trancado?"
+      },
+      {
+        "label": "Casa isolada",
+        "text": "Minha história se passa numa casa isolada?"
+      }
+    ]
   },
-  "thriller_medical": {
-    "parent": "thriller",
-    "label": "Thriller médico",
-    "items": ["Epidemia ou vírus", "Indústria farmacêutica", "Profissional de saúde assassino", "Tráfico de órgãos", "Experimentos em pacientes", "Clínica isolada", "Internado contra a vontade", "Erro médico como gatilho", "Baseado em caso real", "Laboratório de alta segurança"]
+  "horror_slasher": {
+    "items": [
+      {
+        "label": "Assassino mascarado",
+        "text": "Meu assassino usa máscara?"
+      },
+      {
+        "label": "Identidade misteriosa",
+        "text": "A identidade do assassino é um mistério?"
+      },
+      {
+        "label": "Data comemorativa",
+        "text": "Tudo acontece numa data comemorativa?"
+      },
+      {
+        "label": "Acampamento ou floresta",
+        "text": "Tudo acontece num acampamento ou floresta?"
+      },
+      {
+        "label": "Citam filmes de terror",
+        "text": "Meus personagens citam filmes de terror?"
+      },
+      {
+        "label": "Boneco ou criança",
+        "text": "O assassino é um boneco ou uma criança?"
+      },
+      {
+        "label": "Família de assassinos",
+        "text": "Tenho uma família de assassinos?"
+      },
+      {
+        "label": "Vingança",
+        "text": "O assassino se vinga de algo do passado?"
+      }
+    ]
   },
-  "thriller_mystery": {
-    "parent": "thriller",
-    "label": "Thriller de mistério",
-    "items": ["Detetive clássico da literatura", "Suspeitos presos num só lugar", "Família rica e herança", "Desaparecimento, não assassinato", "Investigador amador", "Ambientado no passado", "Durante uma viagem (trem, navio, ilha)", "Tom de comédia", "Caso antigo reaberto", "Detetive se envolve com suspeita"]
+  "horror_supernatural": {
+    "items": [
+      {
+        "label": "Exorcismo",
+        "text": "Tenho um exorcismo ou padre?"
+      },
+      {
+        "label": "Maldição passada adiante",
+        "text": "Uma maldição passa de pessoa para pessoa?"
+      },
+      {
+        "label": "Objeto amaldiçoado",
+        "text": "Tenho um objeto amaldiçoado?"
+      },
+      {
+        "label": "Filho do diabo",
+        "text": "Tenho o filho do diabo?"
+      },
+      {
+        "label": "Investigadores paranormais",
+        "text": "Investigadores paranormais estão na trama?"
+      },
+      {
+        "label": "Criança como alvo",
+        "text": "Uma criança é o alvo?"
+      },
+      {
+        "label": "Seita",
+        "text": "Tenho uma seita ou culto?"
+      },
+      {
+        "label": "Já estava morto",
+        "text": "Alguém já estava morto o tempo todo?"
+      }
+    ]
+  },
+  "horror_psychological": {
+    "items": [
+      {
+        "label": "Perde a sanidade",
+        "text": "Meu protagonista perde a sanidade?"
+      },
+      {
+        "label": "Luto",
+        "text": "O luto desencadeia o horror?"
+      },
+      {
+        "label": "Isolamento",
+        "text": "Alguém fica isolado num lugar remoto?"
+      },
+      {
+        "label": "Mãe e filho",
+        "text": "Mãe e filho estão no centro?"
+      },
+      {
+        "label": "Maternidade",
+        "text": "Gravidez ou maternidade é o tema?"
+      },
+      {
+        "label": "Ninguém acredita",
+        "text": "Ninguém acredita na vítima?"
+      },
+      {
+        "label": "Duplos",
+        "text": "Tenho duplos ou sósias?"
+      },
+      {
+        "label": "Anfitriões estranhos",
+        "text": "Alguém visita anfitriões estranhos?"
+      },
+      {
+        "label": "Fanatismo religioso",
+        "text": "Tenho fanatismo religioso?"
+      },
+      {
+        "label": "Real ou não?",
+        "text": "Fica ambíguo se tudo é real?"
+      }
+    ]
+  },
+  "horror_body": {
+    "items": [
+      {
+        "label": "Transformação gradual",
+        "text": "Alguém se transforma aos poucos?"
+      },
+      {
+        "label": "Experimento",
+        "text": "Tudo começa com um experimento científico?"
+      },
+      {
+        "label": "Parasita",
+        "text": "Tenho um parasita ou infecção?"
+      },
+      {
+        "label": "Fusão com máquina",
+        "text": "Corpo e máquina se fundem?"
+      },
+      {
+        "label": "Canibalismo",
+        "text": "Tenho canibalismo?"
+      },
+      {
+        "label": "Cirurgia",
+        "text": "Tenho cirurgias ou um médico perigoso?"
+      },
+      {
+        "label": "Juventude ou beleza",
+        "text": "Alguém busca juventude ou beleza?"
+      },
+      {
+        "label": "Gravidez monstruosa",
+        "text": "Tenho uma gravidez monstruosa?"
+      },
+      {
+        "label": "Sexualidade",
+        "text": "A sexualidade é a ameaça?"
+      },
+      {
+        "label": "Origem alienígena",
+        "text": "A origem é alienígena?"
+      }
+    ]
+  },
+  "horror_zombie": {
+    "items": [
+      {
+        "label": "Zumbis rápidos",
+        "text": "Meus zumbis são rápidos?"
+      },
+      {
+        "label": "Zumbi protagonista",
+        "text": "Meu protagonista é um zumbi?"
+      },
+      {
+        "label": "Refúgio fechado",
+        "text": "Os sobreviventes se refugiam num local fechado?"
+      },
+      {
+        "label": "Origem científica",
+        "text": "A origem dos zumbis é científica?"
+      },
+      {
+        "label": "Início do surto",
+        "text": "Mostro o início do surto?"
+      },
+      {
+        "label": "Cura ou imunidade",
+        "text": "Alguém busca uma cura ou é imune?"
+      },
+      {
+        "label": "Pai ou mãe",
+        "text": "Um pai ou mãe protege o filho?"
+      },
+      {
+        "label": "Militares",
+        "text": "Os militares estão na trama?"
+      }
+    ]
+  },
+  "horror_found_footage": {
+    "items": [
+      {
+        "label": "Câmeras de segurança",
+        "text": "Uso câmeras de segurança fixas?"
+      },
+      {
+        "label": "Tela de computador",
+        "text": "Tudo acontece numa tela de computador?"
+      },
+      {
+        "label": "Equipe de TV",
+        "text": "Uma equipe de TV ou documentário grava tudo?"
+      },
+      {
+        "label": "Estudantes",
+        "text": "Estudantes gravam um projeto?"
+      },
+      {
+        "label": "Floresta",
+        "text": "Tudo acontece numa floresta?"
+      },
+      {
+        "label": "Antologia",
+        "text": "Sou uma antologia de fitas?"
+      },
+      {
+        "label": "Quarentena",
+        "text": "Um prédio fica em quarentena?"
+      },
+      {
+        "label": "Assassino filma",
+        "text": "O assassino segura a câmera?"
+      }
+    ]
+  },
+  "horror_haunted": {
+    "items": [
+      {
+        "label": "Família recém-mudada",
+        "text": "Uma família acaba de se mudar?"
+      },
+      {
+        "label": "Hotel, escola ou orfanato",
+        "text": "A assombração é num hotel, escola ou orfanato?"
+      },
+      {
+        "label": "Mansão isolada",
+        "text": "A assombração é numa mansão antiga e isolada?"
+      },
+      {
+        "label": "Investigação paranormal",
+        "text": "Tenho uma investigação paranormal?"
+      },
+      {
+        "label": "Crime antigo",
+        "text": "Um crime antigo aconteceu na casa?"
+      },
+      {
+        "label": "Visão do fantasma",
+        "text": "Conto a história pelo ponto de vista do fantasma?"
+      },
+      {
+        "label": "Cuidadora",
+        "text": "Uma funcionária cuida da casa ou das crianças?"
+      },
+      {
+        "label": "Desafio da noite",
+        "text": "Alguém aceita o desafio de passar a noite?"
+      },
+      {
+        "label": "Casa viva",
+        "text": "A própria casa é viva?"
+      }
+    ]
+  },
+  "horror_creature": {
+    "items": [
+      {
+        "label": "Na água",
+        "text": "A criatura ataca na água?"
+      },
+      {
+        "label": "Monstro gigante",
+        "text": "Um monstro gigante destrói uma cidade?"
+      },
+      {
+        "label": "Animal real",
+        "text": "A ameaça é um animal real agressivo?"
+      },
+      {
+        "label": "Caverna",
+        "text": "A criatura vive numa caverna ou no subterrâneo?"
+      },
+      {
+        "label": "Monstro clássico",
+        "text": "Meu monstro é clássico (Drácula, Frankenstein, Múmia)?"
+      },
+      {
+        "label": "Radiação ou experimento",
+        "text": "O monstro foi criado por radiação ou experimento?"
+      },
+      {
+        "label": "Desperta compaixão",
+        "text": "O monstro desperta compaixão?"
+      },
+      {
+        "label": "Cidade pequena",
+        "text": "Uma cidade pequena é aterrorizada?"
+      },
+      {
+        "label": "Vários monstros",
+        "text": "Tenho vários monstros, não só um?"
+      }
+    ]
+  },
+  "horror_folk": {
+    "items": [
+      {
+        "label": "Forasteiro",
+        "text": "Um forasteiro chega a uma comunidade isolada?"
+      },
+      {
+        "label": "Sacrifício",
+        "text": "Tenho um sacrifício ritual?"
+      },
+      {
+        "label": "Bruxaria",
+        "text": "Tenho bruxaria?"
+      },
+      {
+        "label": "Festival",
+        "text": "Tudo culmina num festival ou celebração?"
+      },
+      {
+        "label": "Floresta ameaçadora",
+        "text": "A floresta é ameaçadora?"
+      },
+      {
+        "label": "Crianças no culto",
+        "text": "Crianças participam do culto?"
+      },
+      {
+        "label": "Ilha",
+        "text": "A comunidade vive numa ilha?"
+      },
+      {
+        "label": "Família no campo",
+        "text": "Uma família vive isolada no campo?"
+      },
+      {
+        "label": "Folclore não europeu",
+        "text": "Uso um folclore não europeu?"
+      }
+    ]
+  },
+  "horror_comedy": {
+    "items": [
+      {
+        "label": "Vampiros",
+        "text": "Tenho vampiros?"
+      },
+      {
+        "label": "Fantasmas",
+        "text": "Tenho fantasmas?"
+      },
+      {
+        "label": "Lobisomem ou monstro",
+        "text": "Tenho lobisomem ou outro monstro?"
+      },
+      {
+        "label": "Falso documentário",
+        "text": "Sou um falso documentário?"
+      },
+      {
+        "label": "Gore exagerado",
+        "text": "Tenho gore exagerado?"
+      },
+      {
+        "label": "Clichês do terror",
+        "text": "Brinco com os clichês do terror?"
+      },
+      {
+        "label": "Data comemorativa",
+        "text": "Tudo acontece numa data comemorativa?"
+      },
+      {
+        "label": "Loop ou troca de corpos",
+        "text": "Tenho loop temporal ou troca de corpos?"
+      }
+    ]
   },
   "western_classic": {
-    "parent": "western",
-    "label": "Western clássico",
-    "items": ["Xerife protagonista", "Duelo final na rua", "Diligência ou caravana", "Condução de gado", "Resgate de pessoa raptada", "Disputa por terras", "Cidade contra bandidos", "Figura real do Velho Oeste", "Indígenas como antagonistas", "Prisioneiro a ser escoltado"]
+    "items": [
+      {
+        "label": "Diligência ou caravana",
+        "text": "Viajo numa diligência ou caravana?"
+      },
+      {
+        "label": "Condução de gado",
+        "text": "Tenho uma condução de gado?"
+      },
+      {
+        "label": "Resgate de raptado",
+        "text": "Meu herói resgata alguém que foi raptado?"
+      },
+      {
+        "label": "Cidade contra bandidos",
+        "text": "Uma cidade enfrenta um bando de bandidos?"
+      },
+      {
+        "label": "Figura real do Oeste",
+        "text": "Retrato uma figura real do Velho Oeste?"
+      },
+      {
+        "label": "Cavalaria ou forte",
+        "text": "Tenho a cavalaria ou um forte do exército?"
+      },
+      {
+        "label": "Família de colonos",
+        "text": "Acompanho uma família de colonos?"
+      },
+      {
+        "label": "Ouro ou ferrovia",
+        "text": "Tenho corrida do ouro ou construção de ferrovia?"
+      }
+    ]
   },
   "western_spaghetti": {
-    "parent": "western",
-    "label": "Spaghetti Western",
-    "items": ["Protagonista sem nome", "Caça a tesouro ou ouro", "Revolução Mexicana", "Caçador de recompensas", "Herói entre dois bandos rivais", "Tom de comédia", "Vingança de família", "Arma ou truque inusitado", "Dupla de rivais aliados", "Mentor e aprendiz"]
+    "items": [
+      {
+        "label": "Sem nome",
+        "text": "Meu protagonista não tem nome?"
+      },
+      {
+        "label": "Ouro em disputa",
+        "text": "Tem um tesouro ou ouro em disputa?"
+      },
+      {
+        "label": "Revolução Mexicana",
+        "text": "Minha história se passa na Revolução Mexicana?"
+      },
+      {
+        "label": "Entre dois bandos",
+        "text": "Meu herói joga dois bandos rivais um contra o outro?"
+      },
+      {
+        "label": "Vingança de família",
+        "text": "Meu herói vinga a família?"
+      },
+      {
+        "label": "Arma inusitada",
+        "text": "Tenho uma arma ou truque inusitado?"
+      },
+      {
+        "label": "Rivais aliados",
+        "text": "Rivais se aliam a contragosto?"
+      },
+      {
+        "label": "Mentor e aprendiz",
+        "text": "Um pistoleiro experiente ensina um aprendiz?"
+      }
+    ]
   },
   "western_revisionist": {
-    "parent": "western",
-    "label": "Western revisionista",
-    "items": ["Visão indígena com simpatia", "Branco vive entre indígenas", "Protagonista mulher", "Protagonista negro", "Romance entre homens", "Desmonta uma lenda do Oeste", "Massacre histórico", "Negócio ou empreendimento no centro", "Personagem histórico real", "Matador envelhecido"]
-  },
-  "western_acid": {
-    "parent": "western",
-    "label": "Acid Western",
-    "items": ["Jornada espiritual ou mística", "Alucinações ou drogas", "Herói ferido ou morrendo", "Música fora de época", "Simbolismo religioso", "Final enigmático", "Guia indígena", "Personagens grotescos ou bizarros", "Violência chocante", "Crítica ao progresso ou ao capitalismo"]
+    "items": [
+      {
+        "label": "Visão indígena",
+        "text": "Mostro os indígenas com simpatia?"
+      },
+      {
+        "label": "Branco entre indígenas",
+        "text": "Meu protagonista branco vive entre indígenas?"
+      },
+      {
+        "label": "Protagonista negro",
+        "text": "Meu protagonista é negro?"
+      },
+      {
+        "label": "Romance entre homens",
+        "text": "Tenho um romance entre homens?"
+      },
+      {
+        "label": "Desmonta uma lenda",
+        "text": "Desmonto uma lenda do Velho Oeste?"
+      },
+      {
+        "label": "Massacre histórico",
+        "text": "Retrato um massacre histórico?"
+      },
+      {
+        "label": "Matador envelhecido",
+        "text": "Meu protagonista é um matador envelhecido?"
+      },
+      {
+        "label": "Último trabalho",
+        "text": "Velhos parceiros se juntam para um último trabalho?"
+      },
+      {
+        "label": "Fim do Oeste",
+        "text": "Mostro o fim do Velho Oeste (carros, ferrovia, cercas)?"
+      },
+      {
+        "label": "Herói morre",
+        "text": "Meu herói morre no final?"
+      }
+    ]
   },
   "western_contemporary": {
-    "parent": "western",
-    "label": "Western contemporâneo",
-    "items": ["Roubo de banco", "Fronteira com o México", "Reserva indígena", "Xerife veterano", "Caubói deslocado no mundo moderno", "Rodeio", "Mala de dinheiro em disputa", "Terra ameaçada por bancos ou empresas", "Cidade pequena esconde segredo", "Ambientado fora dos EUA"]
-  },
-  "western_revenge": {
-    "parent": "western",
-    "label": "Western de vingança",
-    "items": ["Família massacrada", "Vingadora mulher", "Vingador muito jovem", "Sobreviveu a execução ou ataque", "Alvo é o exército ou autoridade", "Ex-escravizado", "Cidade inteira culpada", "Aliado pistoleiro contratado", "Motivo revelado só no final", "Vingador quase sobrenatural"]
+    "items": [
+      {
+        "label": "Roubo de banco",
+        "text": "Tenho um roubo de banco?"
+      },
+      {
+        "label": "Fronteira com o México",
+        "text": "Minha história se passa na fronteira com o México?"
+      },
+      {
+        "label": "Reserva indígena",
+        "text": "Minha história passa por uma reserva indígena?"
+      },
+      {
+        "label": "Xerife veterano",
+        "text": "Tenho um xerife veterano?"
+      },
+      {
+        "label": "Caubói deslocado",
+        "text": "Um caubói está deslocado no mundo moderno?"
+      },
+      {
+        "label": "Rodeio",
+        "text": "Tenho rodeio?"
+      },
+      {
+        "label": "Mala de dinheiro",
+        "text": "Uma mala de dinheiro está em disputa?"
+      },
+      {
+        "label": "Cidade com segredo",
+        "text": "Uma cidade pequena esconde um segredo?"
+      },
+      {
+        "label": "Fora dos EUA",
+        "text": "Minha história se passa fora dos Estados Unidos?"
+      }
+    ]
   },
   "western_outlaw": {
-    "parent": "western",
-    "label": "Western de fora da lei",
-    "items": ["Assalto a trem", "Assalto a banco", "Bando real e famoso", "Irmãos no bando", "Fuga para outro país", "Ex-parceiro vira caçador", "Traição dentro do bando", "Bando de mulheres", "Bando morre no final", "Tom leve ou cômico"]
-  },
-  "western_cavalry": {
-    "parent": "western",
-    "label": "Western de cavalaria",
-    "items": ["Custer ou Little Bighorn", "Guerra Civil americana", "Comandante arrogante", "Soldados negros", "Escolta de chefe indígena", "Simpatia pelos indígenas", "Forte sitiado", "Caçada a líder indígena", "Batedor ou guia experiente", "Resgate de cativos"]
-  },
-  "western_frontier": {
-    "parent": "western",
-    "label": "Western de fronteira",
-    "items": ["Caravana de carroções", "Corrida por terras", "Montanhês ou caçador de peles", "Época colonial", "Família de colonos", "Imigrantes europeus", "Grupo perdido ou faminto", "Inverno rigoroso", "Corrida do ouro", "Construção da ferrovia"]
-  },
-  "western_musical": {
-    "parent": "western",
-    "label": "Western musical",
-    "items": ["Caubói cantor", "Adaptado da Broadway", "Personagem histórico real", "Mulher atiradora", "Busca por esposas", "Saloon ou casa de shows", "Corrida do ouro", "Paródia", "Espetáculo do Velho Oeste", "Cavalo como personagem"]
-  },
-  "western_twilight": {
-    "parent": "western",
-    "label": "Western crepuscular",
-    "items": ["Herói doente ou muito velho", "Chegada de carros ou ferrovia", "Velhos parceiros, último trabalho", "Velho pistoleiro ensina jovem", "Herói morre no final", "Narrado em flashback", "Ex-parceiros em lados opostos", "Pistoleiro aposentado na fazenda", "Vaqueiros perdendo o trabalho", "Cercas fechando o pasto aberto"]
+    "items": [
+      {
+        "label": "Assalto a trem",
+        "text": "Meu bando assalta trens?"
+      },
+      {
+        "label": "Assalto a banco",
+        "text": "Meu bando assalta bancos?"
+      },
+      {
+        "label": "Bando real",
+        "text": "Retrato um bando real e famoso?"
+      },
+      {
+        "label": "Irmãos",
+        "text": "Tenho irmãos no bando?"
+      },
+      {
+        "label": "Fuga do país",
+        "text": "O bando foge para outro país?"
+      },
+      {
+        "label": "Ex-parceiro caçador",
+        "text": "Um ex-parceiro vira caçador do bando?"
+      },
+      {
+        "label": "Traição",
+        "text": "Alguém trai o bando?"
+      },
+      {
+        "label": "Bando de mulheres",
+        "text": "O bando é formado por mulheres?"
+      },
+      {
+        "label": "Bando morre",
+        "text": "O bando morre no final?"
+      }
+    ]
   },
   "western_horror": {
-    "parent": "western",
-    "label": "Western de horror",
-    "items": ["Vampiros", "Canibais", "Mortos-vivos", "Criatura subterrânea", "Alienígenas", "Bruxaria", "Expedição de resgate", "Isolamento na pradaria", "Lenda indígena (wendigo, espíritos)", "Ambientado nos dias atuais"]
+    "items": [
+      {
+        "label": "Vampiros",
+        "text": "Tenho vampiros?"
+      },
+      {
+        "label": "Canibais",
+        "text": "Tenho canibais?"
+      },
+      {
+        "label": "Mortos-vivos",
+        "text": "Tenho mortos-vivos?"
+      },
+      {
+        "label": "Criatura subterrânea",
+        "text": "Tenho uma criatura subterrânea?"
+      },
+      {
+        "label": "Alienígenas",
+        "text": "Tenho alienígenas?"
+      },
+      {
+        "label": "Bruxaria",
+        "text": "Tenho bruxaria?"
+      },
+      {
+        "label": "Expedição de resgate",
+        "text": "Tenho uma expedição de resgate?"
+      },
+      {
+        "label": "Lenda indígena",
+        "text": "Uso uma lenda indígena (wendigo, espíritos)?"
+      }
+    ]
+  },
+  "crime_mafia": {
+    "items": [
+      {
+        "label": "Máfia italiana",
+        "text": "Retrato a máfia italiana?"
+      },
+      {
+        "label": "Outra máfia",
+        "text": "Retrato outra máfia (russa, irlandesa, yakuza…)?"
+      },
+      {
+        "label": "Ascensão e queda",
+        "text": "Acompanho a ascensão e queda de um criminoso?"
+      },
+      {
+        "label": "Delator",
+        "text": "Tenho um delator ou informante?"
+      },
+      {
+        "label": "Guerra entre gangues",
+        "text": "Tenho uma guerra entre famílias ou gangues?"
+      },
+      {
+        "label": "Décadas",
+        "text": "Acompanho décadas da vida do crime?"
+      },
+      {
+        "label": "Narrado pelo criminoso",
+        "text": "Um criminoso narra a história?"
+      },
+      {
+        "label": "Lei Seca",
+        "text": "Minha história se passa na Lei Seca (anos 20 e 30)?"
+      },
+      {
+        "label": "Periferia",
+        "text": "O crime nasce numa periferia ou favela?"
+      },
+      {
+        "label": "Poder comprado",
+        "text": "O crime compra políticos e policiais?"
+      }
+    ]
+  },
+  "crime_heist": {
+    "items": [
+      {
+        "label": "Montagem da equipe",
+        "text": "Mostro a montagem da equipe do assalto?"
+      },
+      {
+        "label": "Banco",
+        "text": "O alvo é um banco?"
+      },
+      {
+        "label": "Cassino",
+        "text": "O alvo é um cassino?"
+      },
+      {
+        "label": "Museu ou joias",
+        "text": "O alvo é um museu ou joias?"
+      },
+      {
+        "label": "Plano explicado",
+        "text": "O plano é explicado antes de acontecer?"
+      },
+      {
+        "label": "Traição na equipe",
+        "text": "Alguém da equipe trai os outros?"
+      },
+      {
+        "label": "Último golpe",
+        "text": "É o último golpe antes da aposentadoria?"
+      },
+      {
+        "label": "Hackers",
+        "text": "O assalto depende de hackers ou tecnologia?"
+      },
+      {
+        "label": "Dá errado",
+        "text": "O assalto dá errado?"
+      }
+    ]
+  },
+  "crime_con": {
+    "items": [
+      {
+        "label": "Golpista protagonista",
+        "text": "Meu protagonista é um golpista?"
+      },
+      {
+        "label": "Mestre e aprendiz",
+        "text": "Um golpista experiente ensina um aprendiz?"
+      },
+      {
+        "label": "Identidade falsa",
+        "text": "Meu protagonista vive com uma identidade falsa?"
+      },
+      {
+        "label": "Vítima rica",
+        "text": "O alvo do golpe é alguém muito rico?"
+      },
+      {
+        "label": "Golpe dentro do golpe",
+        "text": "Tenho um golpe dentro do golpe?"
+      },
+      {
+        "label": "Golpe amoroso",
+        "text": "O golpe envolve sedução ou romance?"
+      },
+      {
+        "label": "Mercado financeiro",
+        "text": "O golpe acontece no mercado financeiro?"
+      },
+      {
+        "label": "Perseguido por agente",
+        "text": "Um agente persegue o golpista?"
+      },
+      {
+        "label": "Cartas e apostas",
+        "text": "Tenho jogos de cartas ou apostas?"
+      }
+    ]
+  },
+  "crime_prison": {
+    "items": [
+      {
+        "label": "Fuga",
+        "text": "Tenho uma fuga da prisão?"
+      },
+      {
+        "label": "Inocente preso",
+        "text": "Meu protagonista foi preso injustamente?"
+      },
+      {
+        "label": "Corredor da morte",
+        "text": "Alguém está no corredor da morte?"
+      },
+      {
+        "label": "Prisão feminina",
+        "text": "A prisão é feminina?"
+      },
+      {
+        "label": "Guardas violentos",
+        "text": "Os guardas são corruptos ou violentos?"
+      },
+      {
+        "label": "Amizade entre presos",
+        "text": "Tenho uma amizade forte entre presos?"
+      },
+      {
+        "label": "Rebelião",
+        "text": "Tenho uma rebelião?"
+      },
+      {
+        "label": "Prisão estrangeira",
+        "text": "Meu protagonista está preso em outro país?"
+      },
+      {
+        "label": "Décadas preso",
+        "text": "Meu protagonista passa décadas preso?"
+      },
+      {
+        "label": "Vida após a prisão",
+        "text": "Mostro a vida depois de sair da prisão?"
+      }
+    ]
+  },
+  "crime_drugs": {
+    "items": [
+      {
+        "label": "Cartel latino-americano",
+        "text": "Retrato um cartel latino-americano?"
+      },
+      {
+        "label": "Chefão real",
+        "text": "Retrato um chefão do tráfico que existiu?"
+      },
+      {
+        "label": "Visto pelo traficante",
+        "text": "Acompanho o crime pelo lado do traficante?"
+      },
+      {
+        "label": "Visto pela polícia",
+        "text": "Acompanho a guerra às drogas pelo lado da polícia ou de agentes?"
+      },
+      {
+        "label": "Fronteira",
+        "text": "Minha história se passa numa fronteira?"
+      },
+      {
+        "label": "Pessoa comum no tráfico",
+        "text": "Uma pessoa comum entra no tráfico por necessidade?"
+      },
+      {
+        "label": "Laboratório de drogas",
+        "text": "Mostro a fabricação da droga?"
+      },
+      {
+        "label": "Mula ou transporte",
+        "text": "Alguém transporta droga escondida?"
+      },
+      {
+        "label": "Usuários",
+        "text": "Mostro o vício e a vida dos usuários?"
+      },
+      {
+        "label": "Periferia",
+        "text": "O tráfico domina uma periferia ou favela?"
+      }
+    ]
   }
 }

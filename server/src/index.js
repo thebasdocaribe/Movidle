@@ -1667,7 +1667,11 @@ app.post('/api/whoami/ask', async (req, res) => {
     } else if (extras.genreDiscovery) {
       const g = extras.genreDiscovery
       if (g.kind === 'genre') {
-        answerLabel = `${answerLabel} · ${g.roleLabel} · ${g.found}/${g.total}`
+        const n = g.subgenresHere || 0
+        const subBit = n
+          ? ` · ${n} ${n === 1 ? 'subgênero' : 'subgêneros'} aqui`
+          : ''
+        answerLabel = `${answerLabel} · ${g.roleLabel}${subBit}`
       } else if (g.kind === 'subgenre') {
         answerLabel = `${answerLabel} · subgênero`
       }

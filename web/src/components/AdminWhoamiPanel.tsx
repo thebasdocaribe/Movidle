@@ -77,16 +77,12 @@ const NICHE_BLOCKS: NicheBlock[] = [
       (t.secondaryGenres || []).includes('action') ||
       t.tags.includes('action'),
     fields: [
-      { path: 'protagonist', key: 'spy', label: 'Agente secreto / espião' },
-      { path: 'story', key: 'martialArts', label: 'Artes marciais' },
-      { path: 'protagonist', key: 'superhero', label: 'Super-herói' },
       { path: 'story', key: 'rescue', label: 'Missão de resgate' },
-      { path: 'story', key: 'chase', label: 'Perseguição' },
-      { path: 'story', key: 'revenge', label: 'Vingança' },
       { path: 'story', key: 'crimeOrg', label: 'Organização criminosa' },
-      { path: 'protagonist', key: 'lawEnforcement', label: 'Policial / agente da lei' },
-      { path: 'story', key: 'heist', label: 'Assalto / roubo elaborado' },
       { path: 'story', key: 'saveWorld', label: 'Impedir ameaça de grandes proporções' },
+      { path: 'story', key: 'singleLocation', label: 'Ação num único lugar' },
+      { path: 'story', key: 'hostages', label: 'Reféns' },
+      { path: 'story', key: 'oneDay', label: 'Tudo em um dia ou noite' },
     ],
   },
   {
@@ -97,35 +93,43 @@ const NICHE_BLOCKS: NicheBlock[] = [
       (t.secondaryGenres || []).includes('comedy') ||
       t.tags.includes('comedy'),
     fields: [
-      { path: 'story', key: 'darkComedy', label: 'Humor negro' },
-      { path: 'story', key: 'absurdComedy', label: 'Humor absurdo' },
-      { path: 'story', key: 'satire', label: 'Sátira social / política' },
-      { path: 'story', key: 'slapstick', label: 'Humor físico / pastelão' },
       { path: 'protagonist', key: 'comedyDuo', label: 'Dupla cômica' },
-      { path: 'story', key: 'teenComedy', label: 'Comédia adolescente' },
-      { path: 'story', key: 'misunderstandings', label: 'Confusões e mal-entendidos' },
+      { path: 'story', key: 'workplace', label: 'Ambiente de trabalho' },
+      { path: 'story', key: 'familyComedy', label: 'Comédia de família' },
+      { path: 'story', key: 'loserComeback', label: 'Fracassado dando a volta por cima' },
     ],
   },
   {
     id: 'fantasy',
-    title: 'Aprofundar · Fantasia / aventura',
+    title: 'Aprofundar · Fantasia',
     when: (t) =>
       t.primaryGenre === 'fantasy' ||
       (t.secondaryGenres || []).includes('fantasy') ||
-      (t.secondaryGenres || []).includes('adventure') ||
-      t.tags.includes('fantasy') ||
-      t.tags.includes('adventure'),
+      t.tags.includes('fantasy'),
     fields: [
       { path: 'story', key: 'magic', label: 'Magia' },
       { path: 'story', key: 'fantasyWorld', label: 'Mundo fictício' },
       { path: 'story', key: 'mythicalCreatures', label: 'Dragões / criaturas mitológicas' },
       { path: 'story', key: 'prophecy', label: 'Profecia' },
-      { path: 'story', key: 'powerfulObject', label: 'Objeto poderoso' },
-      { path: 'story', key: 'journey', label: 'Jornada por lugares' },
       { path: 'story', key: 'kingdom', label: 'Reinos / monarquias' },
       { path: 'protagonist', key: 'specialDestiny', label: 'Origem / destino especial' },
-      { path: 'story', key: 'mythology', label: 'Mitologias / lendas' },
       { path: 'story', key: 'goodVsEvil', label: 'Bem vs mal' },
+    ],
+  },
+  {
+    id: 'adventure',
+    title: 'Aprofundar · Aventura',
+    when: (t) =>
+      t.primaryGenre === 'adventure' ||
+      (t.secondaryGenres || []).includes('adventure') ||
+      t.tags.includes('adventure'),
+    fields: [
+      { path: 'story', key: 'powerfulObject', label: 'Objeto poderoso' },
+      { path: 'story', key: 'reluctantHero', label: 'Pessoa comum arrastada' },
+      { path: 'story', key: 'exoticLocation', label: 'Lugar exótico / distante' },
+      { path: 'story', key: 'groupQuest', label: 'Aventura em grupo' },
+      { path: 'story', key: 'animalCompanion', label: 'Animal companheiro' },
+      { path: 'story', key: 'returnHome', label: 'Voltar para casa' },
     ],
   },
   {
@@ -472,6 +476,30 @@ export function AdminWhoamiPanel() {
     return ids
   }, [traits])
 
+  /** Subgêneros liberados por principal + secundários (compartilhados sem repetir). */
+  const subgenreOptions = useMemo(() => {
+    if (!traits) return []
+    const fams = [traits.primaryGenre, ...(traits.secondaryGenres || [])].filter(
+      (g): g is string => Boolean(g),
+    )
+    const seen = new Set<string>()
+    const out: { id: string; label: string }[] = []
+    for (const f of fams) {
+      for (const s of subgenresByPrimary[f] || []) {
+        if (seen.has(s.id)) continue
+        seen.add(s.id)
+        out.push(s)
+      }
+    }
+    return out
+  }, [traits, subgenresByPrimary])
+
+  const orphanSubgenres = useMemo(() => {
+    if (!traits) return []
+    const ok = new Set(subgenreOptions.map((s) => s.id))
+    return (traits.subgenres || []).filter((s) => !ok.has(s))
+  }, [traits, subgenreOptions])
+
   const activeSubgenreNiches = useMemo(() => {
     if (!traits?.subgenres?.length) return []
     const selected = new Set(traits.subgenres)
@@ -691,15 +719,10 @@ export function AdminWhoamiPanel() {
                   const next = e.target.value || null
                   setTraits((p) => {
                     if (!p) return p
-                    const allowed = new Set(
-                      (subgenresByPrimary[next || ''] || []).map((s) => s.id),
-                    )
+                    // v4: subgêneros valem por qualquer gênero do filme — não apaga aqui
                     return {
                       ...p,
                       primaryGenre: next,
-                      subgenres: (p.subgenres || []).filter((s) =>
-                        allowed.has(s),
-                      ),
                       secondaryGenres: (p.secondaryGenres || []).filter(
                         (s) => s !== next,
                       ),
@@ -720,12 +743,12 @@ export function AdminWhoamiPanel() {
             </label>
 
             <ChipMulti
-              label="Subgêneros (do principal)"
-              options={
-                traits.primaryGenre
-                  ? subgenresByPrimary[traits.primaryGenre] || []
-                  : []
-              }
+              label="Subgêneros (de todos os gêneros do filme)"
+              options={[
+                ...subgenreOptions,
+                // órfãos continuam visíveis pra poder desmarcar
+                ...orphanSubgenres.map((id) => ({ id, label: `${id} ⚠` })),
+              ]}
               selected={traits.subgenres || []}
               onToggle={(id) =>
                 setTraits((p) => {
@@ -744,6 +767,12 @@ export function AdminWhoamiPanel() {
             {!traits.primaryGenre ? (
               <p className="text-[11px] text-cinema-muted">
                 Escolha o gênero principal pra liberar subgêneros.
+              </p>
+            ) : null}
+            {orphanSubgenres.length ? (
+              <p className="text-[11px] text-red-400">
+                Inalcançável no jogo (nenhum gênero do filme libera):{' '}
+                {orphanSubgenres.join(', ')} — marque o gênero ou remova.
               </p>
             ) : null}
 

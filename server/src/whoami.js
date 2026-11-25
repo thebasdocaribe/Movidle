@@ -11,15 +11,19 @@ import {
   isWhoamiQuestionUnlocked,
 } from './whoamiQuestionsCatalog.js'
 import {
+  AUDIENCE_GENRE_IDS,
+  allGenreIdsOnFilm,
   GENRE_ASK_BONUS,
   STUDIO_OPTIONS,
-  allGenreIdsOnFilm,
+  familiesOfSubgenre,
   genreRoleForId,
   labelForGenre,
   labelForSubgenre,
   normalizeGenreTraits,
   parentOfSubgenre,
   publicGenreMeta,
+  reachableSubgenresOnFilm,
+  scoredGenreIdsOnFilm,
 } from './whoamiGenreCatalog.js'
 import { publicSubgenreNicheMeta } from './whoamiSubgenreNiches.js'
 
@@ -290,6 +294,18 @@ function emptyStory() {
     moralLesson: null,
     absentParents: null,
     childCreatureFriendship: null,
+    // v4: nichos de ação / comédia / aventura
+    singleLocation: null,
+    hostages: null,
+    oneDay: null,
+    workplace: null,
+    familyComedy: null,
+    loserComeback: null,
+    reluctantHero: null,
+    exoticLocation: null,
+    groupQuest: null,
+    animalCompanion: null,
+    returnHome: null,
   }
 }
 function emptyProduction() {
@@ -765,12 +781,22 @@ export async function publicAskBank() {
   const { categories, questions } = await getWhoamiCatalog()
   return {
     categories: categories.map((c) => ({ id: c.id, label: c.label })),
-    questions: questions.map((q) => ({
-      id: q.id,
-      category: q.category || q.category_id,
-      text: q.text,
-      unlock: q.unlock || null,
-    })),
+    questions: questions.map((q) => {
+      const out = {
+        id: q.id,
+        category: q.category || q.category_id,
+        text: q.text,
+        unlock: q.unlock || null,
+      }
+      // Subgênero compartilhado: aparece em todas as famílias
+      if (q.rule?.type === 'subgenre') {
+        const fams = Array.isArray(q.rule.families) && q.rule.families.length
+          ? q.rule.families
+          : familiesOfSubgenre(q.rule.value)
+        if (fams.length) out.families = fams
+      }
+      return out
+    }),
   }
 }
 
@@ -1100,10 +1126,13 @@ export function buildWhoamiAskExtras(traits, questionId, answer) {
 
   if (qid.startsWith('tag_')) {
     const genreId = qid.slice(4)
+    // Formato/público (documentário, infantil): resposta simples, sem bônus
+    if (AUDIENCE_GENRE_IDS.has(genreId)) return extras
     const role = genreRoleForId(traits, genreId)
     if (!role) return extras
-    const all = allGenreIdsOnFilm(traits)
-    const foundIndex = all.indexOf(genreId)
+    const subsHere = reachableSubgenresOnFilm(traits).filter((s) =>
+      familiesOfSubgenre(s).includes(genreId),
+    )
     extras.askBonus = GENRE_ASK_BONUS
     extras.genreDiscovery = {
       kind: 'genre',
@@ -1111,9 +1140,12 @@ export function buildWhoamiAskExtras(traits, questionId, answer) {
       label: labelForGenre(genreId),
       role,
       roleLabel: role === 'primary' ? 'principal' : 'secundário',
-      found: foundIndex >= 0 ? foundIndex + 1 : 1,
-      total: Math.max(1, all.length),
-      unlockSubgenres: role === 'primary',
+      total: Math.max(1, scoredGenreIdsOnFilm(traits).length),
+      /** subgêneros do filme nesta família (0 = não precisa cavar aqui) */
+      subgenresHere: subsHere.length,
+      subgenreTotal: reachableSubgenresOnFilm(traits).length,
+      // v4: principal OU secundário libera os subgêneros da família
+      unlockSubgenres: true,
     }
     return extras
   }
@@ -1129,8 +1161,7 @@ export function buildWhoamiAskExtras(traits, questionId, answer) {
       parent: parentOfSubgenre(subId),
       role: 'subgenre',
       roleLabel: 'subgênero',
-      found: 1,
-      total: Math.max(1, (traits.subgenres || []).length),
+      total: Math.max(1, reachableSubgenresOnFilm(traits).length),
       unlockSubgenres: false,
     }
   }

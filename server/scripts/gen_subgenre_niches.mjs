@@ -8,168 +8,22 @@ import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
-/** @type {Record<string, { parent: string, label: string, items: string[] }>} */
-const RAW = {
-  action_martial_arts: {
-    parent: 'action',
-    label: 'Artes marciais',
-    items: [
-      'Torneio ou campeonato de luta',
-      'Mestre e discípulo',
-      'Protagonista adolescente',
-      'Protagonista mulher',
-      'Artes marciais japonesas ou ninjas',
-      'Lutas em ringue ou octógono',
-      'Lutas com armas brancas',
-      'Herói lutando em país estrangeiro',
-      'Elementos místicos ou sobrenaturais',
-      'Baseado em lutador real',
-    ],
-  },
-  action_kung_fu: {
-    parent: 'action',
-    label: 'Kung Fu',
-    items: [
-      'Templo Shaolin ou monges',
-      'Estilos de animais ou estilo bêbado',
-      'Herói histórico chinês real',
-      'Invasores estrangeiros como vilões',
-      'Ambientado na China imperial',
-      'Voos e saltos impossíveis',
-      'Tom de comédia',
-      'Protagonista ocidental',
-      'Escolas de kung fu rivais',
-      'Técnica ou manual secreto',
-    ],
-  },
-  action_gun_fu: {
-    parent: 'action',
-    label: 'Gun Fu',
-    items: [
-      'Protagonista é matador profissional',
-      'Aposentado que volta à ativa',
-      'Sociedade secreta de assassinos',
-      'Uma arma em cada mão',
-      'Futuro distópico',
-      'Protege uma criança ou inocente',
-      'Protagonista mulher',
-      'Recompensa pela cabeça do herói',
-      'Tom cômico ou exagerado',
-      'Habilidades sobre-humanas',
-    ],
-  },
-  action_police: {
-    parent: 'action',
-    label: 'Ação policial',
-    items: [
-      'Dupla de parceiros',
-      'Policial infiltrado',
-      'Policial corrupto na trama',
-      'Herói suspenso ou afastado',
-      'Fora da sua jurisdição',
-      'Tom de comédia',
-      'Tropa de elite ou SWAT',
-      'Tráfico de drogas',
-      'Bomba ou contagem regressiva',
-      'Veterano perto de se aposentar',
-    ],
-  },
-  action_military: {
-    parent: 'action',
-    label: 'Ação militar',
-    items: [
-      'Segunda Guerra Mundial',
-      'Oriente Médio ou Afeganistão',
-      'Forças especiais',
-      'Atrás das linhas inimigas',
-      'Combate aéreo',
-      'Equipe de desajustados ou condenados',
-      'Um homem só contra um exército',
-      'Baseado em operação real',
-      'Inimigo não humano',
-      'Maior parte da equipe morre',
-    ],
-  },
-  action_spy: {
-    parent: 'action',
-    label: 'Ação de espionagem',
-    items: [
-      'Ambientado na Guerra Fria',
-      'Traidor dentro da agência',
-      'Agente sem memória',
-      'Esconde a profissão da família',
-      'Protagonista mulher',
-      'Tom de comédia',
-      'Gadgets e engenhocas',
-      'Novato sendo recrutado',
-      'Romance com espião rival',
-      'Agente aposentado volta à ativa',
-    ],
-  },
-  action_revenge: {
-    parent: 'action',
-    label: 'Filme de vingança',
-    items: [
-      'Família assassinada',
-      'Vingadora mulher',
-      'Vingança por violência sexual',
-      'Herói deixado para morrer',
-      'Cidadão comum, sem treino',
-      'Vingança planejada em segredo',
-      'Ambientado em época antiga',
-      'Anos entre o crime e a vingança',
-      'Elemento sobrenatural',
-      'Vingador morre no final',
-    ],
-  },
-  action_survival: {
-    parent: 'action',
-    label: 'Ação de sobrevivência',
-    items: [
-      'Baseado em história real',
-      'Queda de avião',
-      'Neve ou montanha',
-      'Mar ou naufrágio',
-      'Selva ou floresta',
-      'Espaço sideral',
-      'Ataque de animal',
-      'Desastre natural',
-      'Protagonista sozinho',
-      'Caçado por outras pessoas',
-    ],
-  },
-  action_superhero: {
-    parent: 'action',
-    label: 'Ação de super-heróis',
-    items: [
-      'Filme de origem do herói',
-      'Equipe de heróis',
-      'Herói sem superpoderes',
-      'Poderes por acidente ou mutação',
-      'Herói alienígena ou divino',
-      'Anti-herói como protagonista',
-      'Protagonista mulher',
-      'Herói adolescente',
-      'Governo contra os heróis',
-      'Parte de um universo compartilhado',
-    ],
-  },
-  action_chase: {
-    parent: 'action',
-    label: 'Ação de perseguição',
-    items: [
-      'Perseguidor implacável',
-      'Herói acusado injustamente',
-      'Motorista ou piloto profissional',
-      'Rachas ou corridas de rua',
-      'Viagem pela estrada',
-      'Deserto como cenário',
-      'Fugindo da polícia',
-      'Perseguição a pé',
-      'Escoltando alguém',
-      'Corrida contra o relógio',
-    ],
-  },
+import { SUBGENRES } from '../src/whoamiGenreCatalog.js'
+
+/**
+ * Dados: scripts/subgenre_niches_data.json (chaves = ids v4 de SUBGENRES).
+ * Rótulo e família vêm do catálogo; subgêneros removidos ficam em
+ * scripts/subgenre_niches_archive.json (só referência, não é gerado).
+ * @type {Record<string, { parent?: string, label?: string, items: string[] }>}
+ */
+const RAW = JSON.parse(
+  fs.readFileSync(path.join(__dirname, 'subgenre_niches_data.json'), 'utf8'),
+)
+const SUB_BY_ID = new Map(SUBGENRES.map((s) => [s.id, s]))
+for (const id of Object.keys(RAW)) {
+  if (!SUB_BY_ID.has(id)) {
+    throw new Error(`Subgênero desconhecido no data.json: ${id} (veja LEGACY_SUBGENRE_MAP)`)
+  }
 }
 
 function keyFromLabel(text, i) {
@@ -190,26 +44,24 @@ function questionText(label) {
   return `A trama envolve: ${t.charAt(0).toLowerCase()}${t.slice(1)}?`
 }
 
-// Continuação carregada do arquivo de dados se existir
-const morePath = path.join(__dirname, 'subgenre_niches_data.json')
-if (fs.existsSync(morePath)) {
-  const more = JSON.parse(fs.readFileSync(morePath, 'utf8'))
-  Object.assign(RAW, more)
-}
-
 const usedKeys = new Map()
 const niches = {}
 for (const [subId, def] of Object.entries(RAW)) {
   const keys = new Set()
-  const questions = def.items.map((label, i) => {
+  // item: "Rótulo" (texto gerado pelo template) ou { label, text } (texto curado)
+  const questions = def.items.map((item, i) => {
+    const label = typeof item === 'string' ? item : item.label
+    const text = typeof item === 'string' ? questionText(item) : item.text
     let key = keyFromLabel(label, i)
     if (keys.has(key)) key = `${key}_${i + 1}`
     keys.add(key)
-    return { key, text: questionText(label), label }
+    return { key, text, label }
   })
+  const sub = SUB_BY_ID.get(subId)
   niches[subId] = {
-    parent: def.parent,
-    label: def.label,
+    parent: sub.families[0],
+    families: sub.families,
+    label: sub.label,
     questions,
   }
   usedKeys.set(subId, questions.length)

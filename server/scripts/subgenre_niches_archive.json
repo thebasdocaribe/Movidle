@@ -1,0 +1,722 @@
+{
+  "action_kung_fu": {
+    "oldLabel": "Kung Fu",
+    "mergeInto": "action_martial_arts",
+    "items": [
+      "Templo Shaolin ou monges",
+      "Estilos de animais ou estilo bêbado",
+      "Herói histórico chinês real",
+      "Invasores estrangeiros como vilões",
+      "Ambientado na China imperial",
+      "Voos e saltos impossíveis",
+      "Tom de comédia",
+      "Protagonista ocidental",
+      "Escolas de kung fu rivais",
+      "Técnica ou manual secreto"
+    ]
+  },
+  "action_gun_fu": {
+    "oldLabel": "Gun Fu",
+    "mergeInto": "action_martial_arts",
+    "items": [
+      "Protagonista é matador profissional",
+      "Aposentado que volta à ativa",
+      "Sociedade secreta de assassinos",
+      "Uma arma em cada mão",
+      "Futuro distópico",
+      "Protege uma criança ou inocente",
+      "Protagonista mulher",
+      "Recompensa pela cabeça do herói",
+      "Tom cômico ou exagerado",
+      "Habilidades sobre-humanas"
+    ]
+  },
+  "comedy_manners": {
+    "oldLabel": "Comédia de costumes",
+    "mergeInto": null,
+    "items": [
+      "Choque entre duas famílias",
+      "Alta sociedade",
+      "Ambientado em época passada",
+      "Jantar ou festa como cenário principal",
+      "Choque cultural ou regional",
+      "Ricos e pobres convivendo",
+      "Adaptado de peça ou romance",
+      "Casamento ou noivado no centro",
+      "Ambiente escolar",
+      "Fingir ser quem não é"
+    ]
+  },
+  "comedy_screwball": {
+    "oldLabel": "Comédia maluca (Screwball)",
+    "mergeInto": "comedy_errors",
+    "items": [
+      "Ex-casal se reaproximando",
+      "Herdeira ou herdeiro rico",
+      "Homem certinho ou intelectual",
+      "Golpista ou identidade falsa",
+      "Jornalista na trama",
+      "Viagem de ônibus, trem ou navio",
+      "Noivado com outra pessoa",
+      "Patrões e empregados",
+      "Advogados ou tribunal",
+      "Animal causando confusão"
+    ]
+  },
+  "comedy_improv": {
+    "oldLabel": "Comédia de improviso",
+    "mergeInto": null,
+    "items": [
+      "Falso documentário",
+      "Pegadinhas com pessoas reais",
+      "Atores como eles mesmos",
+      "Elenco grande de comediantes",
+      "Banda ou carreira musical",
+      "Competição ou concurso",
+      "Viagem ou road trip",
+      "Erros de gravação nos créditos",
+      "Amizade masculina no centro",
+      "Personagem vindo da TV ou internet"
+    ]
+  },
+  "comedy_observational": {
+    "oldLabel": "Comédia de observação",
+    "mergeInto": null,
+    "items": [
+      "Ambiente de trabalho",
+      "Relação de casal ao longo do tempo",
+      "Comediante de stand-up na trama",
+      "Personagem fala com a câmera",
+      "Cidade grande como personagem",
+      "Trama episódica, sem grande objetivo",
+      "Família de várias gerações",
+      "Crise da meia-idade",
+      "Protagonista neurótico",
+      "Vida de solteiro e encontros"
+    ]
+  },
+  "drama_melodrama": {
+    "oldLabel": "Melodrama",
+    "mergeInto": "romance_tragic",
+    "items": [
+      "Doença terminal",
+      "Mãe que se sacrifica pelo filho",
+      "Amor impedido por classe social",
+      "Família separada que se reencontra",
+      "Segredo de família revelado",
+      "Amizade feminina ao longo dos anos",
+      "Narrado em flashback",
+      "Animal de estimação central",
+      "Protagonista morre",
+      "Ambientado em outra época"
+    ]
+  },
+  "drama_romantic": {
+    "oldLabel": "Drama romântico",
+    "mergeInto": "romance_tragic",
+    "items": [
+      "Casal LGBTQIA+",
+      "Casal não fica junto no final",
+      "Um dos dois morre",
+      "Traição ou caso extraconjugal",
+      "Guerra como pano de fundo",
+      "Reencontro após anos",
+      "Elemento fantástico",
+      "Diferença de classe social",
+      "Romance de poucos dias",
+      "Casal já casado em crise"
+    ]
+  },
+  "drama_political": {
+    "oldLabel": "Drama político",
+    "mergeInto": "drama_social",
+    "items": [
+      "Campanha eleitoral",
+      "Jornalistas investigando o poder",
+      "Presidente real como personagem",
+      "Regime autoritário",
+      "Militância ou luta armada",
+      "Desaparecidos políticos",
+      "Crise internacional",
+      "Realeza",
+      "Políticos fictícios",
+      "Escândalo de corrupção"
+    ]
+  },
+  "drama_tragedy": {
+    "oldLabel": "Tragédia",
+    "mergeInto": null,
+    "items": [
+      "Adaptação de Shakespeare",
+      "Mito ou tragédia grega",
+      "Ascensão e queda",
+      "Rixa entre famílias",
+      "Ciúme como motor",
+      "Disputa por trono ou herança",
+      "Criança como vítima",
+      "Profecia ou presságio",
+      "Começa pelo desfecho",
+      "Ambiente rural isolado"
+    ]
+  },
+  "drama_war": {
+    "oldLabel": "Drama de guerra",
+    "mergeInto": "war_*",
+    "items": [
+      "Primeira Guerra Mundial",
+      "Segunda Guerra Mundial",
+      "Guerra do Vietnã",
+      "Iraque ou Afeganistão",
+      "Visto pelo lado derrotado ou inimigo",
+      "Civis como protagonistas",
+      "Campo de prisioneiros",
+      "Volta para casa e trauma",
+      "Treinamento militar",
+      "Combate no mar ou no ar"
+    ]
+  },
+  "drama_period": {
+    "oldLabel": "Drama de época",
+    "mergeInto": "drama_historical",
+    "items": [
+      "Adaptação de romance clássico",
+      "Antes de 1800",
+      "Século XIX",
+      "Entre 1900 e 1960",
+      "Casamento arranjado ou por interesse",
+      "Herança ou dinheiro de família",
+      "Criados e patrões",
+      "Irmãs como protagonistas",
+      "Adultério",
+      "Protagonista artista ou escritora"
+    ]
+  },
+  "fantasy_high": {
+    "oldLabel": "Alta fantasia",
+    "mergeInto": "fantasy_epic",
+    "items": [
+      "Elfos ou anões",
+      "Dragões",
+      "Objeto mágico em disputa",
+      "Escolhido por uma profecia",
+      "Grupo de aventureiros",
+      "Mago como mentor",
+      "Protagonista não humano",
+      "Batalha entre exércitos",
+      "Adaptado de livro ou jogo",
+      "Criaturas feitas com bonecos"
+    ]
+  },
+  "fantasy_low": {
+    "oldLabel": "Baixa fantasia",
+    "mergeInto": null,
+    "items": [
+      "Mundo real reconhecível",
+      "Cavaleiros e espadas",
+      "Um único elemento mágico",
+      "Maldição",
+      "Fantasma ou espírito",
+      "Bruxas",
+      "Imortalidade ou idade anormal",
+      "Realismo mágico latino",
+      "Criatura misteriosa",
+      "Romance no centro"
+    ]
+  },
+  "fantasy_sword_sorcery": {
+    "oldLabel": "Espada e feitiçaria",
+    "mergeInto": "fantasy_epic",
+    "items": [
+      "Herói bárbaro solitário",
+      "Heroína guerreira",
+      "Motivado por vingança",
+      "Escravizado no início",
+      "Fala com animais",
+      "Seita ou culto maligno",
+      "Arma lendária",
+      "Princesa a resgatar",
+      "Grupo de mercenários ou ladrões",
+      "Tom cômico ou paródico"
+    ]
+  },
+  "fantasy_contemporary": {
+    "oldLabel": "Fantasia contemporânea",
+    "mergeInto": "fantasy_urban",
+    "items": [
+      "Desejo que se realiza",
+      "Troca de corpos",
+      "Loop temporal",
+      "Objeto mágico",
+      "Brinquedo ou boneco ganha vida",
+      "Deus ou anjo aparece",
+      "Criança com poderes",
+      "Bruxas",
+      "Família inteira mágica",
+      "Fantasma convivendo com vivos"
+    ]
+  },
+  "fantasy_superhero": {
+    "oldLabel": "Fantasia de super-heróis",
+    "mergeInto": "action_superhero",
+    "items": [
+      "Poderes mágicos ou místicos",
+      "Deuses ou seres míticos",
+      "Viagem a outro mundo ou dimensão",
+      "Multiverso",
+      "Herói original, não vindo de HQ",
+      "Tom realista e sério",
+      "Herói que vira vilão",
+      "Vilão como protagonista",
+      "Família ou escola de heróis",
+      "Paródia ou comédia"
+    ]
+  },
+  "scifi_hard": {
+    "oldLabel": "Ficção científica hard",
+    "mergeInto": null,
+    "items": [
+      "Missão no espaço",
+      "Astronauta sozinho",
+      "Viagem a Marte",
+      "Cientista protagonista",
+      "Computador ou IA de bordo",
+      "Contato com alienígenas",
+      "Terra em crise ambiental",
+      "Invenção de laboratório",
+      "Tempo não linear",
+      "Vírus ou ameaça biológica"
+    ]
+  },
+  "scifi_soft": {
+    "oldLabel": "Ficção científica soft",
+    "mergeInto": null,
+    "items": [
+      "Memória apagada ou implantada",
+      "Sonho ou realidade simulada",
+      "Encolher ou crescer",
+      "Droga ou chip que amplia a mente",
+      "Transformação após experimento",
+      "Clonagem ou cópias humanas",
+      "Romance no centro",
+      "Alienígena amigável",
+      "Crianças protagonistas",
+      "Cientista excêntrico"
+    ]
+  },
+  "scifi_steampunk": {
+    "oldLabel": "Steampunk",
+    "mergeInto": null,
+    "items": [
+      "Dirigíveis ou naves a vapor",
+      "Adaptação de Júlio Verne ou H.G. Wells",
+      "Personagens literários famosos",
+      "Cidade ou castelo que se move",
+      "Londres vitoriana",
+      "Velho Oeste",
+      "Inventor protagonista",
+      "Autômato ou robô mecânico",
+      "Magia junto da tecnologia",
+      "Mundo pós-catástrofe"
+    ]
+  },
+  "scifi_utopia": {
+    "oldLabel": "Utopia",
+    "mergeInto": null,
+    "items": [
+      "Utopia se revela falsa",
+      "Lugar escondido do mundo",
+      "Forasteiro chega à utopia",
+      "Acordado no futuro",
+      "Tecnologia resolve tudo",
+      "Comunidade religiosa ou seita",
+      "Mundo de brinquedo ou de TV",
+      "Harmonia com a natureza",
+      "Juventude ou vida eterna",
+      "Protagonista foge no final"
+    ]
+  },
+  "scifi_military": {
+    "oldLabel": "Ficção científica militar",
+    "mergeInto": "scifi_space_opera",
+    "items": [
+      "Inimigo é inseto ou criatura",
+      "Inimigo é IA ou robôs",
+      "Exoesqueleto ou armadura",
+      "Robôs gigantes pilotados",
+      "Super-soldados modificados",
+      "Jovens recrutados",
+      "Batalhas entre naves",
+      "Humanos como invasores",
+      "Viagem no tempo ou loop",
+      "Protagonista mulher"
+    ]
+  },
+  "musical_integrated": {
+    "oldLabel": "Musical integrado",
+    "mergeInto": null,
+    "items": [
+      "Adaptado da Broadway",
+      "Totalmente cantado",
+      "Gangues ou grupos rivais",
+      "Babá ou governanta",
+      "Guerra ou revolução",
+      "Órfãos ou pobreza",
+      "Comunidade imigrante",
+      "Vigarista protagonista",
+      "Assassinato na trama",
+      "Casal não fica junto"
+    ]
+  },
+  "musical_revue": {
+    "oldLabel": "Musical de revista",
+    "mergeInto": null,
+    "items": [
+      "Sem enredo contínuo",
+      "Mestre de cerimônias",
+      "Animação",
+      "Música clássica",
+      "Carnaval ou marchinhas",
+      "Entreter tropas na guerra",
+      "Estrelas como elas mesmas",
+      "Rádio como fio condutor",
+      "Trechos de filmes antigos",
+      "Ritmos latino-americanos"
+    ]
+  },
+  "musical_romantic": {
+    "oldLabel": "Musical romântico",
+    "mergeInto": "romance_tragic",
+    "items": [
+      "Par de dançarinos",
+      "Paris como cenário",
+      "Amor entre mundos diferentes",
+      "Casal não fica junto",
+      "Um dos amantes morre",
+      "Casal faz música junto",
+      "Ambiente escolar",
+      "Triângulo amoroso",
+      "Carreira versus amor",
+      "Transformação de visual"
+    ]
+  },
+  "musical_comedy": {
+    "oldLabel": "Musical de comédia",
+    "mergeInto": null,
+    "items": [
+      "Freira ou ambiente religioso",
+      "Banda ou grupo se forma",
+      "Bonecos ou animação",
+      "Humor ácido ou paródia",
+      "Golpe ou trapaça",
+      "Elenco infantil",
+      "Disfarce ou identidade falsa",
+      "Pé na estrada",
+      "Toques de terror ou ficção científica",
+      "Competição ou programa de TV"
+    ]
+  },
+  "musical_dramatic": {
+    "oldLabel": "Musical dramático",
+    "mergeInto": null,
+    "items": [
+      "Protagonista morre",
+      "Crime ou prisão",
+      "Doença grave",
+      "Figura religiosa",
+      "Ditadura ou perseguição política",
+      "Ópera rock",
+      "Anos 60 e contracultura",
+      "Carreira em colapso",
+      "Vingança",
+      "Totalmente cantado"
+    ]
+  },
+  "musical_biographical": {
+    "oldLabel": "Musical biográfico",
+    "mergeInto": "drama_biographical",
+    "items": [
+      "Biografada é mulher",
+      "Banda ou grupo",
+      "Música erudita",
+      "Rock",
+      "Rap ou hip-hop",
+      "Country ou sertanejo",
+      "Artista morre jovem",
+      "Vício em drogas ou álcool",
+      "Empresário ou pai controlador",
+      "Números de fantasia, além dos shows"
+    ]
+  },
+  "musical_animation": {
+    "oldLabel": "Musical de animação",
+    "mergeInto": null,
+    "items": [
+      "Princesa protagonista",
+      "Animais protagonistas",
+      "Stop-motion",
+      "Animação 2D tradicional",
+      "Cultura não ocidental",
+      "Vilão tem sua própria música",
+      "Morte de pai ou mãe",
+      "Mundo dos mortos",
+      "Baseado em figura ou fato histórico",
+      "Usa hits pop conhecidos"
+    ]
+  },
+  "musical_fantasy": {
+    "oldLabel": "Musical de fantasia",
+    "mergeInto": null,
+    "items": [
+      "Babá ou tutora mágica",
+      "Doces ou fábrica",
+      "Terra de Oz",
+      "Bruxas",
+      "Objeto voador mágico",
+      "Animação misturada a atores",
+      "Conto de Natal",
+      "Criança protagonista",
+      "Remake de animação",
+      "Bonecos ou marionetes"
+    ]
+  },
+  "thriller_police": {
+    "oldLabel": "Thriller policial",
+    "mergeInto": "action_police",
+    "items": [
+      "Assassino em série",
+      "Agente do FBI",
+      "Ajuda de um criminoso preso",
+      "Criança desaparecida",
+      "Baseado em caso real",
+      "Assassino provoca a polícia",
+      "Policial corrupto",
+      "Policial infiltrado",
+      "Narcotráfico",
+      "Cenário gelado ou remoto"
+    ]
+  },
+  "thriller_spy": {
+    "oldLabel": "Thriller de espionagem",
+    "mergeInto": "action_spy",
+    "items": [
+      "Guerra Fria",
+      "Agente duplo infiltrado",
+      "Troca de prisioneiros",
+      "Inocente confundido com espião",
+      "Terrorismo no Oriente Médio",
+      "Baseado em fatos reais",
+      "Romance com agente inimigo",
+      "Escutas e vigilância",
+      "Segunda Guerra Mundial",
+      "Protagonista é analista de escritório"
+    ]
+  },
+  "thriller_legal": {
+    "oldLabel": "Thriller jurídico",
+    "mergeInto": "drama_courtroom",
+    "items": [
+      "Cliente se revela culpado",
+      "Escritório de advocacia corrupto",
+      "Júri manipulado",
+      "Advogado vira suspeito",
+      "Promotor como protagonista",
+      "Tribunal militar",
+      "Racismo no caso",
+      "Romance com o cliente",
+      "Brecha na lei",
+      "Empresa poderosa como ré"
+    ]
+  },
+  "thriller_conspiracy": {
+    "oldLabel": "Thriller de conspiração",
+    "mergeInto": "thriller_political",
+    "items": [
+      "Governo por trás",
+      "Empresa por trás",
+      "Evento falso encenado",
+      "Caçado após descobrir algo",
+      "Ninguém acredita no protagonista",
+      "Delator de dentro",
+      "Tecnologia e vigilância",
+      "Encobrimento de alienígenas",
+      "Comunidade perfeita esconde segredo",
+      "Gravação ou foto como prova"
+    ]
+  },
+  "thriller_action": {
+    "oldLabel": "Thriller de ação",
+    "mergeInto": "action_*",
+    "items": [
+      "Reféns sequestrados",
+      "Dentro de um avião",
+      "Trem, metrô ou ônibus",
+      "Preso em um único local",
+      "Quase em tempo real",
+      "Filho ou filha sequestrado",
+      "Herói acusado injustamente",
+      "Negociador em ação",
+      "Ex-agente aposentado",
+      "Bomba com contagem regressiva"
+    ]
+  },
+  "thriller_survival": {
+    "oldLabel": "Thriller de sobrevivência",
+    "mergeInto": "action_survival",
+    "items": [
+      "Preso em espaço apertado",
+      "Jogo mortal com regras",
+      "Ataque de animal",
+      "Caçado por pessoas",
+      "Invasão de casa",
+      "No mar ou debaixo d'água",
+      "Protagonista sozinho",
+      "Deficiência física em jogo",
+      "Baseado em história real",
+      "Frio extremo ou neve"
+    ]
+  },
+  "thriller_supernatural": {
+    "oldLabel": "Thriller sobrenatural",
+    "mergeInto": "horror_supernatural",
+    "items": [
+      "Médium ou vidente",
+      "Visões do futuro",
+      "Fantasma revela um crime",
+      "Experiência de quase-morte",
+      "Investigador policial",
+      "Diabo em pessoa",
+      "Sinais religiosos",
+      "Profecia de fim do mundo",
+      "Protagonista médico ou psicólogo",
+      "Livro ou objeto oculto"
+    ]
+  },
+  "thriller_medical": {
+    "oldLabel": "Thriller médico",
+    "mergeInto": null,
+    "items": [
+      "Epidemia ou vírus",
+      "Indústria farmacêutica",
+      "Profissional de saúde assassino",
+      "Tráfico de órgãos",
+      "Experimentos em pacientes",
+      "Clínica isolada",
+      "Internado contra a vontade",
+      "Erro médico como gatilho",
+      "Baseado em caso real",
+      "Laboratório de alta segurança"
+    ]
+  },
+  "thriller_mystery": {
+    "oldLabel": "Thriller de mistério",
+    "mergeInto": "mystery_whodunit",
+    "items": [
+      "Detetive clássico da literatura",
+      "Suspeitos presos num só lugar",
+      "Família rica e herança",
+      "Desaparecimento, não assassinato",
+      "Investigador amador",
+      "Ambientado no passado",
+      "Durante uma viagem (trem, navio, ilha)",
+      "Tom de comédia",
+      "Caso antigo reaberto",
+      "Detetive se envolve com suspeita"
+    ]
+  },
+  "western_acid": {
+    "oldLabel": "Acid Western",
+    "mergeInto": null,
+    "items": [
+      "Jornada espiritual ou mística",
+      "Alucinações ou drogas",
+      "Herói ferido ou morrendo",
+      "Música fora de época",
+      "Simbolismo religioso",
+      "Final enigmático",
+      "Guia indígena",
+      "Personagens grotescos ou bizarros",
+      "Violência chocante",
+      "Crítica ao progresso ou ao capitalismo"
+    ]
+  },
+  "western_revenge": {
+    "oldLabel": "Western de vingança",
+    "mergeInto": "action_revenge",
+    "items": [
+      "Família massacrada",
+      "Vingadora mulher",
+      "Vingador muito jovem",
+      "Sobreviveu a execução ou ataque",
+      "Alvo é o exército ou autoridade",
+      "Ex-escravizado",
+      "Cidade inteira culpada",
+      "Aliado pistoleiro contratado",
+      "Motivo revelado só no final",
+      "Vingador quase sobrenatural"
+    ]
+  },
+  "western_cavalry": {
+    "oldLabel": "Western de cavalaria",
+    "mergeInto": "western_classic",
+    "items": [
+      "Custer ou Little Bighorn",
+      "Guerra Civil americana",
+      "Comandante arrogante",
+      "Soldados negros",
+      "Escolta de chefe indígena",
+      "Simpatia pelos indígenas",
+      "Forte sitiado",
+      "Caçada a líder indígena",
+      "Batedor ou guia experiente",
+      "Resgate de cativos"
+    ]
+  },
+  "western_frontier": {
+    "oldLabel": "Western de fronteira",
+    "mergeInto": "western_classic",
+    "items": [
+      "Caravana de carroções",
+      "Corrida por terras",
+      "Montanhês ou caçador de peles",
+      "Época colonial",
+      "Família de colonos",
+      "Imigrantes europeus",
+      "Grupo perdido ou faminto",
+      "Inverno rigoroso",
+      "Corrida do ouro",
+      "Construção da ferrovia"
+    ]
+  },
+  "western_musical": {
+    "oldLabel": "Western musical",
+    "mergeInto": null,
+    "items": [
+      "Caubói cantor",
+      "Adaptado da Broadway",
+      "Personagem histórico real",
+      "Mulher atiradora",
+      "Busca por esposas",
+      "Saloon ou casa de shows",
+      "Corrida do ouro",
+      "Paródia",
+      "Espetáculo do Velho Oeste",
+      "Cavalo como personagem"
+    ]
+  },
+  "western_twilight": {
+    "oldLabel": "Western crepuscular",
+    "mergeInto": "western_revisionist",
+    "items": [
+      "Herói doente ou muito velho",
+      "Chegada de carros ou ferrovia",
+      "Velhos parceiros, último trabalho",
+      "Velho pistoleiro ensina jovem",
+      "Herói morre no final",
+      "Narrado em flashback",
+      "Ex-parceiros em lados opostos",
+      "Pistoleiro aposentado na fazenda",
+      "Vaqueiros perdendo o trabalho",
+      "Cercas fechando o pasto aberto"
+    ]
+  }
+}

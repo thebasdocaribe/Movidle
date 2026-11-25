@@ -265,6 +265,8 @@ export type WhoamiQuestion = {
   category: string
   text: string
   unlock?: { any: WhoamiUnlockCond[] } | null
+  /** subgênero: famílias (gêneros) em cujas categorias ele aparece */
+  families?: string[]
 }
 
 export type WhoamiAskBank = {
@@ -322,8 +324,13 @@ export type WhoamiGenreDiscovery = {
   label: string
   role: 'primary' | 'secondary' | 'subgenre'
   roleLabel: string
-  found: number
+  /** @deprecated v4: o cliente conta os encontrados */
+  found?: number
   total: number
+  /** gênero: subgêneros do filme nesta família */
+  subgenresHere?: number
+  /** gênero: total de subgêneros alcançáveis do filme */
+  subgenreTotal?: number
   unlockSubgenres?: boolean
   parent?: string | null
 }
