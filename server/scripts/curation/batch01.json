@@ -1,0 +1,792 @@
+{
+  "_doc": "Pré-curadoria Quem Sou Eu, lote 01 (piloto). yes = SIM, unknown = não sei; todo outro campo de story/protagonist/antagonist/production vira NÃO. Prefixos: s=story p=protagonist a=antagonist d=production. sub = nichos de subgênero (true/false/null).",
+  "films": [
+    {
+      "title": "Toy Story",
+      "year": 1995,
+      "primaryGenre": "comedy",
+      "secondaryGenres": [
+        "adventure",
+        "kids"
+      ],
+      "subgenres": [],
+      "top": {
+        "format": "animation",
+        "studios": [
+          "pixar",
+          "disney"
+        ],
+        "basedOnBook": false,
+        "isAdaptation": false,
+        "franchise": true,
+        "basedOnTrueEvents": false,
+        "classic": true,
+        "independent": false
+      },
+      "yes": [
+        "p.male",
+        "p.hero",
+        "p.multiple",
+        "p.comedyDuo",
+        "a.exists",
+        "a.human",
+        "s.onEarth",
+        "s.journey",
+        "s.saveSomeone",
+        "s.rescue",
+        "s.chase",
+        "s.misunderstandings",
+        "s.psychologicalConflict",
+        "s.moralLesson",
+        "s.returnHome",
+        "d.oscarNominated",
+        "d.theatricalRelease",
+        "d.famousSong",
+        "d.sequel",
+        "d.animation3d",
+        "d.originalSongs"
+      ],
+      "unknown": [
+        "p.fantastical",
+        "s.inCity",
+        "s.slapstick",
+        "d.oscar"
+      ],
+      "sub": {},
+      "doubts": [
+        "Oscar: não ganhou em categoria competitiva, só o prêmio especial dado a John Lasseter pelo filme. Deixei 'não sei'; você decide se conta.",
+        "Nenhum subgênero encaixa bem. 'Brinquedo ganha vida' existe como nicho de Fantasia urbana; dá pra pôr Fantasia como secundário + fantasy_urban.",
+        "Gênero principal: Comédia ou Aventura? Fiquei com Comédia.",
+        "Estúdio: Pixar produziu, Disney coproduziu/distribuiu. Marquei os dois."
+      ]
+    },
+    {
+      "title": "The Silence of the Lambs",
+      "year": 1991,
+      "primaryGenre": "thriller",
+      "secondaryGenres": [
+        "crime",
+        "horror"
+      ],
+      "subgenres": [
+        "thriller_serial_killer",
+        "thriller_psychological"
+      ],
+      "top": {
+        "format": "live_action",
+        "studios": [],
+        "basedOnBook": true,
+        "isAdaptation": true,
+        "franchise": true,
+        "basedOnTrueEvents": false,
+        "classic": true
+      },
+      "yes": [
+        "p.human",
+        "p.female",
+        "p.hero",
+        "p.lawEnforcement",
+        "p.detective",
+        "a.exists",
+        "a.human",
+        "a.humanKiller",
+        "s.onEarth",
+        "s.inCity",
+        "s.investigation",
+        "s.crime",
+        "s.saveSomeone",
+        "s.rescue",
+        "s.serialKiller",
+        "s.identityMystery",
+        "s.centralMystery",
+        "s.personalTragedy",
+        "s.prison",
+        "s.discrimination",
+        "s.psychologicalConflict",
+        "d.oscar",
+        "d.oscarNominated",
+        "d.oscarBestPictureNom",
+        "d.oscarBestPicture",
+        "d.theatricalRelease",
+        "d.sequel"
+      ],
+      "unknown": [
+        "independent",
+        "s.survival",
+        "s.hostages",
+        "d.controversial"
+      ],
+      "sub": {
+        "thriller_serial_killer": {
+          "assinatura_ritual": true,
+          "ajuda_de_preso": true,
+          "provoca_a_policia": false,
+          "ponto_de_vista_do_assassino": false,
+          "identidade_no_final": false,
+          "cenario_gelado_ou_remoto": false,
+          "pistas_religiosas": false,
+          "assassino_proximo": false,
+          "vitimas_jovens_mulheres": true
+        },
+        "thriller_psychological": {
+          "narrador_duvidoso": false,
+          "obsessao": null,
+          "conjuge_perigoso": false,
+          "dupla_personalidade": false,
+          "identidade_roubada": false,
+          "duvidar_da_sanidade": false,
+          "testemunha_pela_janela": false,
+          "familia_rica": false,
+          "protagonista_vilao": false
+        }
+      },
+      "doubts": [
+        "Independente: a Orion era um estúdio médio, fora das majors. Deixei 'não sei'.",
+        "Identidade do assassino no final: o público conhece Buffalo Bill na metade do filme, então marquei NÃO.",
+        "Obsessão (nicho psicológico): a fixação de Lecter por Clarice e a de Bill por 'se transformar' podem contar. Deixei 'não sei'."
+      ]
+    },
+    {
+      "title": "The Matrix",
+      "year": 1999,
+      "primaryGenre": "scifi",
+      "secondaryGenres": [
+        "action"
+      ],
+      "subgenres": [
+        "scifi_cyberpunk",
+        "scifi_ai_robots",
+        "action_martial_arts"
+      ],
+      "top": {
+        "format": "live_action",
+        "studios": [
+          "warner"
+        ],
+        "basedOnBook": false,
+        "isAdaptation": false,
+        "franchise": true,
+        "basedOnTrueEvents": false,
+        "classic": true,
+        "independent": false
+      },
+      "yes": [
+        "p.human",
+        "p.male",
+        "p.hero",
+        "p.powers",
+        "p.specialDestiny",
+        "a.exists",
+        "s.onEarth",
+        "s.future",
+        "s.inCity",
+        "s.survival",
+        "s.war",
+        "s.charactersHavePowers",
+        "s.saveSomeone",
+        "s.prophecy",
+        "s.ai",
+        "s.dystopia",
+        "s.apocalypse",
+        "s.robots",
+        "s.virtualReality",
+        "s.martialArts",
+        "s.rescue",
+        "s.chase",
+        "s.saveWorld",
+        "s.goodVsEvil",
+        "s.bigTwist",
+        "s.hunted",
+        "s.conspiracy",
+        "s.trustIssues",
+        "s.reluctantHero",
+        "d.oscar",
+        "d.oscarNominated",
+        "d.theatricalRelease",
+        "d.sequel"
+      ],
+      "unknown": [
+        "s.journey",
+        "s.psychologicalConflict",
+        "s.groupQuest"
+      ],
+      "sub": {
+        "scifi_cyberpunk": {
+          "implantes": true,
+          "megacorporacao": false,
+          "hacker": true,
+          "policial_ou_cacador": false,
+          "memorias": false,
+          "mente_transferida": false,
+          "elite_separada": false,
+          "clima_noir": null
+        },
+        "scifi_ai_robots": {
+          "ia_sem_corpo": true,
+          "amigo_de_crianca": false,
+          "quer_ser_humana": false,
+          "romance_com_maquina": false,
+          "contra_a_humanidade": true,
+          "aparencia_humana": true,
+          "robos_gigantes": false,
+          "mente_em_maquina": null,
+          "robo_domestico": false
+        },
+        "action_martial_arts": {
+          "torneio_de_luta": false,
+          "mestre_e_discipulo": true,
+          "ninjas_ou_samurais": false,
+          "kung_fu_ou_shaolin": true,
+          "armas_brancas": false,
+          "gun_fu": true,
+          "matador_profissional": false,
+          "saltos_impossiveis_wuxia": true,
+          "luta_em_pais_estrangeiro": false,
+          "lutador_real": false
+        }
+      },
+      "doubts": [
+        "Antagonista humano: marquei NÃO, porque o Agente Smith é um programa.",
+        "'Uma mente humana vai para uma máquina?': as pessoas se conectam à simulação, mas não são transferidas. Deixei 'não sei'."
+      ]
+    },
+    {
+      "title": "Die Hard",
+      "year": 1988,
+      "primaryGenre": "action",
+      "secondaryGenres": [
+        "thriller"
+      ],
+      "subgenres": [
+        "action_police"
+      ],
+      "top": {
+        "format": "live_action",
+        "studios": [
+          "fox"
+        ],
+        "basedOnBook": true,
+        "isAdaptation": true,
+        "franchise": true,
+        "basedOnTrueEvents": false,
+        "classic": true,
+        "independent": false
+      },
+      "yes": [
+        "p.human",
+        "p.male",
+        "p.hero",
+        "p.lawEnforcement",
+        "a.exists",
+        "a.human",
+        "a.humanKiller",
+        "s.onEarth",
+        "s.inCity",
+        "s.survival",
+        "s.saveSomeone",
+        "s.rescue",
+        "s.crimeOrg",
+        "s.heist",
+        "s.hunted",
+        "s.bigTwist",
+        "s.familyIssues",
+        "s.familyConflict",
+        "s.coupleSeparation",
+        "s.singleLocation",
+        "s.hostages",
+        "s.oneDay",
+        "s.reluctantHero",
+        "d.oscarNominated",
+        "d.theatricalRelease",
+        "d.sequel"
+      ],
+      "unknown": [
+        "s.crime"
+      ],
+      "sub": {
+        "action_police": {
+          "dupla_de_parceiros": false,
+          "policial_infiltrado": false,
+          "policial_corrupto": false,
+          "heroi_afastado": false,
+          "tropa_de_elite": false,
+          "agente_federal": false,
+          "trafico_de_drogas": false,
+          "bomba_ou_contagem_regressiva": null,
+          "perto_de_se_aposentar": false
+        }
+      },
+      "doubts": [
+        "O campo 'crime' pergunta 'envolve um crime que precisa ser solucionado?'. Tem um assalto, mas não há nada a desvendar. Deixei 'não sei'.",
+        "Crime como gênero secundário + subgênero Assalto (crime_heist)? O plano de Gruber é um roubo. Não marquei.",
+        "Bomba/contagem regressiva: os explosivos no telhado contam? Deixei 'não sei'."
+      ]
+    },
+    {
+      "title": "Mean Girls",
+      "year": 2004,
+      "primaryGenre": "comedy",
+      "secondaryGenres": [],
+      "subgenres": [
+        "comedy_teen"
+      ],
+      "top": {
+        "format": "live_action",
+        "studios": [
+          "paramount"
+        ],
+        "basedOnBook": true,
+        "isAdaptation": true,
+        "franchise": true,
+        "basedOnTrueEvents": false,
+        "independent": false
+      },
+      "yes": [
+        "p.human",
+        "p.female",
+        "p.teen",
+        "p.young",
+        "p.hero",
+        "a.exists",
+        "a.human",
+        "s.onEarth",
+        "s.revenge",
+        "s.teenComedy",
+        "s.satire",
+        "s.loveTriangle",
+        "s.moralLesson",
+        "d.theatricalRelease",
+        "d.hasRemake",
+        "d.sequel"
+      ],
+      "unknown": [
+        "classic",
+        "s.inCity",
+        "s.trustIssues",
+        "d.famousSong"
+      ],
+      "sub": {
+        "comedy_teen": {
+          "faculdade": false,
+          "perder_a_virgindade": false,
+          "festa_como_climax": null,
+          "fim_do_ano_letivo": null,
+          "populares": true,
+          "transformacao_de_visual": true,
+          "adulto_como_aluno": false,
+          "competicao_em_equipe": true
+        }
+      },
+      "doubts": [
+        "'Baseado em livro': é baseado em 'Queen Bees and Wannabes', um livro de não ficção (autoajuda pra pais). Marquei SIM.",
+        "'Tem refilmagem': o musical de 2024 é uma nova versão do filme. Marquei SIM.",
+        "Clássico? Clássico cult, mas talvez novo demais pro jogo. Deixei 'não sei'.",
+        "TMDB lista Drama como gênero; eu não coloquei."
+      ]
+    },
+    {
+      "title": "Harry Potter and the Philosopher's Stone",
+      "year": 2001,
+      "primaryGenre": "fantasy",
+      "secondaryGenres": [
+        "adventure",
+        "kids"
+      ],
+      "subgenres": [
+        "fantasy_urban",
+        "adventure_youth"
+      ],
+      "top": {
+        "format": "live_action",
+        "studios": [
+          "warner"
+        ],
+        "basedOnBook": true,
+        "isAdaptation": true,
+        "franchise": true,
+        "basedOnTrueEvents": false,
+        "independent": false
+      },
+      "yes": [
+        "p.human",
+        "p.male",
+        "p.child",
+        "p.young",
+        "p.hero",
+        "p.powers",
+        "p.specialDestiny",
+        "a.exists",
+        "a.human",
+        "s.onEarth",
+        "s.supernaturalThreat",
+        "s.charactersHavePowers",
+        "s.magic",
+        "s.mythicalCreatures",
+        "s.powerfulObject",
+        "s.goodVsEvil",
+        "s.centralMystery",
+        "s.identityMystery",
+        "s.bigTwist",
+        "s.absentParents",
+        "s.personalTragedy",
+        "s.familyIssues",
+        "s.familyConflict",
+        "s.groupQuest",
+        "s.animalCompanion",
+        "d.oscarNominated",
+        "d.theatricalRelease",
+        "d.sequel"
+      ],
+      "unknown": [
+        "classic",
+        "a.humanKiller",
+        "s.journey",
+        "s.fantasyWorld",
+        "s.discrimination",
+        "s.moralLesson"
+      ],
+      "sub": {
+        "fantasy_urban": {
+          "mundo_magico_escondido": true,
+          "vampiros_ou_lobisomens": false,
+          "investigador_do_sobrenatural": false,
+          "escola_de_magia": true,
+          "anjos_e_demonios": false,
+          "desejo_realizado": false,
+          "troca_de_corpos": false,
+          "brinquedo_ganha_vida": false,
+          "fantasma_entre_vivos": true,
+          "humano_e_criatura": false
+        },
+        "adventure_youth": {
+          "turma_de_amigos": true,
+          "bicicletas": false,
+          "mapa_ou_tesouro": false,
+          "ferias_de_verao": false,
+          "cidade_pequena": false,
+          "adultos_nao_acreditam": true,
+          "anos_80": false,
+          "valentoes": true,
+          "fuga_de_casa": false,
+          "misterio_na_vizinhanca": null
+        }
+      },
+      "doubts": [
+        "Fantasia urbana é o melhor encaixe (mundo mágico escondido no nosso), mas o filme quase todo se passa em Hogwarts.",
+        "'Mundo fictício': o mundo bruxo é escondido dentro do nosso. Deixei 'não sei'.",
+        "A série da HBO não conta como refilmagem (não é filme). Marquei NÃO.",
+        "Região: Reino Unido, então 'Sou uma produção de Hollywood/americana?' responde NÃO. É coprodução Reino Unido/EUA da Warner. Mantive Reino Unido."
+      ]
+    },
+    {
+      "title": "Saving Private Ryan",
+      "year": 1998,
+      "primaryGenre": "war",
+      "secondaryGenres": [
+        "drama"
+      ],
+      "subgenres": [
+        "war_ww2"
+      ],
+      "top": {
+        "format": "live_action",
+        "studios": [
+          "dreamworks",
+          "paramount"
+        ],
+        "basedOnBook": false,
+        "isAdaptation": false,
+        "franchise": false,
+        "classic": true,
+        "independent": false
+      },
+      "yes": [
+        "p.human",
+        "p.male",
+        "p.hero",
+        "p.soldier",
+        "p.multiple",
+        "s.onEarth",
+        "s.inPast",
+        "s.historicalEra",
+        "s.journey",
+        "s.survival",
+        "s.war",
+        "s.ww2",
+        "s.realBattle",
+        "s.militaryGroup",
+        "s.rescue",
+        "s.saveSomeone",
+        "s.historicalEvent",
+        "s.personalTragedy",
+        "s.psychologicalConflict",
+        "s.groupQuest",
+        "d.oscar",
+        "d.oscarNominated",
+        "d.oscarBestPictureNom",
+        "d.theatricalRelease"
+      ],
+      "unknown": [
+        "basedOnTrueEvents",
+        "s.moralLesson",
+        "s.returnHome"
+      ],
+      "sub": {
+        "war_ww2": {
+          "dia_d": true,
+          "front_oriental": false,
+          "pacifico": false,
+          "ocupacao_e_resistencia": false,
+          "lado_alemao": false,
+          "guerra_aerea": false,
+          "marinha_ou_submarino": false,
+          "atras_das_linhas": true,
+          "fuga_de_prisioneiros": false,
+          "evacuacao_ou_retirada": false
+        }
+      },
+      "doubts": [
+        "Fatos reais: a missão é fictícia, inspirada nos irmãos Niland, mas Omaha Beach é real. Deixei 'não sei'.",
+        "Antagonista principal: marquei NÃO, porque o inimigo é o exército alemão, sem um vilão central.",
+        "Ação como secundário? Muita gente diria que sim. Não marquei."
+      ]
+    },
+    {
+      "title": "기생충",
+      "year": 2019,
+      "primaryGenre": "thriller",
+      "secondaryGenres": [
+        "comedy",
+        "drama"
+      ],
+      "subgenres": [
+        "comedy_dark",
+        "drama_social",
+        "thriller_psychological"
+      ],
+      "top": {
+        "format": "live_action",
+        "studios": [],
+        "basedOnBook": false,
+        "isAdaptation": false,
+        "franchise": false,
+        "basedOnTrueEvents": false
+      },
+      "yes": [
+        "p.human",
+        "p.male",
+        "p.multiple",
+        "s.onEarth",
+        "s.inCity",
+        "s.socialInequality",
+        "s.classDifferenceRomance",
+        "s.discrimination",
+        "s.familyLeads",
+        "s.bigTwist",
+        "s.darkComedy",
+        "s.satire",
+        "s.personalTragedy",
+        "s.politicalSocial",
+        "d.oscar",
+        "d.oscarNominated",
+        "d.oscarBestPictureNom",
+        "d.oscarBestPicture",
+        "d.theatricalRelease",
+        "s.familyComedy"
+      ],
+      "unknown": [
+        "classic",
+        "independent",
+        "p.villain",
+        "a.exists",
+        "s.crime"
+      ],
+      "sub": {
+        "comedy_dark": {
+          "protagonista_criminoso": true,
+          "crime_que_da_errado": true,
+          "velorio_ou_funeral": false,
+          "familia_disfuncional": false,
+          "politica_ou_guerra": false,
+          "idoso_central": false,
+          "suicidio_como_tema": false,
+          "violencia_grafica": true
+        },
+        "drama_social": {
+          "periferia_ou_favela": true,
+          "desemprego_ou_burocracia": true,
+          "greve_ou_sindicato": false,
+          "violencia_policial": false,
+          "migracao_ou_refugio": false,
+          "epidemia": false,
+          "ditadura": false,
+          "campanha_eleitoral": false,
+          "jornalistas_e_poder": false
+        },
+        "thriller_psychological": {
+          "narrador_duvidoso": false,
+          "obsessao": false,
+          "conjuge_perigoso": false,
+          "dupla_personalidade": false,
+          "identidade_roubada": true,
+          "duvidar_da_sanidade": false,
+          "testemunha_pela_janela": false,
+          "familia_rica": true,
+          "protagonista_vilao": null
+        }
+      },
+      "doubts": [
+        "Gênero principal: Suspense ou Drama? Fiquei com Suspense.",
+        "'Romance entre classes diferentes': Ki-woo e Da-hye. É uma linha secundária, mas existe. Marquei SIM; confira.",
+        "Antagonista principal: os Park não são vilões. Deixei 'não sei'."
+      ]
+    },
+    {
+      "title": "Il buono, il brutto, il cattivo",
+      "year": 1966,
+      "primaryGenre": "western",
+      "secondaryGenres": [],
+      "subgenres": [
+        "western_spaghetti"
+      ],
+      "top": {
+        "format": "live_action",
+        "studios": [],
+        "region": "Itália",
+        "basedOnBook": false,
+        "isAdaptation": false,
+        "basedOnTrueEvents": false,
+        "classic": true
+      },
+      "yes": [
+        "p.human",
+        "p.male",
+        "p.multiple",
+        "p.gunslinger",
+        "p.bountyHunter",
+        "a.exists",
+        "a.human",
+        "a.humanKiller",
+        "s.onEarth",
+        "s.inPast",
+        "s.historicalEra",
+        "s.oldWest",
+        "s.journey",
+        "s.survival",
+        "s.war",
+        "s.gunDuel",
+        "s.historicalEvent",
+        "s.trustIssues",
+        "d.theatricalRelease",
+        "d.originalSongs"
+      ],
+      "unknown": [
+        "franchise",
+        "independent",
+        "p.hero",
+        "s.crime",
+        "s.sheriffOutlaws",
+        "s.realBattle",
+        "s.darkComedy",
+        "d.famousSong"
+      ],
+      "sub": {
+        "western_spaghetti": {
+          "sem_nome": true,
+          "ouro_em_disputa": true,
+          "revolucao_mexicana": false,
+          "entre_dois_bandos": false,
+          "vinganca_de_familia": false,
+          "arma_inusitada": false,
+          "rivais_aliados": true,
+          "mentor_e_aprendiz": false
+        }
+      },
+      "doubts": [
+        "Região: o banco dizia EUA (1º país do TMDB), mas é uma produção italiana, com a United Artists distribuindo. Mudei pra Itália.",
+        "Franquia: fecha a Trilogia dos Dólares, que é solta (personagem 'sem nome' recorrente). Deixei 'não sei'.",
+        "Guerra ou Aventura como secundário? A Guerra Civil e a caça ao ouro pesam na trama. Não marquei.",
+        "O tema do Morricone é instrumental, então 'música famosa' ficou 'não sei'."
+      ]
+    },
+    {
+      "title": "Midsommar",
+      "year": 2019,
+      "primaryGenre": "horror",
+      "secondaryGenres": [
+        "drama"
+      ],
+      "subgenres": [
+        "horror_folk",
+        "horror_psychological"
+      ],
+      "top": {
+        "format": "live_action",
+        "studios": [
+          "a24"
+        ],
+        "basedOnBook": false,
+        "isAdaptation": false,
+        "franchise": false,
+        "basedOnTrueEvents": false,
+        "classic": false,
+        "independent": true,
+        "region": "EUA"
+      },
+      "yes": [
+        "p.human",
+        "p.female",
+        "a.exists",
+        "a.human",
+        "s.onEarth",
+        "s.journey",
+        "s.personalTragedy",
+        "s.psychologicalConflict",
+        "s.coupleLeads",
+        "s.coupleSeparation",
+        "s.familyIssues",
+        "s.exoticLocation",
+        "s.groupQuest",
+        "s.trustIssues",
+        "s.mythology",
+        "d.theatricalRelease",
+        "d.horrorDirector"
+      ],
+      "unknown": [
+        "p.hero",
+        "a.humanKiller",
+        "s.survival",
+        "s.darkComedy"
+      ],
+      "sub": {
+        "horror_folk": {
+          "forasteiro": true,
+          "sacrificio": true,
+          "bruxaria": true,
+          "festival": true,
+          "floresta_ameacadora": false,
+          "criancas_no_culto": null,
+          "ilha": false,
+          "familia_no_campo": false,
+          "folclore_nao_europeu": false
+        },
+        "horror_psychological": {
+          "perde_a_sanidade": null,
+          "luto": true,
+          "isolamento": true,
+          "mae_e_filho": false,
+          "maternidade": false,
+          "ninguem_acredita": false,
+          "duplos": false,
+          "anfitrioes_estranhos": true,
+          "fanatismo_religioso": true,
+          "real_ou_nao": false
+        }
+      },
+      "doubts": [
+        "Região: o banco dizia Suécia (1º país do TMDB). É produção americana (A24, Ari Aster), coproduzida com a sueca B-Reel. Mudei pra EUA.",
+        "Antagonista: marquei SIM, sendo a comunidade Hårga como um todo."
+      ]
+    }
+  ]
+}

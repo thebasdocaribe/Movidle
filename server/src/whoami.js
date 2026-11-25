@@ -157,7 +157,7 @@ export const DEFAULT_QUESTIONS = WHOAMI_QUESTIONS_V2
 /** IDs antigos desativados dinamicamente no seed (tudo fora do v2). */
 export const WHOAMI_QUESTIONS_DEACTIVATE = []
 
-function emptyProtagonist() {
+export function emptyProtagonist() {
   return {
     species: null,
     color: null,
@@ -190,7 +190,7 @@ function emptyProtagonist() {
     specialDestiny: null,
   }
 }
-function emptyAntagonist() {
+export function emptyAntagonist() {
   return {
     exists: null,
     human: null,
@@ -199,7 +199,7 @@ function emptyAntagonist() {
     monster: null,
   }
 }
-function emptyStory() {
+export function emptyStory() {
   return {
     onEarth: null,
     inSpace: null,
@@ -312,7 +312,7 @@ function emptyStory() {
     returnHome: null,
   }
 }
-function emptyProduction() {
+export function emptyProduction() {
   return {
     oscar: null,
     oscarNominated: null,
