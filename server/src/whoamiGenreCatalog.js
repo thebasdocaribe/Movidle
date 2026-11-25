@@ -11,7 +11,11 @@
  *   mas são formato/público: perguntados em Identidade e sem bônus de gênero.
  */
 
-export const GENRE_ASK_BONUS = 5
+/** Perguntas extras por descoberta (SIM em gênero / subgênero do filme). */
+export const GENRE_ASK_BONUS = 3
+export const SUBGENRE_ASK_BONUS = 2
+/** Teto de perguntas extras por partida (20 base + no máx. 10). */
+export const ASK_BONUS_CAP = 10
 
 /** Gêneros principais (1 obrigatório por filme; também podem ser secundários). */
 export const MAIN_GENRES = [

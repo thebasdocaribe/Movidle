@@ -113,6 +113,7 @@ import {
   deleteAdminQuestion,
   EQ_PATHS,
   evaluateQuestion,
+  ASK_BONUS_CAP,
   GENRE_ASK_BONUS,
   listAdminQuestions,
   mergeTraitsPatch,
@@ -1633,7 +1634,10 @@ app.post('/api/whoami/ask', async (req, res) => {
     const puzzleId = String(req.body?.puzzleId || '')
     const questionId = String(req.body?.questionId || '')
     const asksUsed = Math.max(0, Number(req.body?.asksUsed) || 0)
-    const asksBonus = Math.max(0, Number(req.body?.asksBonus) || 0)
+    const asksBonus = Math.min(
+      ASK_BONUS_CAP,
+      Math.max(0, Number(req.body?.asksBonus) || 0),
+    )
     const maxAsks = WHOAMI_MAX_ASKS + asksBonus
     if (!puzzleId || !questionId) {
       res.status(400).json({ error: 'puzzleId e questionId obrigatórios' })
@@ -1658,7 +1662,12 @@ app.post('/api/whoami/ask', async (req, res) => {
       return
     }
     const extras = buildWhoamiAskExtras(traits, questionId, result.answer)
-    const nextBonus = asksBonus + (extras.askBonus || 0)
+    // Bônus por descoberta, com teto por partida
+    const askBonusGranted = Math.max(
+      0,
+      Math.min(extras.askBonus || 0, ASK_BONUS_CAP - asksBonus),
+    )
+    const nextBonus = asksBonus + askBonusGranted
     const nextMax = WHOAMI_MAX_ASKS + nextBonus
     const nextUsed = asksUsed + 1
     let answerLabel = result.answerLabel
@@ -1683,7 +1692,8 @@ app.post('/api/whoami/ask', async (req, res) => {
       asksLeft: Math.max(0, nextMax - nextUsed),
       maxAsks: nextMax,
       asksBonus: nextBonus,
-      askBonus: extras.askBonus || 0,
+      askBonus: askBonusGranted,
+      askBonusCap: ASK_BONUS_CAP,
       genreDiscovery: extras.genreDiscovery,
       genreAskBonusUnit: GENRE_ASK_BONUS,
     })

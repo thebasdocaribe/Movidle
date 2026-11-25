@@ -13,7 +13,9 @@ import {
 import {
   AUDIENCE_GENRE_IDS,
   allGenreIdsOnFilm,
+  ASK_BONUS_CAP,
   GENRE_ASK_BONUS,
+  SUBGENRE_ASK_BONUS,
   STUDIO_OPTIONS,
   familiesOfSubgenre,
   genreRoleForId,
@@ -29,7 +31,9 @@ import { publicSubgenreNicheMeta } from './whoamiSubgenreNiches.js'
 
 export { isWhoamiQuestionUnlocked }
 export {
+  ASK_BONUS_CAP,
   GENRE_ASK_BONUS,
+  SUBGENRE_ASK_BONUS,
   STUDIO_OPTIONS,
   publicGenreMeta,
   publicSubgenreNicheMeta,
@@ -1153,7 +1157,7 @@ export function buildWhoamiAskExtras(traits, questionId, answer) {
   if (qid.startsWith('sub_')) {
     const subId = qid.slice(4)
     if (!(traits.subgenres || []).includes(subId)) return extras
-    extras.askBonus = GENRE_ASK_BONUS
+    extras.askBonus = SUBGENRE_ASK_BONUS
     extras.genreDiscovery = {
       kind: 'subgenre',
       subgenreId: subId,
