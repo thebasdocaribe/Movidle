@@ -1,0 +1,206 @@
+{
+  "_doc": "Pré-curadoria lote 05 (1994–1998). Formato em scripts/apply_curation.mjs.",
+  "films": [
+    {
+      "id": "ca67c43b", "title": "Forrest Gump",
+      "primaryGenre": "drama", "secondaryGenres": ["comedy", "romance"], "subgenres": ["drama_coming_of_age"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.hero s.onEarth s.inPast s.historicalEvent s.historicalFigure s.war s.journey s.discrimination s.personalTragedy",
+      "unknown": "p.soldier s.impossibleLove s.moralLesson d.famousSong",
+      "sub": { "drama_coming_of_age": { "y": "varias_fases morte_proxima adulto_relembrando" } },
+      "doubts": ["Forrest é soldado só na parte do Vietnã. 'Soldado' ficou 'não sei'."]
+    },
+    {
+      "id": "d46e415e", "title": "O Rei Leão",
+      "primaryGenre": "drama", "secondaryGenres": ["musical", "kids"], "subgenres": ["drama_coming_of_age", "drama_family"],
+      "top": { "classic": true },
+      "yes": "p.animal p.anthropomorphic p.male p.young p.hero p.specialDestiny a.exists s.onEarth s.talkingAnimals s.kingdom s.personalTragedy s.absentParents s.returnHome s.moralLesson s.charactersSing s.musicalNumbers s.familyConflict d.animation2d d.handDrawnLook d.animatedMusical d.famousSong d.hasRemake d.sequel d.originalSongs",
+      "unknown": "s.revenge",
+      "sub": {
+        "drama_coming_of_age": { "y": "morte_proxima mentor_marcante varias_fases" },
+        "drama_family": { "y": "morte_na_familia heranca" }
+      },
+      "doubts": ["Gênero principal: Drama, Aventura ou Musical? Fiquei com Drama.", "'Herança' aqui é o trono."]
+    },
+    {
+      "id": "3e39f855", "title": "Debi & Lóide",
+      "primaryGenre": "comedy", "secondaryGenres": [], "subgenres": ["comedy_slapstick", "comedy_absurd"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.multiple p.comedyDuo a.exists a.human s.onEarth s.journey s.misunderstandings s.crimeOrg s.slapstick s.absurdComedy d.sequel",
+      "unknown": "",
+      "sub": {
+        "comedy_slapstick": {},
+        "comedy_absurd": { "y": "protagonista_ingenuo" }
+      },
+      "doubts": ["Os nichos de pastelão (armadilhas, transformação…) ficaram todos NÃO; o humor é de dupla de idiotas."]
+    },
+    {
+      "id": "f97e63ba", "title": "Os Batutinhas",
+      "primaryGenre": "comedy", "secondaryGenres": ["kids"], "subgenres": [],
+      "top": { "isAdaptation": true },
+      "yes": "p.human p.male p.child p.young p.multiple s.onEarth d.isRemake",
+      "unknown": "classic a.exists",
+      "sub": {},
+      "doubts": ["Releitura dos curtas 'Our Gang' (anos 30). Marquei 'remake'.", "Nenhum subgênero de comédia encaixa bem (não é comédia adolescente)."]
+    },
+    {
+      "id": "249e2f29", "title": "Um Sonho de Liberdade",
+      "primaryGenre": "drama", "secondaryGenres": ["crime"], "subgenres": ["crime_prison"],
+      "top": { "basedOnBook": true, "isAdaptation": true, "classic": true },
+      "yes": "p.human p.male p.hero a.exists a.human s.onEarth s.inPast s.prison s.bigTwist s.moralLesson",
+      "unknown": "",
+      "sub": { "crime_prison": { "y": "inocente_preso fuga guardas_violentos amizade_entre_presos decadas_preso vida_apos_a_prisao" } },
+      "doubts": []
+    },
+    {
+      "id": "b59d5379", "title": "Pulp Fiction",
+      "primaryGenre": "thriller", "secondaryGenres": ["crime", "comedy"], "subgenres": ["comedy_dark"],
+      "top": { "independent": true, "classic": true },
+      "yes": "p.human p.male p.multiple p.villain s.onEarth s.inCity s.crimeOrg s.darkComedy d.famousSong",
+      "unknown": "p.addiction a.exists",
+      "sub": { "comedy_dark": { "y": "protagonista_criminoso crime_que_da_errado violencia_grafica" } },
+      "doubts": ["Gênero principal: Suspense? Drama? Comédia? Fiquei com Suspense + Crime + Comédia.", "Independente: produzido pela Miramax (independente na época, já da Disney). 'Independente' marquei SIM."]
+    },
+    {
+      "id": "25679912", "title": "Coração Valente",
+      "primaryGenre": "war", "secondaryGenres": ["drama", "action"], "subgenres": ["war_ancient"],
+      "top": { "basedOnTrueEvents": true, "classic": true },
+      "yes": "p.human p.male p.hero p.basedOnRealPerson a.exists a.human s.onEarth s.inPast s.historicalEra s.revenge s.revolution s.historicalFigure s.realBattle s.historicalEvent s.war s.kingdom s.personalTragedy",
+      "unknown": "p.soldier",
+      "sub": { "war_ancient": { "y": "reinos_britanicos grande_batalha", "u": "disputa_pelo_trono" } },
+      "doubts": ["Muito impreciso historicamente, mas baseado em William Wallace."]
+    },
+    {
+      "id": "81c64a14", "title": "Fogo Contra Fogo",
+      "primaryGenre": "action", "secondaryGenres": ["crime", "drama"], "subgenres": ["crime_heist", "action_police"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.multiple p.lawEnforcement a.exists a.human s.onEarth s.inCity s.heist s.crimeOrg s.chase s.familyIssues",
+      "unknown": "",
+      "sub": {
+        "crime_heist": { "y": "banco traicao_na_equipe ultimo_golpe da_errado", "u": "montagem_da_equipe" },
+        "action_police": { "u": "tropa_de_elite" }
+      },
+      "doubts": ["Dois protagonistas (policial e ladrão). Marquei 'polícia' pelo lado de Pacino."]
+    },
+    {
+      "id": "5b3cbb36", "title": "Seven: Os Sete Crimes Capitais",
+      "primaryGenre": "thriller", "secondaryGenres": ["crime", "mystery"], "subgenres": ["thriller_serial_killer", "mystery_detective"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.multiple p.lawEnforcement p.detective a.exists a.human a.humanKiller s.onEarth s.inCity s.investigation s.crime s.serialKiller s.bigTwist s.centralMystery s.identityMystery",
+      "unknown": "",
+      "sub": {
+        "thriller_serial_killer": { "y": "assinatura_ritual pistas_religiosas provoca_a_policia" },
+        "mystery_detective": { "y": "parceiro_fiel" }
+      },
+      "doubts": ["A identidade de John Doe é revelada antes do final (ele se entrega). 'Revelada só no final' ficou NÃO."]
+    },
+    {
+      "id": "51f3b21d", "title": "Jumanji",
+      "primaryGenre": "fantasy", "secondaryGenres": ["adventure", "kids"], "subgenres": ["fantasy_portal"],
+      "top": { "classic": true },
+      "yes": "p.human p.multiple a.exists a.human s.onEarth s.magic s.absentParents s.survival s.hunted s.personalTragedy d.sequel",
+      "unknown": "",
+      "sub": { "fantasy_portal": { "y": "invasao_do_nosso_mundo tempo_diferente livro_jogo_ou_tela" } },
+      "doubts": ["Alan fica preso dentro do jogo por 26 anos, e o jogo invade o nosso mundo. Marquei 'entro num jogo' e 'invade o nosso'."]
+    },
+    {
+      "id": "4e80de49", "title": "Um Herói de Brinquedo",
+      "primaryGenre": "comedy", "secondaryGenres": ["kids"], "subgenres": ["comedy_slapstick"],
+      "top": {},
+      "yes": "p.human p.male a.exists a.human s.onEarth s.inCity s.familyComedy s.oneDay s.slapstick",
+      "unknown": "classic",
+      "sub": { "comedy_slapstick": {} },
+      "doubts": ["Pastelão sem nicho que encaixe (todos NÃO)."]
+    },
+    {
+      "id": "5062f72a", "title": "Romeu + Julieta",
+      "primaryGenre": "romance", "secondaryGenres": ["drama"], "subgenres": ["romance_tragic"],
+      "top": { "region": "EUA", "isAdaptation": true },
+      "yes": "p.human p.multiple a.exists a.human s.onEarth s.inCity s.forbiddenLove s.loveAtFirstSight s.coupleLeads s.familyConflict s.personalTragedy d.basedOnPlay",
+      "unknown": "classic d.famousSong",
+      "sub": { "romance_tragic": { "y": "um_dos_dois_morre romance_de_poucos_dias nao_ficam_juntos" } },
+      "doubts": ["Região: o banco dizia Austrália (diretor australiano). Filme da Fox, mudei pra EUA.", "'Baseado em peça': a pergunta do jogo diz 'musical teatral', mas o campo é 'peça'. Shakespeare marquei SIM."]
+    },
+    {
+      "id": "254ec27d", "title": "Matilda",
+      "primaryGenre": "comedy", "secondaryGenres": ["fantasy", "kids"], "subgenres": [],
+      "top": { "classic": true },
+      "yes": "p.human p.female p.child p.young p.hero p.powers a.exists a.human s.onEarth s.charactersHavePowers s.familyIssues s.familyConflict",
+      "unknown": "s.absentParents",
+      "sub": {},
+      "doubts": ["Nenhum subgênero encaixa (poderes de telecinesia numa escola). Fantasia urbana não tem nicho que sirva."]
+    },
+    {
+      "id": "e1af8d79", "title": "Missão: Impossível",
+      "primaryGenre": "action", "secondaryGenres": ["thriller"], "subgenres": ["action_spy"],
+      "top": { "isAdaptation": true },
+      "yes": "p.human p.male p.hero p.spy a.exists a.human s.onEarth s.trustIssues s.conspiracy s.bigTwist s.hunted d.sequel",
+      "unknown": "classic",
+      "sub": { "action_spy": { "y": "traidor_na_agencia gadgets" } },
+      "doubts": ["É adaptação da série de TV, então marquei 'adaptação'."]
+    },
+    {
+      "id": "6f4ba4ce", "title": "Pânico",
+      "primaryGenre": "horror", "secondaryGenres": ["mystery"], "subgenres": ["horror_slasher", "mystery_whodunit"],
+      "top": { "classic": true },
+      "yes": "p.human p.female p.teen p.young a.exists a.human a.humanKiller s.onEarth s.bigTwist s.hunted s.centralMystery s.identityMystery d.sequel d.horrorDirector",
+      "unknown": "",
+      "sub": {
+        "horror_slasher": { "y": "assassino_mascarado identidade_misteriosa citam_filmes_de_terror vinganca" },
+        "mystery_whodunit": { "y": "mais_de_uma_morte todos_tem_motivo revelacao_com_todos_reunidos" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "2729b1ac", "title": "Hércules",
+      "primaryGenre": "fantasy", "secondaryGenres": ["musical", "kids", "comedy"], "subgenres": ["fantasy_mythological"],
+      "top": {},
+      "yes": "p.male p.hero p.powers p.specialDestiny p.fantastical a.exists s.mythology s.mythicalCreatures s.charactersSing s.musicalNumbers s.goodVsEvil s.inPast s.onEarth d.animation2d d.handDrawnLook d.animatedMusical d.originalSongs",
+      "unknown": "classic p.human d.famousSong",
+      "sub": { "fantasy_mythological": { "y": "grega semideus deuses_em_cena mundo_dos_mortos" } },
+      "doubts": ["Hércules é semideus: 'humano' ficou 'não sei' e 'criatura fantástica' SIM."]
+    },
+    {
+      "id": "dc4d6af7", "title": "Princesa Mononoke",
+      "primaryGenre": "fantasy", "secondaryGenres": ["adventure"], "subgenres": ["fantasy_epic", "fantasy_mythological"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.hero s.onEarth s.inPast s.historicalEra s.environment s.war s.mythicalCreatures s.journey s.supernaturalThreat s.talkingAnimals s.personalTragedy d.anime d.animation2d d.handDrawnLook",
+      "unknown": "a.exists",
+      "sub": {
+        "fantasy_epic": { "y": "cultura_nao_europeia" },
+        "fantasy_mythological": { "y": "asiatica_ou_polinesia deuses_em_cena" }
+      },
+      "doubts": ["Sem vilão claro (Lady Eboshi é ambígua). 'Antagonista' ficou 'não sei'."]
+    },
+    {
+      "id": "89831f2f", "title": "Titanic",
+      "primaryGenre": "romance", "secondaryGenres": ["drama"], "subgenres": ["romance_tragic", "romance_period"],
+      "top": { "classic": true },
+      "yes": "p.human p.multiple a.exists a.human s.onEarth s.inPast s.historicalEra s.classDifferenceRomance s.historicalEvent s.forbiddenLove s.survival s.coupleLeads s.personalTragedy d.famousSong",
+      "unknown": "s.singleLocation basedOnTrueEvents",
+      "sub": {
+        "romance_tragic": { "y": "um_dos_dois_morre nao_ficam_juntos romance_de_poucos_dias narrado_em_flashback" },
+        "romance_period": { "y": "inicio_do_seculo_xx casamento_arranjado bailes_e_alta_sociedade" }
+      },
+      "doubts": ["O naufrágio é real, o casal é fictício. 'Fatos reais' ficou 'não sei'."]
+    },
+    {
+      "id": "af235c97", "title": "Perfect Blue",
+      "primaryGenre": "thriller", "secondaryGenres": ["horror"], "subgenres": ["thriller_psychological"],
+      "top": {},
+      "yes": "p.human p.female a.exists a.human a.humanKiller s.onEarth s.inCity s.psychologicalConflict s.musicIndustry s.bigTwist s.hunted d.anime d.animation2d d.handDrawnLook",
+      "unknown": "classic",
+      "sub": { "thriller_psychological": { "y": "obsessao duvidar_da_sanidade identidade_roubada narrador_duvidoso" } },
+      "doubts": []
+    },
+    {
+      "id": "faa4ec65", "title": "Mulan",
+      "primaryGenre": "adventure", "secondaryGenres": ["musical", "war", "kids"], "subgenres": ["war_ancient"],
+      "top": { "classic": true },
+      "yes": "p.human p.female p.hero p.soldier a.exists a.human s.onEarth s.inPast s.historicalEra s.war s.discrimination s.talkingAnimals s.animalCompanion s.mythicalCreatures s.saveWorld s.charactersSing s.militaryGroup d.animation2d d.handDrawnLook d.animatedMusical d.famousSong d.hasRemake d.sequel d.originalSongs",
+      "unknown": "",
+      "sub": { "war_ancient": { "y": "grande_batalha" } },
+      "doubts": ["Gênero principal: Aventura, Musical ou Guerra? Fiquei com Aventura."]
+    }
+  ]
+}

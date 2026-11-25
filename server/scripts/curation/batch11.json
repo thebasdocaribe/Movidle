@@ -1,0 +1,497 @@
+{
+  "_doc": "Pré-curadoria lote 11 (2016–2021). Formato em scripts/apply_curation.mjs.",
+  "films": [
+    {
+      "id": "79da223f",
+      "title": "A Chegada",
+      "primaryGenre": "scifi",
+      "secondaryGenres": [
+        "mystery",
+        "drama"
+      ],
+      "subgenres": [
+        "scifi_first_contact",
+        "mystery_puzzle"
+      ],
+      "top": {
+        "basedOnBook": true,
+        "isAdaptation": true
+      },
+      "yes": "p.human p.female p.hero s.onEarth s.aliens s.firstContact s.bigTwist s.personalTragedy s.saveWorld",
+      "unknown": "classic",
+      "sub": {
+        "scifi_first_contact": {
+          "y": "decifrar_sinais forma_incompreensivel cientista alerta"
+        },
+        "mystery_puzzle": {
+          "y": "fora_de_ordem pistas_escondidas"
+        }
+      },
+      "doubts": [
+        "Seus subgêneros eram Primeiro contato + Suspense psicológico; troquei o 2º por Quebra-cabeça psicológico (Mistério)."
+      ]
+    },
+    {
+      "id": "4bdf8b43",
+      "title": "Em Ritmo de Fuga",
+      "primaryGenre": "action",
+      "secondaryGenres": [
+        "crime"
+      ],
+      "subgenres": [
+        "action_chase",
+        "crime_heist"
+      ],
+      "top": {
+        "region": "EUA"
+      },
+      "yes": "p.human p.male p.hero a.exists a.human s.onEarth s.inCity s.chase s.crimeOrg s.heist s.saveSomeone",
+      "unknown": "classic s.coupleLeads d.famousSong",
+      "sub": {
+        "action_chase": {
+          "y": "piloto_profissional fugindo_da_policia"
+        },
+        "crime_heist": {
+          "y": "banco traicao_na_equipe ultimo_golpe da_errado"
+        }
+      },
+      "doubts": [
+        "Região: o banco dizia Reino Unido (diretor britânico). Filme da Sony/TriStar rodado em Atlanta; mudei pra EUA."
+      ]
+    },
+    {
+      "id": "5b93eb3b",
+      "title": "Corra!",
+      "primaryGenre": "horror",
+      "secondaryGenres": [
+        "thriller",
+        "mystery"
+      ],
+      "subgenres": [
+        "horror_psychological",
+        "horror_body"
+      ],
+      "top": {},
+      "yes": "p.human p.male a.exists a.human s.onEarth s.discrimination s.bigTwist s.hunted s.survival s.scienceExperiments",
+      "unknown": "classic",
+      "sub": {
+        "horror_psychological": {
+          "y": "anfitrioes_estranhos"
+        },
+        "horror_body": {
+          "y": "cirurgia"
+        }
+      },
+      "doubts": []
+    },
+    {
+      "id": "db0c5a8c",
+      "title": "O Rei do Show",
+      "primaryGenre": "musical",
+      "secondaryGenres": [
+        "drama"
+      ],
+      "subgenres": [
+        "musical_backstage",
+        "drama_biographical"
+      ],
+      "top": {},
+      "yes": "p.human p.male p.basedOnRealPerson s.onEarth s.inPast s.historicalEra s.charactersSing s.musicalNumbers s.discrimination s.historicalFigure d.famousSong d.originalSongs",
+      "unknown": "classic basedOnTrueEvents",
+      "sub": {
+        "musical_backstage": {
+          "y": "circo produtor_ou_diretor"
+        },
+        "drama_biographical": {
+          "y": "empresario"
+        }
+      },
+      "doubts": [
+        "Biografia bem romantizada de P. T. Barnum: 'fatos reais' ficou 'não sei'."
+      ]
+    },
+    {
+      "id": "3358cfdc",
+      "title": "Viva: A Vida é Uma Festa",
+      "primaryGenre": "fantasy",
+      "secondaryGenres": [
+        "musical",
+        "adventure",
+        "kids"
+      ],
+      "subgenres": [
+        "fantasy_mythological"
+      ],
+      "top": {},
+      "yes": "p.human p.male p.child p.young p.musician a.exists s.fantasyWorld s.familyIssues s.familyConflict s.musicIndustry s.bigTwist s.returnHome s.charactersSing s.mythology d.animation3d d.famousSong d.originalSongs",
+      "unknown": "classic",
+      "sub": {
+        "fantasy_mythological": {
+          "y": "mundo_dos_mortos mito_moderno"
+        }
+      },
+      "doubts": [
+        "Mitologia mexicana (Dia dos Mortos) não está entre as opções do nicho; marquei 'mundo dos mortos' e 'mito moderno'."
+      ]
+    },
+    {
+      "id": "2bc64013",
+      "title": "A Forma da Água",
+      "primaryGenre": "romance",
+      "secondaryGenres": [
+        "fantasy",
+        "drama"
+      ],
+      "subgenres": [
+        "romance_fantasy"
+      ],
+      "top": {},
+      "yes": "p.human p.female a.exists a.human s.onEarth s.inPast s.coldWar s.forbiddenLove s.impossibleLove s.rescue s.scienceExperiments s.discrimination",
+      "unknown": "",
+      "sub": {
+        "romance_fantasy": {
+          "y": "criatura_aquatica"
+        }
+      },
+      "doubts": []
+    },
+    {
+      "id": "9c46a7f4",
+      "title": "It: A Coisa",
+      "primaryGenre": "horror",
+      "secondaryGenres": [],
+      "subgenres": [
+        "horror_supernatural",
+        "horror_creature"
+      ],
+      "top": {},
+      "yes": "p.human p.male p.child p.young p.multiple a.exists a.monster s.onEarth s.inPast s.supernaturalThreat s.groupQuest d.sequel",
+      "unknown": "classic s.absentParents d.isRemake",
+      "sub": {
+        "horror_supernatural": {
+          "y": "crianca_como_alvo"
+        },
+        "horror_creature": {
+          "y": "cidade_pequena"
+        }
+      },
+      "doubts": [
+        "Nova versão da minissérie de TV de 1990: 'é remake' ficou 'não sei'."
+      ]
+    },
+    {
+      "id": "a4c6d6f8",
+      "title": "Vingadores: Guerra Infinita",
+      "primaryGenre": "action",
+      "secondaryGenres": [
+        "scifi",
+        "fantasy"
+      ],
+      "subgenres": [
+        "action_superhero"
+      ],
+      "top": {},
+      "yes": "p.multiple p.superhero p.powers p.hero a.exists s.onEarth s.inSpace s.spaceTravel s.aliens s.powerfulObject s.saveWorld s.charactersHavePowers s.bigTwist s.war d.sequel d.postCredits",
+      "unknown": "",
+      "sub": {
+        "action_superhero": {
+          "y": "equipe_de_herois universo_compartilhado heroi_divino_ou_magico"
+        }
+      },
+      "doubts": []
+    },
+    {
+      "id": "6662ce68",
+      "title": "Homem-Aranha: No Aranhaverso",
+      "primaryGenre": "action",
+      "secondaryGenres": [
+        "scifi",
+        "comedy",
+        "kids"
+      ],
+      "subgenres": [
+        "action_superhero"
+      ],
+      "top": {},
+      "yes": "p.human p.male p.teen p.young p.superhero p.powers p.hero a.exists a.human s.onEarth s.inCity s.charactersHavePowers s.personalTragedy d.animation3d d.sequel",
+      "unknown": "d.handDrawnLook",
+      "sub": {
+        "action_superhero": {
+          "y": "multiverso filme_de_origem poderes_por_acidente_ou_mutacao equipe_de_herois"
+        }
+      },
+      "doubts": [
+        "Animação 3D com visual de HQ desenhada: 'estética de desenho à mão' ficou 'não sei'."
+      ]
+    },
+    {
+      "id": "12b2b020",
+      "title": "Green Book: O Guia",
+      "primaryGenre": "drama",
+      "secondaryGenres": [
+        "comedy"
+      ],
+      "subgenres": [
+        "drama_biographical"
+      ],
+      "top": {
+        "basedOnTrueEvents": true
+      },
+      "yes": "p.human p.male p.multiple p.basedOnRealPerson s.onEarth s.inPast s.discrimination s.journey",
+      "unknown": "classic",
+      "sub": {
+        "drama_biographical": {
+          "y": "musico_ou_cantor"
+        }
+      },
+      "doubts": []
+    },
+    {
+      "id": "beb2969c",
+      "title": "Bohemian Rhapsody",
+      "primaryGenre": "drama",
+      "secondaryGenres": [
+        "musical"
+      ],
+      "subgenres": [
+        "drama_biographical"
+      ],
+      "top": {
+        "basedOnTrueEvents": true
+      },
+      "yes": "p.human p.male p.musician p.basedOnRealPerson s.onEarth s.inPast s.band s.musicIndustry s.historicalFigure s.personalTragedy s.charactersSing d.famousSong",
+      "unknown": "classic",
+      "sub": {
+        "drama_biographical": {
+          "y": "musico_ou_cantor morreu_jovem",
+          "u": "decadas_de_vida"
+        }
+      },
+      "doubts": [
+        "Está no pool como Musical; pus Drama principal + Musical secundário."
+      ]
+    },
+    {
+      "id": "dad6ecaf",
+      "title": "Clímax",
+      "primaryGenre": "horror",
+      "secondaryGenres": [
+        "musical",
+        "drama"
+      ],
+      "subgenres": [
+        "musical_dance",
+        "horror_psychological"
+      ],
+      "top": {},
+      "yes": "p.human p.multiple s.onEarth s.singleLocation s.oneDay s.psychologicalConflict d.controversial",
+      "unknown": "classic",
+      "sub": {
+        "musical_dance": {
+          "y": "danca_de_rua"
+        },
+        "horror_psychological": {
+          "y": "perde_a_sanidade isolamento"
+        }
+      },
+      "doubts": [
+        "Ninguém canta: é musical só pela dança. 'Personagens cantam' NÃO."
+      ]
+    },
+    {
+      "id": "83db1189",
+      "title": "Joias Brutas",
+      "primaryGenre": "thriller",
+      "secondaryGenres": [
+        "crime",
+        "drama"
+      ],
+      "subgenres": [
+        "crime_con"
+      ],
+      "top": {},
+      "yes": "p.human p.male p.addiction a.exists a.human s.onEarth s.inCity s.crimeOrg s.hunted",
+      "unknown": "classic",
+      "sub": {
+        "crime_con": {
+          "y": "cartas_e_apostas",
+          "u": "golpista_protagonista"
+        }
+      },
+      "doubts": [
+        "O vício de Howard é aposta. Marquei 'enfrenta vício'."
+      ]
+    },
+    {
+      "id": "deffec6a",
+      "title": "Cats",
+      "primaryGenre": "musical",
+      "secondaryGenres": [
+        "fantasy"
+      ],
+      "subgenres": [],
+      "top": {
+        "region": "EUA",
+        "isAdaptation": true
+      },
+      "yes": "p.animal p.anthropomorphic p.multiple s.onEarth s.charactersSing s.musicalNumbers s.talkingAnimals d.basedOnPlay d.famousSong",
+      "unknown": "classic",
+      "sub": {},
+      "doubts": [
+        "Região: o banco dizia China (?!). Filme da Universal, rodado em Londres; pus EUA. Pode ser Reino Unido.",
+        "Nenhum subgênero de musical encaixa."
+      ]
+    },
+    {
+      "id": "2de86ca0",
+      "title": "Jojo Rabbit",
+      "primaryGenre": "comedy",
+      "secondaryGenres": [
+        "war",
+        "drama"
+      ],
+      "subgenres": [
+        "war_ww2",
+        "comedy_satire"
+      ],
+      "top": {
+        "region": "EUA"
+      },
+      "yes": "p.human p.male p.child p.young s.onEarth s.inPast s.historicalEra s.war s.ww2 s.holocaust s.discrimination s.personalTragedy s.historicalFigure",
+      "unknown": "classic",
+      "sub": {
+        "war_ww2": {
+          "y": "lado_alemao"
+        },
+        "comedy_satire": {
+          "y": "ditador_ridicularizado"
+        }
+      },
+      "doubts": [
+        "Região: o banco dizia Nova Zelândia (diretor neozelandês). Filme da Fox Searchlight, mudei pra EUA."
+      ]
+    },
+    {
+      "id": "5cbaf2ee",
+      "title": "Coringa",
+      "primaryGenre": "drama",
+      "secondaryGenres": [
+        "thriller",
+        "crime"
+      ],
+      "subgenres": [
+        "drama_psychological",
+        "thriller_psychological"
+      ],
+      "top": {
+        "region": "EUA"
+      },
+      "yes": "p.human p.male p.villain s.onEarth s.inCity s.socialInequality s.psychologicalConflict d.controversial d.sequel",
+      "unknown": "classic a.exists",
+      "sub": {
+        "drama_psychological": {
+          "y": "doenca_mental isolamento alucinacoes terapeuta"
+        },
+        "thriller_psychological": {
+          "y": "protagonista_vilao narrador_duvidoso"
+        }
+      },
+      "doubts": [
+        "Região: o banco dizia Canadá. Filme da Warner, mudei pra EUA."
+      ]
+    },
+    {
+      "id": "f804afd5",
+      "title": "1917",
+      "primaryGenre": "war",
+      "secondaryGenres": [
+        "drama"
+      ],
+      "subgenres": [
+        "war_ww1"
+      ],
+      "top": {
+        "region": "Reino Unido"
+      },
+      "yes": "p.human p.male p.soldier p.hero p.multiple s.onEarth s.inPast s.historicalEra s.war s.ww1 s.journey s.survival s.personalTragedy",
+      "unknown": "classic s.oneDay",
+      "sub": {
+        "war_ww1": {
+          "y": "trincheiras mensagem_a_entregar"
+        }
+      },
+      "doubts": [
+        "Região: o banco dizia EUA. É produção britânica (Sam Mendes, DreamWorks/Universal distribuindo); mudei pra Reino Unido. Discutível."
+      ]
+    },
+    {
+      "id": "31c757ca",
+      "title": "Tenet",
+      "primaryGenre": "action",
+      "secondaryGenres": [
+        "scifi",
+        "thriller"
+      ],
+      "subgenres": [
+        "scifi_time_travel",
+        "action_spy"
+      ],
+      "top": {
+        "region": "EUA"
+      },
+      "yes": "p.human p.male p.spy p.hero a.exists a.human s.onEarth s.timeTravel s.saveWorld s.conspiracy s.bigTwist",
+      "unknown": "classic",
+      "sub": {
+        "scifi_time_travel": {
+          "y": "maquina_do_tempo paradoxo encontra_a_si_mesmo"
+        },
+        "action_spy": {
+          "u": "gadgets espionagem_realista"
+        }
+      },
+      "doubts": [
+        "Região: o banco dizia Reino Unido. Filme da Warner, mudei pra EUA."
+      ]
+    },
+    {
+      "id": "2313e090",
+      "title": "Duna",
+      "primaryGenre": "scifi",
+      "secondaryGenres": [
+        "adventure"
+      ],
+      "subgenres": [
+        "scifi_space_opera"
+      ],
+      "top": {},
+      "yes": "p.human p.male p.hero p.specialDestiny p.powers a.exists a.human s.future s.spaceTravel s.prophecy s.kingdom s.war s.hunted s.exoticLocation s.trustIssues s.personalTragedy d.sequel",
+      "unknown": "classic d.hasRemake",
+      "sub": {
+        "scifi_space_opera": {
+          "y": "imperio_galactico poderes_misticos planeta_deserto inimigo_inseto_ou_criatura"
+        }
+      },
+      "doubts": [
+        "É nova adaptação do livro (já filmado em 1984). 'É remake' ficou NÃO."
+      ]
+    },
+    {
+      "id": "672f71d2",
+      "title": "Encanto",
+      "primaryGenre": "musical",
+      "secondaryGenres": [
+        "fantasy",
+        "comedy",
+        "kids"
+      ],
+      "subgenres": [],
+      "top": {},
+      "yes": "p.human p.female p.hero s.onEarth s.familyLeads s.magic s.charactersSing s.musicalNumbers s.familyConflict s.charactersHavePowers d.animation3d d.famousSong d.animatedMusical d.originalSongs",
+      "unknown": "classic",
+      "sub": {},
+      "doubts": [
+        "Nenhum subgênero encaixa (realismo mágico familiar)."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "_doc": "Pré-curadoria lote 04 (1985–1994). Formato em scripts/apply_curation.mjs.",
+  "films": [
+    {
+      "id": "adcf293d", "title": "Depois de Horas",
+      "primaryGenre": "comedy", "secondaryGenres": ["thriller"], "subgenres": ["comedy_errors"],
+      "top": {},
+      "yes": "p.human p.male s.onEarth s.inCity s.oneDay s.hunted s.misunderstandings s.darkComedy s.absurdComedy",
+      "unknown": "classic",
+      "sub": { "comedy_errors": { "y": "um_dia_ou_uma_noite confundido_com_outra_pessoa", "u": "tramas_que_se_cruzam" } },
+      "doubts": []
+    },
+    {
+      "id": "868a1522", "title": "Veludo Azul",
+      "primaryGenre": "thriller", "secondaryGenres": ["mystery", "crime"], "subgenres": ["mystery_noir", "thriller_psychological"],
+      "top": { "classic": true },
+      "yes": "p.human p.male a.exists a.human a.humanKiller s.onEarth s.investigation s.crime s.centralMystery d.controversial",
+      "unknown": "s.crimeOrg",
+      "sub": {
+        "mystery_noir": { "y": "neo_noir inocente_arrastado", "u": "femme_fatale" },
+        "thriller_psychological": { "y": "testemunha_pela_janela obsessao" }
+      },
+      "doubts": ["'Testemunha pela janela': Jeffrey espia escondido no armário de Dorothy. Encaixe aproximado."]
+    },
+    {
+      "id": "86121792", "title": "Labirinto: A Magia do Tempo",
+      "primaryGenre": "fantasy", "secondaryGenres": ["adventure", "musical", "kids"], "subgenres": ["fantasy_portal"],
+      "top": { "classic": true },
+      "yes": "p.human p.female p.teen p.young p.hero a.exists s.fantasyWorld s.journey s.rescue s.saveSomeone s.mythicalCreatures s.magic s.charactersSing d.famousSong d.originalSongs",
+      "unknown": "a.human",
+      "sub": { "fantasy_portal": { "y": "resgate", "u": "foi_um_sonho" } },
+      "doubts": ["Região: o banco diz Reino Unido (filmado em Londres; Henson e Lucasfilm). Não mexi."]
+    },
+    {
+      "id": "dc163ad2", "title": "Platoon",
+      "primaryGenre": "war", "secondaryGenres": ["drama"], "subgenres": ["war_vietnam"],
+      "top": { "region": "EUA", "classic": true },
+      "yes": "p.human p.male p.soldier a.exists a.human a.humanKiller s.onEarth s.war s.historicalEvent s.militaryGroup s.psychologicalConflict s.trustIssues",
+      "unknown": "basedOnTrueEvents s.inPast",
+      "sub": { "war_vietnam": { "y": "patrulha_na_selva drogas_entre_soldados massacre_de_civis", "u": "helicopteros" } },
+      "doubts": ["Região: o banco dizia Reino Unido (financiado pela Hemdale, britânica). Mudei pra EUA.", "Baseado na experiência de Oliver Stone no Vietnã: 'fatos reais' ficou 'não sei'."]
+    },
+    {
+      "id": "30edf4d4", "title": "A Pequena Loja dos Horrores",
+      "primaryGenre": "musical", "secondaryGenres": ["comedy", "horror"], "subgenres": ["horror_comedy"],
+      "top": { "isAdaptation": true },
+      "yes": "p.human p.male a.exists a.monster s.onEarth s.inCity s.aliens s.charactersSing s.musicalNumbers d.basedOnPlay d.isRemake d.originalSongs",
+      "unknown": "d.famousSong",
+      "sub": { "horror_comedy": { "y": "lobisomem_ou_monstro", "u": "cliches_do_terror" } },
+      "doubts": ["Baseado no musical off-Broadway, que por sua vez vem do filme de 1960. Marquei 'é remake'."]
+    },
+    {
+      "id": "13f892a4", "title": "Nascido para Matar",
+      "primaryGenre": "war", "secondaryGenres": ["drama"], "subgenres": ["war_vietnam"],
+      "top": { "region": "EUA", "basedOnBook": true, "isAdaptation": true, "classic": true },
+      "yes": "p.human p.male p.soldier s.onEarth s.war s.militaryGroup s.historicalEvent s.psychologicalConflict",
+      "unknown": "a.exists s.inPast",
+      "sub": { "war_vietnam": { "y": "treinamento_militar jornalista", "u": "patrulha_na_selva" } },
+      "doubts": ["Região: o banco dizia Reino Unido (Kubrick filmou na Inglaterra). Filme da Warner, mudei pra EUA.", "Antagonista: o sargento Hartman domina a 1ª metade, a guerra a 2ª. 'Não sei'."]
+    },
+    {
+      "id": "597b5373", "title": "Atração Fatal",
+      "primaryGenre": "thriller", "secondaryGenres": ["drama", "romance"], "subgenres": ["thriller_erotic", "thriller_psychological"],
+      "top": {},
+      "yes": "p.human p.male a.exists a.human s.onEarth s.inCity s.familyIssues s.forbiddenLove s.hunted",
+      "unknown": "classic a.humanKiller",
+      "sub": {
+        "thriller_erotic": { "y": "amante_obsessivo traicao_conjugal" },
+        "thriller_psychological": { "y": "obsessao" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "5363e027", "title": "A Princesa Prometida",
+      "primaryGenre": "fantasy", "secondaryGenres": ["adventure", "romance", "comedy"], "subgenres": ["fantasy_fairy_tale", "comedy_parody"],
+      "top": { "classic": true },
+      "yes": "p.human p.multiple p.hero a.exists a.human s.kingdom s.rescue s.saveSomeone s.revenge s.coupleLeads s.fantasyWorld s.journey s.loveAtFirstSight",
+      "unknown": "s.mythicalCreatures s.onEarth",
+      "sub": {
+        "fantasy_fairy_tale": { "y": "princesa releitura_moderna mundo_real" },
+        "comedy_parody": { "y": "medieval_ou_contos_de_fadas" }
+      },
+      "doubts": ["A moldura é um avô lendo o livro pro neto no mundo real. Marquei 'parte no mundo real'."]
+    },
+    {
+      "id": "9e2fe680", "title": "Akira",
+      "primaryGenre": "scifi", "secondaryGenres": ["action"], "subgenres": ["scifi_cyberpunk", "scifi_biopunk"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.teen p.young a.exists s.onEarth s.future s.inCity s.charactersHavePowers s.scienceExperiments s.apocalypse s.dystopia d.anime d.animation2d d.handDrawnLook",
+      "unknown": "s.crimeOrg",
+      "sub": {
+        "scifi_cyberpunk": { "u": "elite_separada" },
+        "scifi_biopunk": { "y": "fora_de_controle criado_em_laboratorio" }
+      },
+      "doubts": ["Os nichos de Cyberpunk quase não encaixam (sem implantes ou hackers); é o subgênero mais citado, mas o clima é distópico."]
+    },
+    {
+      "id": "d580b714", "title": "Meu Amigo Totoro",
+      "primaryGenre": "fantasy", "secondaryGenres": ["kids"], "subgenres": ["fantasy_urban"],
+      "top": { "classic": true },
+      "yes": "p.human p.female p.child p.young p.multiple s.onEarth s.childCreatureFriendship d.anime d.animation2d d.handDrawnLook d.famousSong",
+      "unknown": "s.mythicalCreatures s.absentParents",
+      "sub": { "fantasy_urban": { "y": "mundo_magico_escondido" } },
+      "doubts": ["Não há vilão: 'antagonista' ficou NÃO.", "A mãe está internada; 'ausência dos pais' ficou 'não sei'."]
+    },
+    {
+      "id": "02c74df3", "title": "Esqueceram de Mim",
+      "primaryGenre": "comedy", "secondaryGenres": ["kids"], "subgenres": ["comedy_slapstick"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.child p.young p.hero a.exists a.human s.onEarth s.familyComedy s.absentParents s.slapstick d.sequel",
+      "unknown": "s.singleLocation s.heist d.famousSong",
+      "sub": { "comedy_slapstick": { "y": "armadilhas_caseiras" } },
+      "doubts": []
+    },
+    {
+      "id": "6abedb40", "title": "O Exterminador do Futuro 2",
+      "primaryGenre": "action", "secondaryGenres": ["scifi"], "subgenres": ["action_chase", "scifi_ai_robots", "scifi_time_travel"],
+      "top": { "region": "EUA", "classic": true },
+      "yes": "p.human p.multiple p.hero a.exists s.onEarth s.robots s.ai s.timeTravel s.saveWorld s.apocalypse s.hunted s.chase s.saveSomeone d.sequel",
+      "unknown": "",
+      "sub": {
+        "action_chase": { "y": "perseguidor_implacavel escoltando_alguem fugindo_da_policia" },
+        "scifi_ai_robots": { "y": "contra_a_humanidade aparencia_humana amigo_de_crianca", "u": "quer_ser_humana" },
+        "scifi_time_travel": { "y": "mudar_o_passado paradoxo" }
+      },
+      "doubts": ["Região: o banco dizia França (coprodução Canal+). Filme da Carolco/TriStar, mudei pra EUA."]
+    },
+    {
+      "id": "7fb0305e", "title": "Hook: A Volta do Capitão Gancho",
+      "primaryGenre": "fantasy", "secondaryGenres": ["adventure", "comedy", "kids"], "subgenres": ["fantasy_portal"],
+      "top": { "isAdaptation": true },
+      "yes": "p.human p.male p.hero p.specialDestiny a.exists a.human s.rescue s.saveSomeone s.familyIssues s.fantasyWorld s.charactersHavePowers s.magic d.sequel",
+      "unknown": "classic s.onEarth",
+      "sub": { "fantasy_portal": { "y": "resgate" } },
+      "doubts": ["É uma continuação não oficial de Peter Pan. Marquei 'adaptação' e 'sequência'."]
+    },
+    {
+      "id": "97fe835a", "title": "Os Imperdoáveis",
+      "primaryGenre": "western", "secondaryGenres": ["drama"], "subgenres": ["western_revisionist"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.gunslinger p.bountyHunter a.exists a.human s.onEarth s.inPast s.historicalEra s.oldWest s.revenge s.sheriffOutlaws s.gunDuel s.journey",
+      "unknown": "p.hero",
+      "sub": { "western_revisionist": { "y": "matador_envelhecido ultimo_trabalho desmonta_uma_lenda", "u": "fim_do_oeste" } },
+      "doubts": []
+    },
+    {
+      "id": "7e634949", "title": "Drácula de Bram Stoker",
+      "primaryGenre": "horror", "secondaryGenres": ["romance"], "subgenres": ["horror_creature", "romance_fantasy"],
+      "top": { "basedOnBook": true, "isAdaptation": true },
+      "yes": "p.human p.multiple a.exists a.monster s.onEarth s.inPast s.historicalEra s.supernaturalThreat s.forbiddenLove s.impossibleLove",
+      "unknown": "classic p.female",
+      "sub": {
+        "horror_creature": { "y": "monstro_classico" },
+        "romance_fantasy": { "y": "vampiro_ou_lobisomem reencarnacao imortal" }
+      },
+      "doubts": ["Está no pool como Romance. Pus Terror principal + Romance secundário; inverta se preferir."]
+    },
+    {
+      "id": "31251561", "title": "Jurassic Park",
+      "primaryGenre": "scifi", "secondaryGenres": ["adventure", "thriller"], "subgenres": ["adventure_expedition", "scifi_biopunk"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.multiple a.exists a.monster s.onEarth s.scienceExperiments s.survival s.hunted s.exoticLocation d.sequel",
+      "unknown": "s.groupQuest",
+      "sub": {
+        "adventure_expedition": { "y": "dinossauros membros_morrem", "u": "expedicao_cientifica" },
+        "scifi_biopunk": { "y": "animal_modificado fora_de_controle", "u": "empresa_vila" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "2f78de29", "title": "O Estranho Mundo de Jack",
+      "primaryGenre": "musical", "secondaryGenres": ["fantasy", "kids"], "subgenres": ["fantasy_portal"],
+      "top": { "classic": true },
+      "yes": "p.monster p.fantastical p.male a.exists a.monster s.fantasyWorld s.charactersSing s.musicalNumbers s.rescue s.saveSomeone d.stopMotion d.animatedMusical d.famousSong d.originalSongs",
+      "unknown": "",
+      "sub": { "fantasy_portal": { "y": "objeto_comum" } },
+      "doubts": ["Gênero principal: Musical ou Fantasia? Fiquei com Musical.", "O 'portal' são as portas nas árvores pras cidades dos feriados."]
+    },
+    {
+      "id": "cfd7f087", "title": "A Lista de Schindler",
+      "primaryGenre": "drama", "secondaryGenres": ["war"], "subgenres": ["drama_biographical", "war_ww2"],
+      "top": { "basedOnTrueEvents": true, "classic": true },
+      "yes": "p.human p.male p.hero p.basedOnRealPerson a.exists a.human a.humanKiller s.onEarth s.inPast s.historicalEra s.war s.ww2 s.holocaust s.historicalEvent s.historicalFigure s.discrimination s.saveSomeone s.rescue",
+      "unknown": "",
+      "sub": {
+        "drama_biographical": { "y": "empresario" },
+        "war_ww2": { "y": "ocupacao_e_resistencia lado_alemao" }
+      },
+      "doubts": ["'Lado alemão': Schindler é alemão, então marquei SIM."]
+    },
+    {
+      "id": "61c13a23", "title": "Abracadabra",
+      "primaryGenre": "comedy", "secondaryGenres": ["fantasy", "horror", "kids"], "subgenres": ["fantasy_dark", "horror_comedy"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.teen p.young a.exists s.onEarth s.magic s.supernaturalThreat s.charactersSing s.talkingAnimals",
+      "unknown": "a.human",
+      "sub": {
+        "fantasy_dark": { "y": "bruxa_vila" },
+        "horror_comedy": { "y": "data_comemorativa" }
+      },
+      "doubts": ["Fantasia sombria é um encaixe forçado pra filme família, mas é o único com 'vilã é uma bruxa'."]
+    },
+    {
+      "id": "20a97fff", "title": "O Máskara",
+      "primaryGenre": "comedy", "secondaryGenres": ["fantasy", "crime"], "subgenres": ["comedy_slapstick"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.hero p.powers a.exists a.human s.onEarth s.inCity s.magic s.crimeOrg s.charactersHavePowers s.slapstick s.animalCompanion",
+      "unknown": "d.famousSong",
+      "sub": { "comedy_slapstick": { "y": "transformacao", "u": "animal_causando_confusao" } },
+      "doubts": []
+    }
+  ]
+}

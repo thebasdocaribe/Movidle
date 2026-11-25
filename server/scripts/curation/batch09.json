@@ -1,0 +1,212 @@
+{
+  "_doc": "Pré-curadoria lote 09 (2008–2012). Formato em scripts/apply_curation.mjs.",
+  "films": [
+    {
+      "id": "f1c0b094", "title": "WALL-E",
+      "primaryGenre": "scifi", "secondaryGenres": ["romance", "kids"], "subgenres": ["scifi_ai_robots", "scifi_post_apocalyptic"],
+      "top": { "classic": true },
+      "yes": "p.male a.exists s.robots s.ai s.future s.inSpace s.spaceTravel s.environment s.apocalypse s.dystopia s.satire s.onEarth d.animation3d",
+      "unknown": "s.coupleLeads",
+      "sub": {
+        "scifi_ai_robots": { "y": "robo_domestico romance_com_maquina", "u": "quer_ser_humana" },
+        "scifi_post_apocalyptic": { "y": "ultimo_sobrevivente", "u": "desastre_climatico" }
+      },
+      "doubts": ["Protagonista é um robô: humano NÃO, animal NÃO. A pergunta 'Sou um robô?' usa o campo espécie, que não preenchi; confira no admin."]
+    },
+    {
+      "id": "13baf95c", "title": "Up: Altas Aventuras",
+      "primaryGenre": "adventure", "secondaryGenres": ["comedy", "kids"], "subgenres": ["adventure_expedition"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.hero a.exists a.human s.onEarth s.personalTragedy s.journey s.exoticLocation s.animalCompanion s.talkingAnimals s.groupQuest d.animation3d",
+      "unknown": "s.childCreatureFriendship",
+      "sub": { "adventure_expedition": { "y": "selva criatura_desconhecida" } },
+      "doubts": ["Os cachorros falam por coleiras tradutoras. 'Animais que falam' marquei SIM."]
+    },
+    {
+      "id": "b4eccf7a", "title": "Se Beber, Não Case!",
+      "primaryGenre": "comedy", "secondaryGenres": [], "subgenres": ["comedy_errors", "comedy_absurd"],
+      "top": {},
+      "yes": "p.human p.male p.multiple s.onEarth s.inCity s.misunderstandings s.investigation d.sequel",
+      "unknown": "classic",
+      "sub": {
+        "comedy_errors": { "y": "um_dia_ou_uma_noite" },
+        "comedy_absurd": { "y": "drogas_ou_alucinacao" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "94901e9f", "title": "O Fantástico Sr. Raposo",
+      "primaryGenre": "comedy", "secondaryGenres": ["adventure", "crime", "kids"], "subgenres": ["crime_heist"],
+      "top": {},
+      "yes": "p.animal p.anthropomorphic p.male a.exists a.human s.onEarth s.talkingAnimals s.heist s.familyLeads d.stopMotion",
+      "unknown": "classic",
+      "sub": { "crime_heist": { "y": "plano_explicado ultimo_golpe da_errado" } },
+      "doubts": ["Pus Crime como secundário por ser, na prática, um filme de assalto."]
+    },
+    {
+      "id": "aa622471", "title": "Coraline e o Mundo Secreto",
+      "primaryGenre": "fantasy", "secondaryGenres": ["horror", "kids"], "subgenres": ["fantasy_portal", "fantasy_dark"],
+      "top": {},
+      "yes": "p.human p.female p.child p.young p.hero a.exists a.monster s.fantasyWorld s.supernaturalThreat s.rescue s.saveSomeone s.absentParents s.familyIssues d.stopMotion",
+      "unknown": "classic",
+      "sub": {
+        "fantasy_portal": { "y": "objeto_comum rainha_ma resgate" },
+        "fantasy_dark": { "y": "bruxa_vila", "u": "clima_gotico" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "3eb876c4", "title": "Avatar",
+      "primaryGenre": "scifi", "secondaryGenres": ["adventure", "action"], "subgenres": ["scifi_first_contact"],
+      "top": {},
+      "yes": "p.human p.male p.hero a.exists a.human s.future s.aliens s.environment s.indigenousConflict s.spaceTravel s.war s.exoticLocation s.coupleLeads d.sequel",
+      "unknown": "",
+      "sub": { "scifi_first_contact": { "y": "humanos_vao_ate_eles", "u": "cientista" } },
+      "doubts": []
+    },
+    {
+      "id": "9c91597e", "title": "Bastardos Inglórios",
+      "primaryGenre": "war", "secondaryGenres": ["thriller", "action"], "subgenres": ["war_ww2"],
+      "top": { "region": "EUA" },
+      "yes": "p.human p.multiple a.exists a.human a.humanKiller s.onEarth s.inPast s.historicalEra s.war s.ww2 s.revenge s.historicalFigure s.holocaust",
+      "unknown": "classic s.historicalEvent",
+      "sub": { "war_ww2": { "y": "ocupacao_e_resistencia atras_das_linhas", "u": "lado_alemao" } },
+      "doubts": ["Região: o banco dizia Alemanha (coprodução Studio Babelsberg). Filme da Weinstein/Universal, mudei pra EUA.", "História alternativa (Hitler morre no cinema): 'acontecimento histórico real' ficou 'não sei'."]
+    },
+    {
+      "id": "ff5838e4", "title": "Sempre ao Seu Lado",
+      "primaryGenre": "drama", "secondaryGenres": ["kids"], "subgenres": ["drama_psychological"],
+      "top": { "region": "EUA", "basedOnTrueEvents": true },
+      "yes": "p.animal p.male s.onEarth s.personalTragedy d.isRemake",
+      "unknown": "classic",
+      "sub": { "drama_psychological": { "y": "luto" } },
+      "doubts": ["Remake americano de 'Hachiko Monogatari' (Japão, 1987).", "Região: o banco dizia Reino Unido; filmado nos EUA com elenco americano, mudei pra EUA."]
+    },
+    {
+      "id": "fad262f5", "title": "Cisne Negro",
+      "primaryGenre": "thriller", "secondaryGenres": ["drama", "horror"], "subgenres": ["drama_psychological", "horror_psychological"],
+      "top": {},
+      "yes": "p.human p.female s.onEarth s.inCity s.psychologicalConflict s.bigTwist",
+      "unknown": "classic a.exists",
+      "sub": {
+        "drama_psychological": { "y": "perfeicao_artistica alucinacoes" },
+        "horror_psychological": { "y": "perde_a_sanidade duplos real_ou_nao", "u": "mae_e_filho" }
+      },
+      "doubts": ["A relação central é com a mãe (mãe e filha): 'mãe e filho' ficou 'não sei'."]
+    },
+    {
+      "id": "aa1fcace", "title": "Ilha do Medo",
+      "primaryGenre": "thriller", "secondaryGenres": ["mystery", "drama"], "subgenres": ["mystery_puzzle"],
+      "top": { "basedOnBook": true, "isAdaptation": true },
+      "yes": "p.human p.male p.lawEnforcement s.onEarth s.inPast s.investigation s.bigTwist s.personalTragedy s.psychologicalConflict s.centralMystery s.trustIssues",
+      "unknown": "classic",
+      "sub": { "mystery_puzzle": { "y": "hospital_psiquiatrico narrador_nao_confiavel protagonista_faz_parte_do_misterio final_aberto", "u": "perda_de_memoria" } },
+      "doubts": ["Teddy acredita ser agente federal; a reviravolta mostra que não é. 'Policial' marquei SIM pela premissa."]
+    },
+    {
+      "id": "eec6e3bc", "title": "Scott Pilgrim Contra o Mundo",
+      "primaryGenre": "comedy", "secondaryGenres": ["action", "romance"], "subgenres": ["comedy_absurd"],
+      "top": { "region": "EUA" },
+      "yes": "p.human p.male p.musician a.exists a.human s.onEarth s.inCity s.band s.martialArts s.absurdComedy",
+      "unknown": "classic s.coupleLeads",
+      "sub": { "comedy_absurd": { "y": "regras_bizarras", "u": "quarta_parede" } },
+      "doubts": ["Região: o banco dizia Japão (?!). Filme da Universal, rodado no Canadá; mudei pra EUA."]
+    },
+    {
+      "id": "20ee6776", "title": "Alice no País das Maravilhas",
+      "primaryGenre": "fantasy", "secondaryGenres": ["adventure", "kids"], "subgenres": ["fantasy_portal"],
+      "top": {},
+      "yes": "p.human p.female p.hero p.specialDestiny a.exists s.fantasyWorld s.magic s.mythicalCreatures s.talkingAnimals s.prophecy s.kingdom s.goodVsEvil d.sequel",
+      "unknown": "",
+      "sub": { "fantasy_portal": { "y": "rainha_ma foi_um_sonho" } },
+      "doubts": []
+    },
+    {
+      "id": "ac1bfffb", "title": "A Rede Social",
+      "primaryGenre": "drama", "secondaryGenres": [], "subgenres": ["drama_biographical", "drama_courtroom"],
+      "top": { "basedOnTrueEvents": true },
+      "yes": "p.human p.male p.basedOnRealPerson s.onEarth s.historicalFigure s.trustIssues s.workplace",
+      "unknown": "classic a.exists",
+      "sub": {
+        "drama_biographical": { "y": "empresario" },
+        "drama_courtroom": { "y": "processo_contra_empresa" }
+      },
+      "doubts": ["Os processos aparecem em depoimentos, não num tribunal. 'Tribunal' é um encaixe aproximado."]
+    },
+    {
+      "id": "359b9ac5", "title": "Como Treinar o Seu Dragão",
+      "primaryGenre": "fantasy", "secondaryGenres": ["adventure", "kids"], "subgenres": [],
+      "top": {},
+      "yes": "p.human p.male p.teen p.young p.hero s.onEarth s.inPast s.mythicalCreatures s.childCreatureFriendship s.animalCompanion s.familyConflict d.animation3d d.hasRemake d.sequel",
+      "unknown": "classic a.exists",
+      "sub": {},
+      "doubts": ["Nenhum subgênero encaixa bem (vikings e dragões; Mitológica não tem nicho de dragão).", "Tem refilmagem live-action (2025)."]
+    },
+    {
+      "id": "1bb4ca1f", "title": "Drive",
+      "primaryGenre": "thriller", "secondaryGenres": ["crime", "action", "drama"], "subgenres": ["action_chase", "crime_heist"],
+      "top": {},
+      "yes": "p.human p.male a.exists a.human a.humanKiller s.onEarth s.inCity s.crimeOrg s.saveSomeone s.chase d.famousSong",
+      "unknown": "classic",
+      "sub": {
+        "action_chase": { "y": "piloto_profissional fugindo_da_policia" },
+        "crime_heist": { "y": "da_errado" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "f2ba048b", "title": "Rango",
+      "primaryGenre": "western", "secondaryGenres": ["comedy", "kids"], "subgenres": ["western_classic", "comedy_parody"],
+      "top": {},
+      "yes": "p.animal p.anthropomorphic p.male p.hero p.lawEnforcement a.exists s.onEarth s.sheriffOutlaws s.landDispute s.gunDuel s.talkingAnimals d.animation3d",
+      "unknown": "classic s.oldWest",
+      "sub": {
+        "western_classic": { "u": "cidade_contra_bandidos" },
+        "comedy_parody": { "y": "guerra_ou_faroeste" }
+      },
+      "doubts": ["Se passa no deserto do Mojave atual, mas com cara de Velho Oeste. 'Velho Oeste' ficou 'não sei'."]
+    },
+    {
+      "id": "50c2be48", "title": "Thor",
+      "primaryGenre": "action", "secondaryGenres": ["fantasy"], "subgenres": ["action_superhero", "fantasy_mythological"],
+      "top": {},
+      "yes": "p.fantastical p.male p.hero p.powers p.superhero a.exists s.onEarth s.kingdom s.magic s.fantasyWorld s.charactersHavePowers s.mythology d.sequel",
+      "unknown": "classic p.human",
+      "sub": {
+        "action_superhero": { "y": "heroi_divino_ou_magico universo_compartilhado", "u": "filme_de_origem" },
+        "fantasy_mythological": { "y": "nordica deuses_em_cena" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "15c992f2", "title": "As Aventuras de Pi",
+      "primaryGenre": "adventure", "secondaryGenres": ["drama"], "subgenres": ["action_survival"],
+      "top": {},
+      "yes": "p.human p.male p.teen p.young s.onEarth s.survival s.journey s.bigTwist s.animalCompanion s.personalTragedy",
+      "unknown": "",
+      "sub": { "action_survival": { "y": "mar_ou_naufragio ataque_de_animal sozinho" } },
+      "doubts": []
+    },
+    {
+      "id": "5aab7ee9", "title": "O Hobbit: Uma Jornada Inesperada",
+      "primaryGenre": "fantasy", "secondaryGenres": ["adventure"], "subgenres": ["fantasy_epic"],
+      "top": { "region": "EUA" },
+      "yes": "p.fantastical p.male p.hero a.exists s.mythicalCreatures s.journey s.groupQuest s.powerfulObject s.magic s.fantasyWorld s.reluctantHero d.sequel",
+      "unknown": "classic",
+      "sub": { "fantasy_epic": { "y": "elfos_ou_anoes grupo_de_aventureiros mago_mentor herdeiro_no_exilio", "u": "senhor_das_trevas" } },
+      "doubts": ["Região: o banco dizia Nova Zelândia. Filme da New Line/Warner, mudei pra EUA."]
+    },
+    {
+      "id": "f1871e9b", "title": "Jogos Vorazes",
+      "primaryGenre": "scifi", "secondaryGenres": ["action", "adventure"], "subgenres": ["scifi_dystopia", "action_survival"],
+      "top": {},
+      "yes": "p.human p.female p.teen p.young p.hero a.exists a.human s.onEarth s.future s.dystopia s.survival s.hunted s.socialInequality d.sequel",
+      "unknown": "classic",
+      "sub": {
+        "scifi_dystopia": { "y": "jogo_mortal castas", "u": "vigilancia_total" },
+        "action_survival": { "y": "jogo_mortal selva_ou_floresta cacado_por_pessoas" }
+      },
+      "doubts": []
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "_doc": "Pré-curadoria lote 07 (2002–2006). Formato em scripts/apply_curation.mjs.",
+  "films": [
+    {
+      "id": "ce0b576f", "title": "Spirit: O Corcel Indomável",
+      "primaryGenre": "adventure", "secondaryGenres": ["western", "kids"], "subgenres": ["western_classic", "western_revisionist"],
+      "top": {},
+      "yes": "p.animal p.male p.hero a.exists a.human s.onEarth s.inPast s.historicalEra s.oldWest s.indigenousConflict s.prison s.returnHome d.animation2d d.handDrawnLook d.originalSongs",
+      "unknown": "classic s.talkingAnimals s.environment d.famousSong",
+      "sub": {
+        "western_classic": { "y": "cavalaria_ou_forte ouro_ou_ferrovia" },
+        "western_revisionist": { "y": "visao_indigena" }
+      },
+      "doubts": ["Os cavalos não falam entre si, mas Spirit narra os pensamentos. 'Animais que falam' ficou 'não sei'."]
+    },
+    {
+      "id": "500126eb", "title": "O Último Samurai",
+      "primaryGenre": "war", "secondaryGenres": ["drama", "action"], "subgenres": ["war_ancient"],
+      "top": {},
+      "yes": "p.human p.male p.soldier p.hero a.exists a.human s.onEarth s.inPast s.historicalEra s.revolution s.prison s.war s.personalTragedy s.psychologicalConflict",
+      "unknown": "classic basedOnTrueEvents",
+      "sub": { "war_ancient": { "y": "samurais grande_batalha" } },
+      "doubts": ["Se passa em 1877, não na Antiguidade. 'Épico antigo / medieval' é o único com samurais. Confira.", "Livremente inspirado na Rebelião Satsuma: 'fatos reais' ficou 'não sei'."]
+    },
+    {
+      "id": "bce8bfa6", "title": "Oldboy",
+      "primaryGenre": "thriller", "secondaryGenres": ["mystery", "action"], "subgenres": ["action_revenge", "thriller_kidnapping"],
+      "top": { "classic": true },
+      "yes": "p.human p.male a.exists a.human s.onEarth s.inCity s.revenge s.bigTwist s.identityMystery s.centralMystery s.prison d.controversial d.hasRemake",
+      "unknown": "",
+      "sub": {
+        "action_revenge": { "y": "cidadao_comum anos_depois_do_crime motivo_revelado_no_final vinganca_planejada" },
+        "thriller_kidnapping": { "y": "cativeiro sequestrador_conhecido" }
+      },
+      "doubts": ["Dois vingadores: Oh Dae-su e o antagonista (que planejou tudo). Os nichos de vingança misturam os dois."]
+    },
+    {
+      "id": "ce912f25", "title": "Escola de Rock",
+      "primaryGenre": "comedy", "secondaryGenres": ["musical", "kids"], "subgenres": ["comedy_errors"],
+      "top": {},
+      "yes": "p.human p.male p.musician s.onEarth s.band s.workplace s.charactersSing s.loserComeback",
+      "unknown": "classic a.exists",
+      "sub": { "comedy_errors": { "y": "confundido_com_outra_pessoa" } },
+      "doubts": ["Dewey se passa pelo colega de quarto (professor substituto). Musical não tem subgênero que encaixe."]
+    },
+    {
+      "id": "8b159cf0", "title": "Memórias de um Assassino",
+      "primaryGenre": "thriller", "secondaryGenres": ["crime", "mystery"], "subgenres": ["thriller_serial_killer", "mystery_detective"],
+      "top": { "basedOnTrueEvents": true, "classic": true },
+      "yes": "p.human p.male p.multiple p.lawEnforcement p.detective a.exists a.human a.humanKiller s.onEarth s.inPast s.investigation s.crime s.serialKiller s.identityMystery s.centralMystery",
+      "unknown": "",
+      "sub": {
+        "thriller_serial_killer": { "y": "vitimas_jovens_mulheres assinatura_ritual" },
+        "mystery_detective": { "y": "parceiro_fiel metodos_excentricos" }
+      },
+      "doubts": ["O assassino nunca é identificado no filme (o real foi descoberto em 2019)."]
+    },
+    {
+      "id": "b6b4b79e", "title": "Piratas do Caribe: A Maldição do Pérola Negra",
+      "primaryGenre": "adventure", "secondaryGenres": ["fantasy", "action"], "subgenres": ["adventure_pirates"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.multiple a.exists s.onEarth s.inPast s.historicalEra s.supernaturalThreat s.rescue s.saveSomeone s.exoticLocation s.journey d.sequel",
+      "unknown": "a.human d.famousSong",
+      "sub": { "adventure_pirates": { "y": "protagonista_pirata maldicao tesouro_enterrado marinha_como_inimiga ilha_deserta batalha_naval epoca_colonial motim", "u": "navio_como_cenario" } },
+      "doubts": ["Barbossa é humano? (amaldiçoado, morto-vivo). 'Não sei'."]
+    },
+    {
+      "id": "b6636cb1", "title": "Kill Bill: Volume 1",
+      "primaryGenre": "action", "secondaryGenres": ["crime"], "subgenres": ["action_revenge", "action_martial_arts"],
+      "top": { "classic": true },
+      "yes": "p.human p.female p.hero a.exists a.human a.humanKiller s.onEarth s.revenge s.martialArts s.crimeOrg d.famousSong d.sequel",
+      "unknown": "",
+      "sub": {
+        "action_revenge": { "y": "vingadora deixado_para_morrer ex_profissional_letal anos_depois_do_crime familia_assassinada" },
+        "action_martial_arts": { "y": "ninjas_ou_samurais armas_brancas luta_em_pais_estrangeiro" }
+      },
+      "doubts": ["Tem um trecho em anime, mas o filme é live-action."]
+    },
+    {
+      "id": "806d58c8", "title": "Um Duende em Nova York",
+      "primaryGenre": "comedy", "secondaryGenres": ["fantasy", "kids"], "subgenres": [],
+      "top": {},
+      "yes": "p.human p.male s.onEarth s.inCity s.familyIssues s.journey",
+      "unknown": "classic s.magic a.exists",
+      "sub": {},
+      "doubts": ["Nenhum subgênero encaixa (peixe fora d'água natalino)."]
+    },
+    {
+      "id": "2f6f6486", "title": "Como Se Fosse a Primeira Vez",
+      "primaryGenre": "comedy", "secondaryGenres": ["romance"], "subgenres": ["comedy_romantic"],
+      "top": {},
+      "yes": "p.human p.male s.onEarth s.coupleLeads s.exoticLocation",
+      "unknown": "classic",
+      "sub": { "comedy_romantic": {} },
+      "doubts": ["Nenhum nicho de comédia romântica encaixa (todos NÃO); o gancho é a amnésia diária."]
+    },
+    {
+      "id": "dfc4cf88", "title": "Os Incríveis",
+      "primaryGenre": "action", "secondaryGenres": ["adventure", "kids"], "subgenres": ["action_superhero"],
+      "top": { "classic": true },
+      "yes": "p.human p.multiple p.powers p.superhero p.hero a.exists a.human s.onEarth s.familyLeads s.saveWorld s.charactersHavePowers d.animation3d d.sequel",
+      "unknown": "",
+      "sub": { "action_superhero": { "y": "equipe_de_herois governo_contra_os_herois" } },
+      "doubts": []
+    },
+    {
+      "id": "b8aa00f3", "title": "Diário de uma Paixão",
+      "primaryGenre": "romance", "secondaryGenres": ["drama"], "subgenres": ["romance_period", "romance_tragic"],
+      "top": {},
+      "yes": "p.human p.multiple s.onEarth s.inPast s.classDifferenceRomance s.coupleLeads s.coupleSeparation s.familyConflict",
+      "unknown": "classic",
+      "sub": {
+        "romance_period": { "y": "cartas", "u": "inicio_do_seculo_xx" },
+        "romance_tragic": { "y": "narrado_em_flashback um_dos_dois_morre doenca_terminal" }
+      },
+      "doubts": ["Se passa nos anos 40: 'início do século XX' ficou 'não sei'."]
+    },
+    {
+      "id": "aa1bfe42", "title": "As Branquelas",
+      "primaryGenre": "comedy", "secondaryGenres": ["crime"], "subgenres": ["comedy_errors"],
+      "top": {},
+      "yes": "p.human p.male p.multiple p.comedyDuo p.lawEnforcement s.onEarth",
+      "unknown": "",
+      "sub": { "comedy_errors": { "y": "disfarce_do_sexo_oposto confundido_com_outra_pessoa" } },
+      "doubts": []
+    },
+    {
+      "id": "bc459a23", "title": "Brilho Eterno de uma Mente sem Lembranças",
+      "primaryGenre": "drama", "secondaryGenres": ["romance", "scifi"], "subgenres": ["romance_tragic", "drama_psychological"],
+      "top": { "classic": true },
+      "yes": "p.human p.male s.onEarth s.scienceExperiments s.coupleLeads s.coupleSeparation s.psychologicalConflict",
+      "unknown": "",
+      "sub": {
+        "romance_tragic": { "y": "casal_em_crise", "u": "narrado_em_flashback" },
+        "drama_psychological": { "y": "fora_de_ordem" }
+      },
+      "doubts": ["Ficção científica não tem subgênero pra 'apagar memórias'."]
+    },
+    {
+      "id": "040c1197", "title": "Jogos Mortais",
+      "primaryGenre": "horror", "secondaryGenres": ["thriller", "mystery"], "subgenres": ["action_survival", "thriller_serial_killer"],
+      "top": {},
+      "yes": "p.human p.male p.multiple a.exists a.human a.humanKiller s.onEarth s.bigTwist s.survival s.serialKiller d.sequel",
+      "unknown": "classic s.singleLocation",
+      "sub": {
+        "action_survival": { "y": "jogo_mortal espaco_apertado" },
+        "thriller_serial_killer": { "y": "assinatura_ritual identidade_no_final" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "5f022c6c", "title": "O Castelo Animado",
+      "primaryGenre": "fantasy", "secondaryGenres": ["romance", "kids"], "subgenres": ["fantasy_fairy_tale"],
+      "top": {},
+      "yes": "p.human p.female p.hero a.exists s.magic s.war s.mythicalCreatures s.fantasyWorld d.anime d.animation2d d.handDrawnLook",
+      "unknown": "classic s.coupleLeads",
+      "sub": { "fantasy_fairy_tale": { "y": "maldicao_e_amor transformacao_em_animal madrasta_ou_bruxa" } },
+      "doubts": []
+    },
+    {
+      "id": "eb409cee", "title": "O Expresso Polar",
+      "primaryGenre": "fantasy", "secondaryGenres": ["adventure", "kids"], "subgenres": [],
+      "top": {},
+      "yes": "p.human p.male p.child p.young s.onEarth s.journey s.moralLesson d.animation3d d.originalSongs",
+      "unknown": "classic s.magic d.famousSong",
+      "sub": {},
+      "doubts": ["Nenhum subgênero encaixa (viagem mágica ao Polo Norte)."]
+    },
+    {
+      "id": "3ae0d9df", "title": "As Crônicas de Nárnia: O Leão, a Feiticeira e o Guarda-Roupa",
+      "primaryGenre": "fantasy", "secondaryGenres": ["adventure", "kids"], "subgenres": ["fantasy_portal"],
+      "top": {},
+      "yes": "p.human p.multiple p.child p.young p.hero a.exists s.fantasyWorld s.magic s.mythicalCreatures s.talkingAnimals s.prophecy s.goodVsEvil s.war s.kingdom d.sequel",
+      "unknown": "",
+      "sub": { "fantasy_portal": { "y": "objeto_comum irmaos_juntos rainha_ma tempo_diferente" } },
+      "doubts": []
+    },
+    {
+      "id": "a6ba7ac6", "title": "O Segredo de Brokeback Mountain",
+      "primaryGenre": "romance", "secondaryGenres": ["drama", "western"], "subgenres": ["romance_lgbt"],
+      "top": { "region": "EUA" },
+      "yes": "p.human p.male p.multiple s.onEarth s.inPast s.forbiddenLove s.impossibleLove s.discrimination s.coupleLeads s.personalTragedy",
+      "unknown": "classic",
+      "sub": { "romance_lgbt": { "y": "entre_homens epoca_de_repressao interior_ou_campo um_dos_dois_e_casado verao" } },
+      "doubts": ["Região: o banco dizia Canadá (filmado lá). Filme da Focus Features, mudei pra EUA.", "Faroeste como secundário (caubóis no Wyoming moderno)? Marquei."]
+    },
+    {
+      "id": "0ad929bf", "title": "Madagascar",
+      "primaryGenre": "comedy", "secondaryGenres": ["adventure", "kids"], "subgenres": [],
+      "top": {},
+      "yes": "p.animal p.anthropomorphic p.male p.multiple s.onEarth s.exoticLocation s.talkingAnimals s.returnHome s.journey d.animation3d d.famousSong d.sequel",
+      "unknown": "classic a.exists",
+      "sub": {},
+      "doubts": ["Nenhum subgênero encaixa."]
+    },
+    {
+      "id": "1cd00b6b", "title": "Idiocracia",
+      "primaryGenre": "comedy", "secondaryGenres": ["scifi"], "subgenres": ["comedy_satire", "scifi_time_travel"],
+      "top": {},
+      "yes": "p.human p.male s.onEarth s.future s.scienceExperiments s.dystopia s.satire",
+      "unknown": "classic",
+      "sub": {
+        "comedy_satire": { "y": "politica empresas_e_consumo midia ingenuo_visto_como_genio" },
+        "scifi_time_travel": { "y": "futuro_distante sem_maquina" }
+      },
+      "doubts": ["Ele chega ao futuro por hibernação, sem máquina. 'Viagem no tempo' é um encaixe aproximado."]
+    }
+  ]
+}

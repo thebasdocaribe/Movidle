@@ -1,0 +1,212 @@
+{
+  "_doc": "Pré-curadoria lote 03 (1976–1985). Formato em scripts/apply_curation.mjs.",
+  "films": [
+    {
+      "id": "b11214a9", "title": "Taxi Driver",
+      "primaryGenre": "drama", "secondaryGenres": ["crime", "thriller"], "subgenres": ["drama_psychological"],
+      "top": { "classic": true },
+      "yes": "p.human p.male a.exists a.human s.onEarth s.inCity s.psychologicalConflict s.saveSomeone s.rescue d.controversial",
+      "unknown": "p.hero p.soldier",
+      "sub": { "drama_psychological": { "y": "isolamento", "u": "doenca_mental" } },
+      "doubts": ["Travis é ex-fuzileiro do Vietnã, mas não aparece como soldado no filme. 'Soldado' ficou 'não sei'."]
+    },
+    {
+      "id": "87c372be", "title": "Guerra nas Estrelas",
+      "primaryGenre": "scifi", "secondaryGenres": ["adventure", "action"], "subgenres": ["scifi_space_opera"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.hero p.powers p.specialDestiny a.exists s.inSpace s.spaceTravel s.robots s.aliens s.goodVsEvil s.saveSomeone s.rescue s.groupQuest s.journey s.war s.absentParents s.personalTragedy s.reluctantHero s.fantasyWorld s.charactersHavePowers d.sequel d.originalSongs",
+      "unknown": "a.human s.inPast s.future s.magic s.kingdom d.famousSong",
+      "sub": { "scifi_space_opera": { "y": "imperio_galactico poderes_misticos contrabandistas planeta_deserto duelos_com_espadas" } },
+      "doubts": ["'Há muito tempo, numa galáxia distante': passado ou futuro? Deixei os dois como 'não sei'.", "Darth Vader é humano? (é um ciborgue). 'Não sei'."]
+    },
+    {
+      "id": "8a7d54a8", "title": "Halloween",
+      "primaryGenre": "horror", "secondaryGenres": [], "subgenres": ["horror_slasher"],
+      "top": { "independent": true, "classic": true },
+      "yes": "p.human p.female p.teen p.young a.exists a.human a.humanKiller s.onEarth s.hunted s.survival d.sequel d.hasRemake d.horrorDirector d.originalSongs",
+      "unknown": "d.famousSong",
+      "sub": { "horror_slasher": { "y": "assassino_mascarado data_comemorativa" } },
+      "doubts": []
+    },
+    {
+      "id": "786c34ee", "title": "Grease",
+      "primaryGenre": "musical", "secondaryGenres": ["romance", "comedy"], "subgenres": ["romance_teen", "musical_dance"],
+      "top": { "isAdaptation": true, "classic": true },
+      "yes": "p.human p.multiple p.teen p.young s.onEarth s.inPast s.coupleLeads s.charactersSing s.musicalNumbers s.teenComedy s.coupleSeparation d.basedOnPlay d.famousSong d.sequel",
+      "unknown": "s.historicalEra",
+      "sub": {
+        "romance_teen": { "y": "escola verao mudanca_de_cidade", "u": "primeiro_amor popular_e_excluido baile_de_formatura" },
+        "musical_dance": { "y": "competicao_de_danca" }
+      },
+      "doubts": ["Feito em 1978, mas se passa nos anos 50. Marquei 'acontece no passado'."]
+    },
+    {
+      "id": "6715f126", "title": "O Franco Atirador",
+      "primaryGenre": "war", "secondaryGenres": ["drama"], "subgenres": ["war_vietnam"],
+      "top": { "region": "EUA", "classic": true },
+      "yes": "p.human p.male p.multiple p.soldier s.onEarth s.war s.historicalEvent s.personalTragedy s.psychologicalConflict s.prison",
+      "unknown": "s.inPast",
+      "sub": { "war_vietnam": { "y": "prisioneiro_de_guerra volta_para_casa" } },
+      "doubts": ["Região: o banco dizia Reino Unido (EMI coproduziu). Filme da Universal, mudei pra EUA.", "Feito em 1978 sobre 1967–75: 'passado' ficou 'não sei'."]
+    },
+    {
+      "id": "40029606", "title": "Apocalypse Now",
+      "primaryGenre": "war", "secondaryGenres": ["drama"], "subgenres": ["war_vietnam"],
+      "top": { "basedOnBook": true, "isAdaptation": true, "classic": true },
+      "yes": "p.human p.male p.soldier a.exists a.human s.onEarth s.war s.journey s.psychologicalConflict s.historicalEvent d.famousSong",
+      "unknown": "a.humanKiller s.inPast",
+      "sub": { "war_vietnam": { "y": "subindo_o_rio helicopteros drogas_entre_soldados massacre_de_civis" } },
+      "doubts": ["Livro: adaptação livre de 'Coração das Trevas' (Conrad). Marquei SIM."]
+    },
+    {
+      "id": "453e18c0", "title": "Muppets: O Filme",
+      "primaryGenre": "comedy", "secondaryGenres": ["musical", "kids"], "subgenres": ["musical_backstage"],
+      "top": { "franchise": true, "classic": true },
+      "yes": "p.animal p.anthropomorphic p.male p.multiple a.exists a.human s.onEarth s.journey s.talkingAnimals s.charactersSing d.famousSong d.originalSongs",
+      "unknown": "s.musicalNumbers",
+      "sub": { "musical_backstage": { "y": "cinema" } },
+      "doubts": ["É uma road movie até Hollywood pra entrar no show business. 'Bastidores do cinema' é um encaixe aproximado.", "Região: o banco diz Reino Unido (produtora ITC, britânica). Não mexi."]
+    },
+    {
+      "id": "b0a4883b", "title": "Alien: O Oitavo Passageiro",
+      "primaryGenre": "horror", "secondaryGenres": ["scifi"], "subgenres": ["horror_body"],
+      "top": { "franchise": true, "classic": true },
+      "yes": "p.human p.female a.exists a.monster s.inSpace s.spaceTravel s.aliens s.future s.survival s.hunted s.singleLocation s.trustIssues s.robots s.ai s.bigTwist d.sequel",
+      "unknown": "p.multiple",
+      "sub": { "horror_body": { "y": "parasita gravidez_monstruosa origem_alienigena" } },
+      "doubts": []
+    },
+    {
+      "id": "a8295f10", "title": "A Lagoa Azul",
+      "primaryGenre": "romance", "secondaryGenres": ["adventure", "drama"], "subgenres": ["romance_teen", "action_survival"],
+      "top": { "basedOnBook": true, "isAdaptation": true },
+      "yes": "p.human p.multiple p.child p.teen p.young s.onEarth s.coupleLeads s.survival s.exoticLocation s.absentParents d.controversial",
+      "unknown": "s.inPast",
+      "sub": {
+        "romance_teen": { "y": "primeiro_amor" },
+        "action_survival": { "y": "mar_ou_naufragio sozinho" }
+      },
+      "doubts": ["'Enfrenta tudo sozinho' aqui é o casal sozinho na ilha. Confira."]
+    },
+    {
+      "id": "7bed7d01", "title": "Sexta-Feira 13",
+      "primaryGenre": "horror", "secondaryGenres": [], "subgenres": ["horror_slasher"],
+      "top": { "independent": true, "classic": true },
+      "yes": "p.human p.female p.multiple a.exists a.human a.humanKiller s.onEarth s.hunted s.survival s.bigTwist s.revenge d.sequel d.hasRemake",
+      "unknown": "",
+      "sub": { "horror_slasher": { "y": "acampamento_ou_floresta vinganca identidade_misteriosa", "u": "data_comemorativa" } },
+      "doubts": ["No 1º filme o assassino é a mãe de Jason, sem máscara. 'Usa máscara' ficou NÃO.", "Sexta-feira 13 não é feriado; 'data comemorativa' ficou 'não sei'."]
+    },
+    {
+      "id": "01fc8a9c", "title": "O Enigma de Outro Mundo",
+      "primaryGenre": "horror", "secondaryGenres": ["scifi"], "subgenres": ["horror_body", "scifi_alien_invasion"],
+      "top": { "basedOnBook": true, "isAdaptation": true, "classic": true },
+      "yes": "p.human p.male a.exists a.monster s.onEarth s.aliens s.trustIssues s.singleLocation s.survival s.bigTwist d.isRemake d.horrorDirector",
+      "unknown": "p.multiple",
+      "sub": {
+        "horror_body": { "y": "parasita origem_alienigena transformacao_gradual" },
+        "scifi_alien_invasion": { "y": "disfarcados_de_humanos" }
+      },
+      "doubts": ["É remake de 'O Monstro do Ártico' (1951) e baseado no conto 'Who Goes There?'. Marquei os dois."]
+    },
+    {
+      "id": "7f47aaa5", "title": "E.T.: O Extraterrestre",
+      "primaryGenre": "scifi", "secondaryGenres": ["adventure", "kids"], "subgenres": ["scifi_first_contact", "adventure_youth"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.child p.young p.hero s.onEarth s.aliens s.firstContact s.childCreatureFriendship s.returnHome s.absentParents s.hunted d.originalSongs",
+      "unknown": "",
+      "sub": {
+        "scifi_first_contact": { "y": "amigo_de_crianca chega_sozinho governo_quer_capturar" },
+        "adventure_youth": { "y": "turma_de_amigos bicicletas anos_80 adultos_nao_acreditam", "u": "cidade_pequena" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "8330d968", "title": "Blade Runner",
+      "primaryGenre": "scifi", "secondaryGenres": ["thriller"], "subgenres": ["scifi_cyberpunk", "scifi_ai_robots"],
+      "top": { "basedOnBook": true, "isAdaptation": true, "franchise": true, "classic": true },
+      "yes": "p.human p.male p.lawEnforcement p.bountyHunter a.exists s.onEarth s.future s.inCity s.robots s.ai s.dystopia s.investigation d.sequel",
+      "unknown": "p.detective a.human s.bigTwist",
+      "sub": {
+        "scifi_cyberpunk": { "y": "policial_ou_cacador memorias clima_noir", "u": "megacorporacao elite_separada" },
+        "scifi_ai_robots": { "y": "aparencia_humana quer_ser_humana romance_com_maquina" }
+      },
+      "doubts": ["Deckard é replicante? Depende da versão. 'Reviravolta' ficou 'não sei'."]
+    },
+    {
+      "id": "94a650a7", "title": "Scarface",
+      "primaryGenre": "drama", "secondaryGenres": ["crime", "action"], "subgenres": ["crime_mafia", "crime_drugs"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.villain p.addiction a.exists a.human s.onEarth s.inCity s.crimeOrg d.isRemake d.controversial",
+      "unknown": "",
+      "sub": {
+        "crime_mafia": { "y": "outra_mafia ascensao_e_queda poder_comprado", "u": "guerra_entre_gangues" },
+        "crime_drugs": { "y": "cartel_latino_americano visto_pelo_traficante usuarios pessoa_comum_no_trafico" }
+      },
+      "doubts": ["Crime não pode ser principal (só secundário), então ficou Drama + Crime.", "É remake do Scarface de 1932."]
+    },
+    {
+      "id": "3531760a", "title": "A Hora do Pesadelo",
+      "primaryGenre": "horror", "secondaryGenres": [], "subgenres": ["horror_slasher", "horror_supernatural"],
+      "top": { "franchise": true, "classic": true },
+      "yes": "p.human p.female p.teen p.young a.exists s.onEarth s.supernaturalThreat s.hunted s.survival d.hasRemake d.sequel d.horrorDirector",
+      "unknown": "a.human a.monster",
+      "sub": {
+        "horror_slasher": { "y": "vinganca" },
+        "horror_supernatural": {}
+      },
+      "doubts": ["Freddy não usa máscara. Ele é humano? (assassino morto que volta nos sonhos). 'Não sei'.", "Os nichos de Sobrenatural (exorcismo, objeto amaldiçoado…) ficaram todos NÃO."]
+    },
+    {
+      "id": "c6cda3fd", "title": "A História sem Fim",
+      "primaryGenre": "fantasy", "secondaryGenres": ["adventure", "kids"], "subgenres": ["fantasy_portal"],
+      "top": { "basedOnBook": true, "isAdaptation": true, "franchise": true, "classic": true },
+      "yes": "p.human p.male p.child p.young p.hero s.fantasyWorld s.mythicalCreatures s.journey s.saveWorld s.childCreatureFriendship s.absentParents s.personalTragedy d.famousSong d.sequel",
+      "unknown": "s.prophecy s.onEarth",
+      "sub": { "fantasy_portal": { "y": "livro_jogo_ou_tela" } },
+      "doubts": ["Dois protagonistas: Bastian (lendo) e Atreyu (em Fantasia). Considerei Bastian."]
+    },
+    {
+      "id": "660d9337", "title": "Amadeus",
+      "primaryGenre": "drama", "secondaryGenres": ["musical"], "subgenres": ["drama_biographical", "drama_historical"],
+      "top": { "isAdaptation": true, "basedOnTrueEvents": true, "classic": true },
+      "yes": "p.human p.male p.musician p.basedOnRealPerson a.exists a.human s.onEarth s.inPast s.historicalEra s.inCity s.historicalFigure s.psychologicalConflict d.basedOnPlay",
+      "unknown": "s.personalTragedy",
+      "sub": {
+        "drama_biographical": { "y": "musico_ou_cantor morreu_jovem", "u": "decadas_de_vida" },
+        "drama_historical": { "y": "realeza_ou_corte" }
+      },
+      "doubts": ["Baseado na peça de Peter Shaffer, e a rivalidade com Salieri é em boa parte ficção. 'Fatos reais' marquei SIM."]
+    },
+    {
+      "id": "9eaf2bb2", "title": "De Volta para o Futuro",
+      "primaryGenre": "scifi", "secondaryGenres": ["comedy", "adventure"], "subgenres": ["scifi_time_travel"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.teen p.young p.hero s.onEarth s.timeTravel s.inPast s.returnHome s.scienceExperiments s.reluctantHero d.famousSong d.sequel",
+      "unknown": "a.exists",
+      "sub": { "scifi_time_travel": { "y": "maquina_do_tempo mudar_o_passado", "u": "paradoxo" } },
+      "doubts": ["Biff é o antagonista principal? Deixei 'não sei'."]
+    },
+    {
+      "id": "789bffc2", "title": "Os Goonies",
+      "primaryGenre": "adventure", "secondaryGenres": ["comedy", "kids"], "subgenres": ["adventure_youth", "adventure_treasure"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.child p.young p.multiple a.exists a.human s.onEarth s.journey s.groupQuest s.crimeOrg",
+      "unknown": "",
+      "sub": {
+        "adventure_youth": { "y": "turma_de_amigos bicicletas mapa_ou_tesouro cidade_pequena anos_80 valentoes", "u": "ferias_de_verao" },
+        "adventure_treasure": { "y": "mapa_do_tesouro templos_com_armadilhas rivais_na_busca enigmas" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "1784a910", "title": "Vá e Veja",
+      "primaryGenre": "war", "secondaryGenres": ["drama"], "subgenres": ["war_ww2"],
+      "top": { "region": "União Soviética", "classic": true },
+      "yes": "p.human p.male p.teen p.young s.onEarth s.inPast s.historicalEra s.war s.ww2 s.historicalEvent s.survival s.personalTragedy",
+      "unknown": "s.holocaust",
+      "sub": { "war_ww2": { "y": "front_oriental ocupacao_e_resistencia" } },
+      "doubts": ["Mostra os massacres nazistas na Bielorrússia, que não são o Holocausto propriamente dito. Deixei 'não sei'.", "Terror como secundário? Muita gente descreve como 'filme de guerra mais aterrorizante'. Não marquei."]
+    }
+  ]
+}

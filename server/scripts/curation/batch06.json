@@ -1,0 +1,209 @@
+{
+  "_doc": "Pré-curadoria lote 06 (1998–2002). Formato em scripts/apply_curation.mjs.",
+  "films": [
+    {
+      "id": "7fbcd98f", "title": "Operação Cupido",
+      "primaryGenre": "comedy", "secondaryGenres": ["kids", "romance"], "subgenres": ["comedy_errors"],
+      "top": {},
+      "yes": "p.human p.female p.child p.young p.multiple a.exists a.human s.onEarth s.familyComedy s.absentParents d.isRemake",
+      "unknown": "classic",
+      "sub": { "comedy_errors": { "y": "gemeos_ou_sosias ex_casal_se_reaproximando" } },
+      "doubts": []
+    },
+    {
+      "id": "8d4a86a3", "title": "Um Lugar Chamado Notting Hill",
+      "primaryGenre": "romance", "secondaryGenres": ["comedy"], "subgenres": ["comedy_romantic"],
+      "top": {},
+      "yes": "p.human p.male s.onEarth s.inCity s.coupleLeads s.coupleSeparation",
+      "unknown": "classic s.classDifferenceRomance",
+      "sub": { "comedy_romantic": { "y": "um_dos_dois_e_famoso" } },
+      "doubts": ["Romance entre uma estrela de cinema e um livreiro: 'classes diferentes' ficou 'não sei'."]
+    },
+    {
+      "id": "f360d558", "title": "À Espera de um Milagre",
+      "primaryGenre": "drama", "secondaryGenres": ["fantasy", "crime"], "subgenres": ["crime_prison"],
+      "top": { "basedOnBook": true, "isAdaptation": true, "classic": true },
+      "yes": "p.human p.male a.exists a.human s.onEarth s.inPast s.prison s.charactersHavePowers s.discrimination s.personalTragedy",
+      "unknown": "p.lawEnforcement",
+      "sub": { "crime_prison": { "y": "corredor_da_morte inocente_preso guardas_violentos", "u": "amizade_entre_presos" } },
+      "doubts": ["O protagonista (Paul) é guarda da prisão. 'Policial' ficou 'não sei'."]
+    },
+    {
+      "id": "8fed1c7b", "title": "Clube da Luta",
+      "primaryGenre": "drama", "secondaryGenres": ["thriller"], "subgenres": ["thriller_psychological", "drama_psychological"],
+      "top": { "region": "EUA", "basedOnBook": true, "isAdaptation": true, "classic": true },
+      "yes": "p.human p.male a.exists s.onEarth s.inCity s.bigTwist s.psychologicalConflict s.crimeOrg s.satire d.controversial",
+      "unknown": "a.human",
+      "sub": {
+        "thriller_psychological": { "y": "dupla_personalidade narrador_duvidoso", "u": "protagonista_vilao" },
+        "drama_psychological": { "y": "alucinacoes isolamento" }
+      },
+      "doubts": ["Região: o banco dizia Alemanha (coprodução). Filme da Fox, mudei pra EUA."]
+    },
+    {
+      "id": "87f61737", "title": "O Sexto Sentido",
+      "primaryGenre": "thriller", "secondaryGenres": ["mystery", "horror", "drama"], "subgenres": ["mystery_supernatural", "horror_supernatural"],
+      "top": { "classic": true },
+      "yes": "p.human p.multiple p.child s.onEarth s.inCity s.bigTwist s.supernaturalThreat s.psychologicalConflict",
+      "unknown": "a.exists",
+      "sub": {
+        "mystery_supernatural": { "y": "medium_ou_vidente fantasma_revela_crime" },
+        "horror_supernatural": { "y": "ja_estava_morto" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "9b3f0329", "title": "O Grinch",
+      "primaryGenre": "comedy", "secondaryGenres": ["fantasy", "kids"], "subgenres": [],
+      "top": {},
+      "yes": "p.fantastical p.male p.villain s.onEarth s.moralLesson",
+      "unknown": "classic a.exists p.monster",
+      "sub": {},
+      "doubts": ["Nenhum subgênero encaixa (fábula natalina do Dr. Seuss).", "O Grinch é o protagonista e o 'vilão'. Marquei 'protagonista vilão'."]
+    },
+    {
+      "id": "cda4db52", "title": "Todo Mundo em Pânico",
+      "primaryGenre": "comedy", "secondaryGenres": [], "subgenres": ["comedy_parody"],
+      "top": {},
+      "yes": "p.human p.female p.teen p.young a.exists a.human a.humanKiller s.onEarth d.sequel",
+      "unknown": "classic",
+      "sub": { "comedy_parody": { "y": "terror varios_filmes" } },
+      "doubts": []
+    },
+    {
+      "id": "ef4f2731", "title": "Gladiador",
+      "primaryGenre": "action", "secondaryGenres": ["drama", "war"], "subgenres": ["war_ancient", "action_revenge"],
+      "top": { "region": "EUA", "classic": true },
+      "yes": "p.human p.male p.hero p.soldier a.exists a.human a.humanKiller s.onEarth s.inPast s.historicalEra s.antiquity s.revenge s.kingdom s.historicalFigure s.personalTragedy s.prison d.sequel",
+      "unknown": "",
+      "sub": {
+        "war_ancient": { "y": "roma gladiadores disputa_pelo_trono grande_batalha" },
+        "action_revenge": { "y": "familia_assassinada ex_profissional_letal deixado_para_morrer vingador_morre" }
+      },
+      "doubts": ["Região: o banco dizia Reino Unido. Filme da DreamWorks/Universal, mudei pra EUA."]
+    },
+    {
+      "id": "40969c39", "title": "Amnésia",
+      "primaryGenre": "thriller", "secondaryGenres": ["mystery"], "subgenres": ["mystery_puzzle"],
+      "top": { "classic": true },
+      "yes": "p.human p.male s.onEarth s.revenge s.investigation s.bigTwist s.psychologicalConflict s.trustIssues",
+      "unknown": "",
+      "sub": { "mystery_puzzle": { "y": "perda_de_memoria narrador_nao_confiavel fora_de_ordem", "u": "final_aberto" } },
+      "doubts": []
+    },
+    {
+      "id": "c63ffe4d", "title": "Cidade dos Sonhos",
+      "primaryGenre": "mystery", "secondaryGenres": ["thriller", "drama"], "subgenres": ["mystery_puzzle"],
+      "top": { "region": "EUA", "classic": true },
+      "yes": "p.human p.female p.multiple s.onEarth s.inCity s.bigTwist s.identityMystery s.centralMystery s.psychologicalConflict",
+      "unknown": "a.exists",
+      "sub": { "mystery_puzzle": { "y": "realidade_ou_imaginacao fora_de_ordem final_aberto perda_de_memoria pistas_escondidas" } },
+      "doubts": ["Região: o banco dizia França (Studio Canal). Filme de Lynch rodado em LA; mudei pra EUA.", "Tem um romance entre duas mulheres. Romance não entrou como gênero."]
+    },
+    {
+      "id": "ea8e8591", "title": "Shrek",
+      "primaryGenre": "comedy", "secondaryGenres": ["fantasy", "adventure", "kids"], "subgenres": ["fantasy_fairy_tale", "comedy_parody"],
+      "top": { "classic": true },
+      "yes": "p.monster p.fantastical p.male p.hero a.exists a.human s.rescue s.kingdom s.mythicalCreatures s.talkingAnimals s.journey s.fairyTale s.magic d.animation3d d.famousSong d.sequel",
+      "unknown": "s.onEarth",
+      "sub": {
+        "fantasy_fairy_tale": { "y": "releitura_moderna princesa maldicao_e_amor varios_contos" },
+        "comedy_parody": { "y": "medieval_ou_contos_de_fadas" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "faef1e47", "title": "O Senhor dos Anéis: A Sociedade do Anel",
+      "primaryGenre": "fantasy", "secondaryGenres": ["adventure"], "subgenres": ["fantasy_epic"],
+      "top": { "region": "EUA", "classic": true },
+      "yes": "p.fantastical p.male p.hero p.multiple a.exists s.powerfulObject s.journey s.groupQuest s.goodVsEvil s.magic s.mythicalCreatures s.fantasyWorld s.war s.kingdom s.saveWorld d.sequel",
+      "unknown": "s.prophecy",
+      "sub": { "fantasy_epic": { "y": "elfos_ou_anoes grupo_de_aventureiros mago_mentor senhor_das_trevas exercito_das_trevas herdeiro_no_exilio traicao_no_reino" } },
+      "doubts": ["Região: o banco dizia Nova Zelândia (filmado lá; coprodução). Estúdio New Line, mudei pra EUA.", "Frodo é hobbit: 'humano' ficou NÃO e 'criatura fantástica' SIM."]
+    },
+    {
+      "id": "168cc5b5", "title": "A Viagem de Chihiro",
+      "primaryGenre": "fantasy", "secondaryGenres": ["adventure", "kids"], "subgenres": ["fantasy_portal"],
+      "top": { "classic": true },
+      "yes": "p.human p.female p.child p.young p.hero a.exists s.fantasyWorld s.magic s.mythicalCreatures s.returnHome s.rescue s.saveSomeone s.absentParents d.anime d.animation2d d.handDrawnLook",
+      "unknown": "",
+      "sub": { "fantasy_portal": { "y": "resgate rainha_ma", "u": "objeto_comum tempo_diferente" } },
+      "doubts": ["O portal é um túnel abandonado; 'objeto comum' ficou 'não sei'."]
+    },
+    {
+      "id": "ae3ea5e8", "title": "O Fabuloso Destino de Amélie Poulain",
+      "primaryGenre": "comedy", "secondaryGenres": ["romance"], "subgenres": ["comedy_romantic", "comedy_absurd"],
+      "top": { "classic": true },
+      "yes": "p.human p.female s.onEarth s.inCity s.coupleLeads",
+      "unknown": "s.loveAtFirstSight s.moralLesson",
+      "sub": {
+        "comedy_romantic": { "y": "se_conhecem_a_distancia" },
+        "comedy_absurd": { "y": "tom_melancolico" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "2c58c1bb", "title": "Monstros S.A.",
+      "primaryGenre": "comedy", "secondaryGenres": ["fantasy", "kids"], "subgenres": ["fantasy_portal"],
+      "top": { "classic": true },
+      "yes": "p.monster p.fantastical p.male p.multiple p.comedyDuo a.exists a.monster s.fantasyWorld s.childCreatureFriendship s.workplace s.conspiracy s.returnHome s.bigTwist d.animation3d d.sequel d.originalSongs",
+      "unknown": "d.famousSong",
+      "sub": { "fantasy_portal": { "y": "objeto_comum", "u": "invasao_do_nosso_mundo" } },
+      "doubts": []
+    },
+    {
+      "id": "c6872d77", "title": "Scooby-Doo",
+      "primaryGenre": "comedy", "secondaryGenres": ["mystery", "adventure", "kids"], "subgenres": ["mystery_detective", "mystery_supernatural"],
+      "top": { "format": "hybrid", "isAdaptation": true },
+      "yes": "p.human p.multiple a.exists s.onEarth s.investigation s.talkingAnimals s.supernaturalThreat s.centralMystery d.sequel",
+      "unknown": "classic s.exoticLocation",
+      "sub": {
+        "mystery_detective": { "y": "detetive_amador" },
+        "mystery_supernatural": { "y": "vila_isolada seita" }
+      },
+      "doubts": ["Formato: live-action com Scooby em CGI. Marquei 'misto (animação + live-action)'."]
+    },
+    {
+      "id": "d46f4ee6", "title": "A Era do Gelo",
+      "primaryGenre": "comedy", "secondaryGenres": ["adventure", "kids"], "subgenres": ["comedy_slapstick"],
+      "top": {},
+      "yes": "p.animal p.anthropomorphic p.male p.multiple a.exists s.onEarth s.inPast s.talkingAnimals s.journey s.groupQuest s.returnHome s.survival d.animation3d d.sequel",
+      "unknown": "classic",
+      "sub": { "comedy_slapstick": { "y": "animal_causando_confusao" } },
+      "doubts": ["Aventura não tem subgênero que sirva (não é tesouro nem expedição); usei Pastelão por causa do Scrat."]
+    },
+    {
+      "id": "797e91e8", "title": "Extermínio",
+      "primaryGenre": "horror", "secondaryGenres": ["scifi"], "subgenres": ["horror_zombie", "scifi_post_apocalyptic"],
+      "top": { "classic": true },
+      "yes": "p.human p.male s.onEarth s.inCity s.survival s.apocalypse s.zombies s.hunted d.sequel",
+      "unknown": "a.exists",
+      "sub": {
+        "horror_zombie": { "y": "zumbis_rapidos origem_cientifica militares", "u": "refugio_fechado" },
+        "scifi_post_apocalyptic": { "y": "pandemia", "u": "ultimo_sobrevivente" }
+      },
+      "doubts": ["São infectados, não mortos-vivos, mas o filme é sempre listado como de zumbis."]
+    },
+    {
+      "id": "28154940", "title": "8 Mile: Rua das Ilusões",
+      "primaryGenre": "drama", "secondaryGenres": ["musical"], "subgenres": ["drama_social"],
+      "top": { "region": "EUA" },
+      "yes": "p.human p.male p.musician s.onEarth s.inCity s.musicIndustry s.loserComeback s.socialInequality",
+      "unknown": "basedOnTrueEvents",
+      "sub": { "drama_social": { "y": "periferia_ou_favela desemprego_ou_burocracia" } },
+      "doubts": ["Gênero: o seu era Musical principal; troquei pra Drama + Musical e subgênero Drama social (era 'Biográfico'). Volte se preferir.", "Semi-autobiográfico do Eminem: 'fatos reais' ficou 'não sei'."]
+    },
+    {
+      "id": "c7a57aa4", "title": "O Pianista",
+      "primaryGenre": "drama", "secondaryGenres": ["war"], "subgenres": ["war_ww2", "drama_biographical"],
+      "top": { "basedOnTrueEvents": true, "basedOnBook": true, "isAdaptation": true, "classic": true },
+      "yes": "p.human p.male p.musician p.basedOnRealPerson s.onEarth s.inPast s.historicalEra s.inCity s.war s.ww2 s.holocaust s.historicalEvent s.survival s.discrimination s.personalTragedy",
+      "unknown": "a.exists",
+      "sub": {
+        "war_ww2": { "y": "ocupacao_e_resistencia" },
+        "drama_biographical": { "y": "musico_ou_cantor" }
+      },
+      "doubts": []
+    }
+  ]
+}

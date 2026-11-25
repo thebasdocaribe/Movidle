@@ -1,0 +1,208 @@
+{
+  "_doc": "Pré-curadoria lote 12 (2022–2026). Formato em scripts/apply_curation.mjs.",
+  "films": [
+    {
+      "id": "08657987", "title": "Batman",
+      "primaryGenre": "action", "secondaryGenres": ["mystery", "crime"], "subgenres": ["action_superhero", "mystery_detective"],
+      "top": {},
+      "yes": "p.human p.male p.superhero p.hero p.detective a.exists a.human a.humanKiller s.onEarth s.inCity s.investigation s.crimeOrg s.conspiracy s.serialKiller s.crime s.centralMystery",
+      "unknown": "classic d.sequel",
+      "sub": {
+        "action_superhero": { "y": "heroi_sem_superpoderes" },
+        "mystery_detective": { "y": "parceiro_fiel passado_traumatico", "u": "arqui_inimigo" }
+      },
+      "doubts": ["A continuação ainda não saiu: 'sequência' ficou 'não sei'."]
+    },
+    {
+      "id": "3cf46ba6", "title": "Trem-Bala",
+      "primaryGenre": "action", "secondaryGenres": ["comedy", "thriller"], "subgenres": ["action_martial_arts", "comedy_dark"],
+      "top": {},
+      "yes": "p.human p.male p.multiple a.exists a.human s.onEarth s.singleLocation s.crimeOrg s.exoticLocation s.bigTwist s.darkComedy",
+      "unknown": "classic",
+      "sub": {
+        "action_martial_arts": { "y": "matador_profissional armas_brancas luta_em_pais_estrangeiro" },
+        "comedy_dark": { "y": "protagonista_criminoso violencia_grafica" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "98240621", "title": "O Telefone Preto",
+      "primaryGenre": "horror", "secondaryGenres": ["thriller"], "subgenres": ["thriller_kidnapping", "horror_slasher", "horror_supernatural"],
+      "top": { "basedOnBook": true, "isAdaptation": true },
+      "yes": "p.human p.male p.child p.young p.hero a.exists a.human a.humanKiller s.onEarth s.inPast s.supernaturalThreat s.serialKiller d.sequel",
+      "unknown": "classic",
+      "sub": {
+        "thriller_kidnapping": { "y": "crianca_sequestrada cativeiro vitima_escapa_sozinha" },
+        "horror_slasher": { "y": "assassino_mascarado" },
+        "horror_supernatural": { "y": "crianca_como_alvo" }
+      },
+      "doubts": ["Baseado no conto de Joe Hill: marquei 'livro'."]
+    },
+    {
+      "id": "7ca38d3d", "title": "Top Gun: Maverick",
+      "primaryGenre": "action", "secondaryGenres": ["drama"], "subgenres": ["action_military"],
+      "top": {},
+      "yes": "p.human p.male p.soldier p.hero s.onEarth s.militaryGroup s.personalTragedy d.sequel d.famousSong",
+      "unknown": "classic a.exists",
+      "sub": { "action_military": { "y": "combate_aereo", "u": "equipe_de_desajustados" } },
+      "doubts": ["O inimigo é um país sem nome, sem vilão central. 'Antagonista' ficou 'não sei'."]
+    },
+    {
+      "id": "e250726e", "title": "Nada de Novo no Front",
+      "primaryGenre": "war", "secondaryGenres": ["drama"], "subgenres": ["war_ww1"],
+      "top": { "region": "Alemanha", "basedOnBook": true, "isAdaptation": true },
+      "yes": "p.human p.male p.soldier s.onEarth s.inPast s.historicalEra s.war s.ww1 s.historicalEvent s.militaryGroup s.personalTragedy s.survival d.isRemake",
+      "unknown": "classic p.teen",
+      "sub": { "war_ww1": { "y": "trincheiras lado_alemao", "u": "ataque_com_gas tregua" } },
+      "doubts": ["Região: o banco tinha 'DE'; corrigi pra Alemanha.", "Nova versão do filme de 1930: marquei 'é remake'."]
+    },
+    {
+      "id": "0a785432", "title": "Tudo em Todo o Lugar ao Mesmo Tempo",
+      "primaryGenre": "scifi", "secondaryGenres": ["comedy", "action"], "subgenres": ["comedy_absurd", "action_martial_arts"],
+      "top": { "independent": true },
+      "yes": "p.human p.female p.hero a.exists s.onEarth s.familyLeads s.familyConflict s.martialArts s.absurdComedy s.saveWorld",
+      "unknown": "classic a.human",
+      "sub": {
+        "comedy_absurd": { "y": "multiverso regras_bizarras" },
+        "action_martial_arts": { "y": "kung_fu_ou_shaolin" }
+      },
+      "doubts": ["O 'antagonista' (Jobu Tupaki) é a própria filha, de outra realidade."]
+    },
+    {
+      "id": "9726a3b4", "title": "Oppenheimer",
+      "primaryGenre": "drama", "secondaryGenres": [], "subgenres": ["drama_biographical", "drama_historical"],
+      "top": { "region": "EUA", "basedOnTrueEvents": true, "basedOnBook": true, "isAdaptation": true },
+      "yes": "p.human p.male p.basedOnRealPerson a.exists a.human s.onEarth s.inPast s.historicalEra s.historicalEvent s.historicalFigure s.ww2 s.war s.coldWar s.scienceExperiments s.psychologicalConflict",
+      "unknown": "classic",
+      "sub": {
+        "drama_biographical": { "y": "cientista_ou_inventor decadas_de_vida" },
+        "drama_historical": { "y": "1900_a_1960" }
+      },
+      "doubts": ["Região: o banco dizia Reino Unido. Filme da Universal, mudei pra EUA.", "Guerra como secundário? A 2ª Guerra é o pano de fundo, mas não há combate. Não marquei."]
+    },
+    {
+      "id": "66edab50", "title": "Barbie",
+      "primaryGenre": "comedy", "secondaryGenres": ["fantasy", "adventure"], "subgenres": ["comedy_satire", "fantasy_fairy_tale"],
+      "top": {},
+      "yes": "p.female p.hero s.onEarth s.discrimination s.journey s.satire s.fantasyWorld s.musicalNumbers",
+      "unknown": "p.human",
+      "sub": {
+        "comedy_satire": { "y": "empresas_e_consumo" },
+        "fantasy_fairy_tale": { "y": "mundo_real releitura_moderna" }
+      },
+      "doubts": ["Barbie é uma boneca: 'humana' ficou 'não sei'."]
+    },
+    {
+      "id": "2c61cec3", "title": "Wonka",
+      "primaryGenre": "musical", "secondaryGenres": ["fantasy", "comedy", "kids"], "subgenres": [],
+      "top": { "region": "EUA" },
+      "yes": "p.human p.male p.hero a.exists a.human s.onEarth s.charactersSing s.musicalNumbers s.crimeOrg s.magic d.originalSongs",
+      "unknown": "classic",
+      "sub": {},
+      "doubts": ["Região: o banco dizia Reino Unido (rodado lá). Filme da Warner, mudei pra EUA.", "Prelúdio de A Fantástica Fábrica de Chocolate. Nenhum subgênero encaixa."]
+    },
+    {
+      "id": "3adcaf7b", "title": "Pobres Criaturas",
+      "primaryGenre": "scifi", "secondaryGenres": ["comedy", "romance"], "subgenres": ["scifi_biopunk"],
+      "top": {},
+      "yes": "p.human p.female s.onEarth s.inPast s.historicalEra s.scienceExperiments s.journey d.controversial",
+      "unknown": "classic a.exists",
+      "sub": { "scifi_biopunk": { "y": "criado_em_laboratorio hibrido" } },
+      "doubts": ["Região: o banco diz Irlanda (coprodução). Filme da Searchlight; pode ser EUA ou Reino Unido. Não mexi."]
+    },
+    {
+      "id": "343a0246", "title": "Vidas Passadas",
+      "primaryGenre": "romance", "secondaryGenres": ["drama"], "subgenres": ["romance_tragic"],
+      "top": { "independent": true },
+      "yes": "p.human p.female s.onEarth s.inCity s.loveTriangle s.impossibleLove",
+      "unknown": "classic",
+      "sub": { "romance_tragic": { "y": "nao_ficam_juntos" } },
+      "doubts": []
+    },
+    {
+      "id": "2e73e8d0", "title": "Twisters",
+      "primaryGenre": "action", "secondaryGenres": ["thriller"], "subgenres": ["action_disaster"],
+      "top": {},
+      "yes": "p.human p.female p.hero s.onEarth s.survival s.scienceExperiments s.personalTragedy d.sequel",
+      "unknown": "classic",
+      "sub": { "action_disaster": { "y": "tornado_ou_furacao", "u": "cientista_ignorado" } },
+      "doubts": ["Continuação independente de Twister (1996)."]
+    },
+    {
+      "id": "11bcbcc9", "title": "Wicked",
+      "primaryGenre": "musical", "secondaryGenres": ["fantasy"], "subgenres": ["fantasy_fairy_tale"],
+      "top": { "isAdaptation": true },
+      "yes": "p.human p.female p.multiple p.powers a.exists s.fantasyWorld s.discrimination s.magic s.charactersSing s.musicalNumbers s.talkingAnimals s.charactersHavePowers d.basedOnPlay d.famousSong d.sequel",
+      "unknown": "classic a.human",
+      "sub": { "fantasy_fairy_tale": { "y": "ponto_de_vista_do_vilao releitura_moderna" } },
+      "doubts": ["Baseado no musical da Broadway (que vem do livro de Gregory Maguire)."]
+    },
+    {
+      "id": "c0efc365", "title": "Guerra Civil",
+      "primaryGenre": "war", "secondaryGenres": ["action", "thriller"], "subgenres": ["war_modern"],
+      "top": { "region": "EUA", "independent": true },
+      "yes": "p.human p.female p.multiple s.onEarth s.future s.journey s.war s.dystopia s.survival",
+      "unknown": "classic a.exists",
+      "sub": { "war_modern": { "y": "jornalista" } },
+      "doubts": ["Região: o banco dizia Finlândia (?!). Filme da A24, mudei pra EUA."]
+    },
+    {
+      "id": "1cd2b7b6", "title": "Robô Selvagem",
+      "primaryGenre": "scifi", "secondaryGenres": ["adventure", "kids"], "subgenres": ["scifi_ai_robots"],
+      "top": {},
+      "yes": "p.female a.exists s.onEarth s.future s.robots s.ai s.talkingAnimals s.environment s.survival s.familyIssues d.animation3d",
+      "unknown": "d.handDrawnLook",
+      "sub": { "scifi_ai_robots": { "y": "robo_domestico", "u": "quer_ser_humana" } },
+      "doubts": ["Protagonista é uma robô (Roz). A pergunta 'Sou um robô?' usa o campo espécie; confira no admin."]
+    },
+    {
+      "id": "eef7479f", "title": "Marty Supreme",
+      "primaryGenre": "drama", "secondaryGenres": ["comedy"], "subgenres": ["drama_sports"],
+      "top": { "independent": true },
+      "yes": "p.human p.male s.onEarth s.inPast s.journey s.chase",
+      "unknown": "classic p.hero a.exists",
+      "sub": { "drama_sports": { "u": "perde_a_final" } },
+      "doubts": ["Filme recente que conheço pouco; usei a sinopse do TMDB (tênis de mesa nos anos 50). Muitos 'não sei'; revise com atenção."]
+    },
+    {
+      "id": "ab45829b", "title": "Hamnet",
+      "primaryGenre": "drama", "secondaryGenres": ["romance"], "subgenres": ["drama_family", "romance_period"],
+      "top": {},
+      "yes": "p.human p.female s.onEarth s.inPast s.historicalEra s.personalTragedy s.historicalFigure s.familyLeads",
+      "unknown": "classic basedOnTrueEvents",
+      "sub": {
+        "drama_family": { "y": "morte_na_familia" },
+        "romance_period": { "y": "antes_de_1800" }
+      },
+      "doubts": ["Filme recente: usei a sinopse do TMDB. Ficção histórica sobre a família de Shakespeare."]
+    },
+    {
+      "id": "08a7579a", "title": "Guerreiras do K-Pop",
+      "primaryGenre": "musical", "secondaryGenres": ["fantasy", "action", "kids"], "subgenres": ["action_superhero"],
+      "top": {},
+      "yes": "p.human p.female p.multiple p.powers p.hero p.musician a.exists a.monster s.onEarth s.inCity s.supernaturalThreat s.saveWorld s.charactersSing s.musicIndustry s.band s.charactersHavePowers d.animation3d d.famousSong d.originalSongs d.animatedMusical",
+      "unknown": "classic",
+      "no": "d.theatricalRelease",
+      "sub": { "action_superhero": { "y": "equipe_de_herois heroi_divino_ou_magico" } },
+      "doubts": ["Lançado direto na Netflix: 'lançado nos cinemas' marquei NÃO (teve só sessões especiais de sing-along depois)."]
+    },
+    {
+      "id": "97068a6f", "title": "Pecadores",
+      "primaryGenre": "horror", "secondaryGenres": ["action", "thriller"], "subgenres": ["horror_creature"],
+      "top": {},
+      "yes": "p.human p.male p.multiple a.exists a.monster s.onEarth s.inPast s.historicalEra s.supernaturalThreat s.discrimination d.postCredits",
+      "unknown": "classic s.singleLocation s.musicIndustry",
+      "sub": { "horror_creature": { "y": "monstro_classico" } },
+      "doubts": ["Michael B. Jordan faz os dois gêmeos protagonistas.", "Musical como secundário? O blues é central na trama. Não marquei."]
+    },
+    {
+      "id": "1d3ec750", "title": "Tudo Pode Ser Visto",
+      "primaryGenre": "drama", "secondaryGenres": ["documentary", "crime"], "subgenres": ["drama_biographical"],
+      "top": { "independent": true },
+      "yes": "p.human p.female p.basedOnRealPerson s.onEarth d.realPeople d.biographyDoc",
+      "unknown": "classic basedOnTrueEvents d.interviews d.investigativeDoc d.archiveFootage d.theatricalRelease",
+      "sub": { "drama_biographical": { "y": "criminoso_ou_golpista empresario" } },
+      "doubts": ["Documentário de 2026 sobre Elizabeth Holmes (Theranos), que eu não conheço; tudo veio da sinopse do TMDB. Documentário é só secundário no modelo, então o principal ficou Drama. Revise com atenção."]
+    }
+  ]
+}

@@ -142,7 +142,9 @@ function buildPatch(f, fact, errors) {
   const dup = yes.filter((x) => unk.includes(x) || no.includes(x))
   if (dup.length) errors.push(`campo em duas listas: ${dup.join(', ')}`)
   if (patch.format === 'animation' && patch.production.animation3d == null && !unk.includes('d.animation3d')) {
-    errors.push('animação: diga d.animation2d / d.animation3d / d.stopMotion')
+    const p = patch.production
+    if (p.animation2d || p.stopMotion) p.animation3d = false
+    else errors.push('animação: diga d.animation2d / d.animation3d / d.stopMotion')
   }
 
   const genres = new Set([patch.primaryGenre, ...patch.secondaryGenres])

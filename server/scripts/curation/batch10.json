@@ -1,0 +1,218 @@
+{
+  "_doc": "Pré-curadoria lote 10 (2012–2016). Formato em scripts/apply_curation.mjs.",
+  "films": [
+    {
+      "id": "d35955b6", "title": "Os Miseráveis",
+      "primaryGenre": "musical", "secondaryGenres": ["drama", "romance"], "subgenres": ["drama_historical"],
+      "top": { "basedOnBook": true, "isAdaptation": true },
+      "yes": "p.human p.male p.multiple p.hero a.exists a.human s.onEarth s.inPast s.historicalEra s.inCity s.revolution s.charactersSing s.musicalNumbers s.prison s.socialInequality s.personalTragedy s.hunted d.basedOnPlay d.famousSong",
+      "unknown": "classic",
+      "sub": { "drama_historical": { "y": "seculo_xix revolucao romance_classico" } },
+      "doubts": ["Adaptação do musical da Broadway, que vem do romance de Victor Hugo. Marquei livro e peça."]
+    },
+    {
+      "id": "ae582b3b", "title": "As Vantagens de Ser Invisível",
+      "primaryGenre": "drama", "secondaryGenres": ["romance"], "subgenres": ["drama_coming_of_age", "drama_psychological"],
+      "top": { "basedOnBook": true, "isAdaptation": true },
+      "yes": "p.human p.male p.teen p.young s.onEarth s.psychologicalConflict s.personalTragedy",
+      "unknown": "classic",
+      "sub": {
+        "drama_coming_of_age": { "y": "grupo_de_amigos mentor_marcante morte_proxima" },
+        "drama_psychological": { "y": "doenca_mental clinica_psiquiatrica isolamento" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "17ef37b2", "title": "Django Livre",
+      "primaryGenre": "western", "secondaryGenres": ["drama", "action"], "subgenres": ["western_revisionist", "western_spaghetti"],
+      "top": {},
+      "yes": "p.human p.male p.hero p.gunslinger p.bountyHunter a.exists a.human s.onEarth s.inPast s.historicalEra s.discrimination s.rescue s.saveSomeone s.revenge s.gunDuel s.journey",
+      "unknown": "classic s.oldWest",
+      "sub": {
+        "western_revisionist": { "y": "protagonista_negro" },
+        "western_spaghetti": { "y": "mentor_e_aprendiz" }
+      },
+      "doubts": ["Boa parte se passa no Sul escravista, não no Oeste. 'Velho Oeste' ficou 'não sei'.", "Spaghetti western por homenagem ao Django de 1966."]
+    },
+    {
+      "id": "3c301309", "title": "Os Suspeitos",
+      "primaryGenre": "thriller", "secondaryGenres": ["crime", "mystery", "drama"], "subgenres": ["thriller_kidnapping", "mystery_missing"],
+      "top": {},
+      "yes": "p.human p.male p.multiple a.exists a.human s.onEarth s.investigation s.crime s.bigTwist s.centralMystery s.identityMystery s.familyIssues",
+      "unknown": "classic a.humanKiller p.lawEnforcement",
+      "sub": {
+        "thriller_kidnapping": { "y": "crianca_sequestrada pai_ou_mae_resgata cativeiro" },
+        "mystery_missing": { "y": "crianca_desaparecida familia_investiga", "u": "cidade_com_segredos" }
+      },
+      "doubts": ["Dois protagonistas: o pai (Keller) e o detetive Loki."]
+    },
+    {
+      "id": "e6c701b0", "title": "Ela",
+      "primaryGenre": "romance", "secondaryGenres": ["scifi", "drama"], "subgenres": ["romance_fantasy", "scifi_ai_robots"],
+      "top": {},
+      "yes": "p.human p.male s.onEarth s.ai s.future s.inCity s.coupleLeads s.coupleSeparation s.impossibleLove",
+      "unknown": "classic",
+      "sub": {
+        "romance_fantasy": { "y": "inteligencia_artificial" },
+        "scifi_ai_robots": { "y": "ia_sem_corpo romance_com_maquina" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "fdad050c", "title": "Frozen",
+      "primaryGenre": "fantasy", "secondaryGenres": ["musical", "adventure", "kids"], "subgenres": ["fantasy_fairy_tale"],
+      "top": {},
+      "yes": "p.human p.female p.multiple p.hero p.powers a.exists a.human s.onEarth s.magic s.kingdom s.charactersSing s.musicalNumbers s.familyConflict s.bigTwist s.journey s.charactersHavePowers d.animation3d d.famousSong d.animatedMusical d.sequel d.originalSongs",
+      "unknown": "classic",
+      "sub": { "fantasy_fairy_tale": { "y": "princesa maldicao_e_amor releitura_moderna" } },
+      "doubts": []
+    },
+    {
+      "id": "1347356e", "title": "Whiplash",
+      "primaryGenre": "drama", "secondaryGenres": ["musical"], "subgenres": ["drama_psychological"],
+      "top": {},
+      "yes": "p.human p.male p.musician a.exists a.human s.onEarth s.inCity s.psychologicalConflict s.band",
+      "unknown": "classic",
+      "sub": { "drama_psychological": { "y": "perfeicao_artistica" } },
+      "doubts": []
+    },
+    {
+      "id": "2699e602", "title": "Interestelar",
+      "primaryGenre": "scifi", "secondaryGenres": ["adventure", "drama"], "subgenres": ["scifi_time_travel", "scifi_post_apocalyptic"],
+      "top": { "region": "EUA" },
+      "yes": "p.human p.male p.hero s.inSpace s.spaceTravel s.future s.saveWorld s.familyIssues s.environment s.survival s.journey s.ai s.robots",
+      "unknown": "classic a.exists",
+      "sub": {
+        "scifi_time_travel": { "y": "comunicacao_entre_epocas paradoxo sem_maquina" },
+        "scifi_post_apocalyptic": { "y": "desastre_climatico pais_protegendo" }
+      },
+      "doubts": ["Região: o banco dizia Reino Unido. Filme da Paramount/Warner, mudei pra EUA.", "A 'viagem no tempo' é a dilatação temporal + o tesserato: 'sem máquina' SIM."]
+    },
+    {
+      "id": "5b4c57aa", "title": "O Abutre",
+      "primaryGenre": "thriller", "secondaryGenres": ["crime", "drama"], "subgenres": ["thriller_psychological"],
+      "top": {},
+      "yes": "p.human p.male p.villain s.onEarth s.inCity s.crime s.satire",
+      "unknown": "classic a.exists",
+      "sub": { "thriller_psychological": { "y": "protagonista_vilao", "u": "obsessao" } },
+      "doubts": []
+    },
+    {
+      "id": "0978aec6", "title": "John Wick",
+      "primaryGenre": "action", "secondaryGenres": ["thriller", "crime"], "subgenres": ["action_revenge", "action_martial_arts"],
+      "top": {},
+      "yes": "p.human p.male a.exists a.human s.onEarth s.inCity s.revenge s.crimeOrg d.sequel",
+      "unknown": "classic",
+      "sub": {
+        "action_revenge": { "y": "ex_profissional_letal" },
+        "action_martial_arts": { "y": "gun_fu matador_profissional" }
+      },
+      "doubts": ["A vingança é pelo cachorro (presente da esposa falecida): 'família assassinada' ficou NÃO."]
+    },
+    {
+      "id": "4e9d3d9f", "title": "A Culpa é das Estrelas",
+      "primaryGenre": "romance", "secondaryGenres": ["drama"], "subgenres": ["romance_tragic", "romance_teen"],
+      "top": {},
+      "yes": "p.human p.female p.teen p.young s.onEarth s.coupleLeads s.personalTragedy s.journey",
+      "unknown": "",
+      "sub": {
+        "romance_tragic": { "y": "doenca_terminal um_dos_dois_morre" },
+        "romance_teen": { "y": "doenca_grave primeiro_amor" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "3fe6142a", "title": "Mad Max: Estrada da Fúria",
+      "primaryGenre": "action", "secondaryGenres": ["scifi", "adventure"], "subgenres": ["scifi_post_apocalyptic", "action_chase"],
+      "top": {},
+      "yes": "p.human p.multiple p.hero a.exists a.human s.onEarth s.future s.chase s.journey s.apocalypse s.survival s.rescue s.dystopia s.saveSomeone d.sequel",
+      "unknown": "classic",
+      "sub": {
+        "scifi_post_apocalyptic": { "u": "guerra_nuclear causa_misteriosa" },
+        "action_chase": { "y": "deserto perseguidor_implacavel escoltando_alguem" }
+      },
+      "doubts": ["Região: o banco diz Austrália (diretor e produção australianos, Warner). Não mexi."]
+    },
+    {
+      "id": "29202703", "title": "Cinquenta Tons de Cinza",
+      "primaryGenre": "romance", "secondaryGenres": ["drama", "thriller"], "subgenres": ["thriller_erotic"],
+      "top": {},
+      "yes": "p.human p.female s.onEarth s.inCity s.coupleLeads s.classDifferenceRomance d.controversial d.sequel",
+      "unknown": "classic",
+      "sub": { "thriller_erotic": { "u": "amante_obsessivo" } },
+      "doubts": ["Os nichos de 'Suspense erótico' (crime, golpe) quase não encaixam; não há subgênero de romance erótico."]
+    },
+    {
+      "id": "fb5b212a", "title": "Os Oito Odiados",
+      "primaryGenre": "western", "secondaryGenres": ["mystery", "thriller"], "subgenres": ["mystery_whodunit", "western_revisionist"],
+      "top": {},
+      "yes": "p.human p.male p.multiple p.bountyHunter a.exists a.human s.onEarth s.inPast s.historicalEra s.oldWest s.singleLocation s.trustIssues s.bigTwist s.gunDuel d.originalSongs",
+      "unknown": "classic",
+      "sub": {
+        "mystery_whodunit": { "y": "suspeitos_isolados mais_de_uma_morte", "u": "todos_tem_motivo" },
+        "western_revisionist": { "y": "protagonista_negro" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "4b35ad6b", "title": "La La Land",
+      "primaryGenre": "musical", "secondaryGenres": ["romance", "drama"], "subgenres": ["musical_backstage", "romance_tragic"],
+      "top": {},
+      "yes": "p.human p.multiple p.musician s.onEarth s.inCity s.coupleLeads s.coupleSeparation s.charactersSing s.musicalNumbers s.musicIndustry d.famousSong d.originalSongs",
+      "unknown": "classic",
+      "sub": {
+        "musical_backstage": { "y": "cinema" },
+        "romance_tragic": { "y": "nao_ficam_juntos carreira_ou_amor" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "e5f63673", "title": "Sing: Quem Canta Seus Males Espanta",
+      "primaryGenre": "musical", "secondaryGenres": ["comedy", "kids"], "subgenres": ["musical_jukebox"],
+      "top": {},
+      "yes": "p.animal p.anthropomorphic p.multiple s.onEarth s.inCity s.talkingAnimals s.charactersSing s.loserComeback s.musicIndustry d.animation3d d.sequel",
+      "unknown": "classic d.famousSong",
+      "sub": { "musical_jukebox": { "y": "competicao_de_canto quer_ser_estrela" } },
+      "doubts": []
+    },
+    {
+      "id": "112ed5e6", "title": "Zootopia",
+      "primaryGenre": "comedy", "secondaryGenres": ["mystery", "adventure", "kids"], "subgenres": ["mystery_detective"],
+      "top": {},
+      "yes": "p.animal p.anthropomorphic p.female p.hero p.lawEnforcement p.comedyDuo a.exists s.onEarth s.inCity s.discrimination s.conspiracy s.investigation s.bigTwist s.talkingAnimals s.moralLesson d.animation3d d.sequel",
+      "unknown": "classic",
+      "sub": { "mystery_detective": { "y": "parceiro_fiel" } },
+      "doubts": []
+    },
+    {
+      "id": "b689a204", "title": "A Bruxa",
+      "primaryGenre": "horror", "secondaryGenres": ["mystery"], "subgenres": ["horror_folk"],
+      "top": { "region": "EUA" },
+      "yes": "p.human p.female p.teen p.young a.exists s.onEarth s.inPast s.historicalEra s.supernaturalThreat s.familyLeads s.familyConflict s.trustIssues s.magic",
+      "unknown": "",
+      "sub": { "horror_folk": { "y": "bruxaria floresta_ameacadora familia_no_campo" } },
+      "doubts": ["Região: o banco diz Brasil (coprodução da RT Features). Produção da A24, americano-canadense; eu poria EUA ou Canadá.", "Seus subgêneros eram Folk horror + Suspense psicológico; deixei só Folk horror."]
+    },
+    {
+      "id": "38eda1bf", "title": "Até o Último Homem",
+      "primaryGenre": "war", "secondaryGenres": ["drama"], "subgenres": ["war_ww2"],
+      "top": { "basedOnTrueEvents": true },
+      "yes": "p.human p.male p.soldier p.hero p.basedOnRealPerson s.onEarth s.inPast s.historicalEra s.war s.ww2 s.realBattle s.historicalEvent s.discrimination s.saveSomeone s.rescue s.militaryGroup",
+      "unknown": "classic a.exists",
+      "sub": { "war_ww2": { "y": "pacifico" } },
+      "doubts": ["Região: o banco diz Austrália (filmado lá, diretor Mel Gibson). Não mexi."]
+    },
+    {
+      "id": "cf54588a", "title": "Deadpool",
+      "primaryGenre": "action", "secondaryGenres": ["comedy"], "subgenres": ["action_superhero", "comedy_parody"],
+      "top": {},
+      "yes": "p.human p.male p.superhero p.powers a.exists a.human s.onEarth s.revenge s.charactersHavePowers s.rescue d.sequel d.postCredits",
+      "unknown": "classic",
+      "sub": {
+        "action_superhero": { "y": "anti_heroi filme_de_origem poderes_por_acidente_ou_mutacao universo_compartilhado" },
+        "comedy_parody": { "y": "quarta_parede" }
+      },
+      "doubts": []
+    }
+  ]
+}

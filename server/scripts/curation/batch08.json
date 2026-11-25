@@ -1,0 +1,216 @@
+{
+  "_doc": "Pré-curadoria lote 08 (2006–2008). Formato em scripts/apply_curation.mjs.",
+  "films": [
+    {
+      "id": "6bba4094", "title": "Apocalypto",
+      "primaryGenre": "action", "secondaryGenres": ["adventure"], "subgenres": ["action_survival", "action_chase"],
+      "top": {},
+      "yes": "p.human p.male p.hero a.exists a.human a.humanKiller s.onEarth s.inPast s.historicalEra s.hunted s.survival s.returnHome s.prison s.chase s.indigenousConflict",
+      "unknown": "",
+      "sub": {
+        "action_survival": { "y": "selva_ou_floresta cacado_por_pessoas" },
+        "action_chase": { "y": "perseguicao_a_pe perseguidor_implacavel" }
+      },
+      "doubts": ["Os espanhóis só chegam na última cena: 'colonizadores x indígenas' é SIM, mas por pouco."]
+    },
+    {
+      "id": "ed54d4ac", "title": "Carros",
+      "primaryGenre": "comedy", "secondaryGenres": ["drama", "kids"], "subgenres": ["drama_sports"],
+      "top": {},
+      "yes": "p.male s.onEarth s.moralLesson d.animation3d d.famousSong d.sequel",
+      "unknown": "classic p.fantastical",
+      "sub": { "drama_sports": { "y": "automobilismo perde_a_final" } },
+      "doubts": ["O protagonista é um carro falante: nem humano nem animal. 'Criatura fantástica' ficou 'não sei'.", "McQueen abre mão de vencer pra ajudar o King. Marquei 'perde a final'."]
+    },
+    {
+      "id": "c90b1807", "title": "A Casa Monstro",
+      "primaryGenre": "horror", "secondaryGenres": ["comedy", "kids"], "subgenres": ["horror_haunted", "horror_comedy"],
+      "top": {},
+      "yes": "p.human p.male p.child p.young p.multiple a.exists s.onEarth s.supernaturalThreat d.animation3d",
+      "unknown": "",
+      "sub": {
+        "horror_haunted": { "y": "casa_viva crime_antigo" },
+        "horror_comedy": { "y": "data_comemorativa" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "ac358cf2", "title": "Uma Noite no Museu",
+      "primaryGenre": "comedy", "secondaryGenres": ["fantasy", "kids"], "subgenres": ["fantasy_urban"],
+      "top": {},
+      "yes": "p.human p.male a.exists a.human s.onEarth s.inCity s.magic s.historicalFigure s.workplace s.familyIssues s.powerfulObject d.sequel",
+      "unknown": "classic",
+      "sub": { "fantasy_urban": { "y": "mundo_magico_escondido", "u": "brinquedo_ganha_vida" } },
+      "doubts": ["As peças do museu ganham vida à noite. 'Um brinquedo ou boneco ganha vida' ficou 'não sei'."]
+    },
+    {
+      "id": "c66116e0", "title": "Paprika",
+      "primaryGenre": "scifi", "secondaryGenres": ["mystery", "thriller"], "subgenres": ["mystery_puzzle"],
+      "top": {},
+      "yes": "p.human p.female a.exists s.onEarth s.scienceExperiments s.virtualReality s.investigation s.inCity d.anime d.animation2d d.handDrawnLook",
+      "unknown": "classic",
+      "sub": { "mystery_puzzle": { "y": "realidade_ou_imaginacao" } },
+      "doubts": []
+    },
+    {
+      "id": "271f0a7e", "title": "Adrenalina",
+      "primaryGenre": "action", "secondaryGenres": ["thriller", "crime"], "subgenres": ["action_chase", "action_revenge"],
+      "top": {},
+      "yes": "p.human p.male a.exists a.human s.onEarth s.inCity s.oneDay s.revenge s.chase s.crimeOrg d.sequel",
+      "unknown": "classic p.villain",
+      "sub": {
+        "action_chase": { "y": "contra_o_relogio" },
+        "action_revenge": { "y": "deixado_para_morrer ex_profissional_letal" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "755d2780", "title": "O Grande Truque",
+      "primaryGenre": "mystery", "secondaryGenres": ["drama", "thriller", "scifi"], "subgenres": ["mystery_puzzle", "scifi_biopunk"],
+      "top": { "region": "EUA", "basedOnBook": true, "isAdaptation": true },
+      "yes": "p.human p.male p.multiple a.exists a.human s.onEarth s.inPast s.historicalEra s.inCity s.historicalFigure s.revenge s.bigTwist s.scienceExperiments",
+      "unknown": "classic",
+      "sub": {
+        "mystery_puzzle": { "y": "pistas_escondidas fora_de_ordem", "u": "narrador_nao_confiavel" },
+        "scifi_biopunk": { "y": "clones" }
+      },
+      "doubts": ["Região: o banco dizia Reino Unido. Filme da Warner/Touchstone, mudei pra EUA.", "Ficção científica só entra pela máquina de Tesla (clones)."]
+    },
+    {
+      "id": "8ccdefc5", "title": "High School Musical",
+      "primaryGenre": "musical", "secondaryGenres": ["romance", "comedy", "kids"], "subgenres": ["musical_dance", "romance_teen"],
+      "top": {},
+      "yes": "p.human p.teen p.young p.multiple s.onEarth s.charactersSing s.musicalNumbers s.coupleLeads s.teenComedy d.famousSong d.sequel d.originalSongs",
+      "unknown": "classic",
+      "no": "d.theatricalRelease",
+      "sub": {
+        "musical_dance": { "y": "audicao" },
+        "romance_teen": { "y": "escola popular_e_excluido", "u": "primeiro_amor" }
+      },
+      "doubts": ["É filme de TV (Disney Channel): 'lançado nos cinemas' é NÃO."]
+    },
+    {
+      "id": "54811558", "title": "007: Cassino Royale",
+      "primaryGenre": "action", "secondaryGenres": ["thriller"], "subgenres": ["action_spy"],
+      "top": {},
+      "yes": "p.human p.male p.spy p.hero a.exists a.human s.onEarth s.trustIssues s.exoticLocation",
+      "unknown": "",
+      "sub": { "action_spy": { "y": "romance_com_o_lado_inimigo novato_recrutado", "u": "traidor_na_agencia espionagem_realista gadgets" } },
+      "doubts": ["Tirei 'Suspense psicológico' (forçado). Ficou só Espionagem.", "O pôquer seria nicho de 'Golpe/trapaça', mas Crime não está nos gêneros."]
+    },
+    {
+      "id": "c316c737", "title": "Onde os Fracos Não Têm Vez",
+      "primaryGenre": "thriller", "secondaryGenres": ["crime", "western"], "subgenres": ["western_contemporary"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.multiple a.exists a.human a.humanKiller s.onEarth s.hunted s.chase s.crime",
+      "unknown": "",
+      "sub": { "western_contemporary": { "y": "mala_de_dinheiro xerife_veterano fronteira_com_o_mexico" } },
+      "doubts": []
+    },
+    {
+      "id": "601ef078", "title": "300",
+      "primaryGenre": "action", "secondaryGenres": ["war"], "subgenres": ["war_ancient", "action_military"],
+      "top": {},
+      "yes": "p.human p.male p.soldier p.hero p.basedOnRealPerson a.exists a.human s.onEarth s.inPast s.historicalEra s.antiquity s.realBattle s.war s.militaryGroup s.historicalFigure s.kingdom",
+      "unknown": "",
+      "sub": {
+        "war_ancient": { "y": "grecia_ou_esparta grande_batalha rei_ou_imperador" },
+        "action_military": { "y": "um_contra_um_exercito equipe_morre" }
+      },
+      "doubts": []
+    },
+    {
+      "id": "31ac8055", "title": "Zodíaco",
+      "primaryGenre": "thriller", "secondaryGenres": ["crime", "mystery"], "subgenres": ["thriller_serial_killer", "mystery_detective"],
+      "top": { "basedOnTrueEvents": true, "basedOnBook": true, "isAdaptation": true },
+      "yes": "p.human p.male p.multiple p.basedOnRealPerson a.exists a.human a.humanKiller s.onEarth s.inPast s.inCity s.investigation s.crime s.serialKiller s.identityMystery s.centralMystery",
+      "unknown": "classic",
+      "sub": {
+        "thriller_serial_killer": { "y": "provoca_a_policia", "u": "pistas_religiosas" },
+        "mystery_detective": { "y": "detetive_amador" }
+      },
+      "doubts": ["O assassino nunca é identificado. As cifras não são religiosas: 'pistas religiosas' ficou 'não sei'."]
+    },
+    {
+      "id": "3ece2beb", "title": "Ratatouille",
+      "primaryGenre": "comedy", "secondaryGenres": ["kids"], "subgenres": [],
+      "top": {},
+      "yes": "p.animal p.anthropomorphic p.male p.hero a.exists a.human s.onEarth s.inCity s.workplace s.discrimination s.talkingAnimals s.animalCompanion d.animation3d",
+      "unknown": "classic s.loserComeback",
+      "sub": {},
+      "doubts": ["Nenhum subgênero encaixa.", "Os ratos falam entre si; humanos não os entendem. 'Animais que falam' marquei SIM."]
+    },
+    {
+      "id": "2e3f2987", "title": "Transformers",
+      "primaryGenre": "action", "secondaryGenres": ["scifi"], "subgenres": ["scifi_alien_invasion", "scifi_ai_robots"],
+      "top": {},
+      "yes": "p.human p.male p.teen p.young a.exists s.onEarth s.robots s.aliens s.saveWorld s.powerfulObject s.war d.sequel",
+      "unknown": "classic isAdaptation",
+      "sub": {
+        "scifi_alien_invasion": { "y": "militares governo_em_cena", "u": "disfarcados_de_humanos" },
+        "scifi_ai_robots": { "y": "robos_gigantes" }
+      },
+      "doubts": ["Baseado na linha de brinquedos/desenho: 'adaptação' ficou 'não sei'.", "Os robôs se disfarçam de carros, não de humanos."]
+    },
+    {
+      "id": "696ec333", "title": "Chumbo Grosso",
+      "primaryGenre": "comedy", "secondaryGenres": ["action", "crime"], "subgenres": ["action_police", "comedy_parody"],
+      "top": { "region": "Reino Unido" },
+      "yes": "p.human p.male p.lawEnforcement p.hero a.exists a.human a.humanKiller s.onEarth s.investigation s.conspiracy s.bigTwist s.crimeOrg",
+      "unknown": "classic",
+      "sub": {
+        "action_police": { "y": "dupla_de_parceiros" },
+        "comedy_parody": { "y": "acao_ou_policial" }
+      },
+      "doubts": ["Região: o banco dizia França (coprodução StudioCanal). Filme britânico (Working Title), mudei pra Reino Unido."]
+    },
+    {
+      "id": "10223545", "title": "Superbad: É Hoje",
+      "primaryGenre": "comedy", "secondaryGenres": [], "subgenres": ["comedy_teen"],
+      "top": {},
+      "yes": "p.human p.male p.teen p.young p.multiple p.comedyDuo s.onEarth s.oneDay s.teenComedy",
+      "unknown": "classic",
+      "sub": { "comedy_teen": { "y": "festa_como_climax fim_do_ano_letivo", "u": "perder_a_virgindade" } },
+      "doubts": []
+    },
+    {
+      "id": "775465c5", "title": "Batman: O Cavaleiro das Trevas",
+      "primaryGenre": "action", "secondaryGenres": ["thriller", "crime"], "subgenres": ["action_superhero"],
+      "top": { "region": "EUA", "classic": true },
+      "yes": "p.human p.male p.superhero p.hero a.exists a.human a.humanKiller s.onEarth s.inCity s.crimeOrg s.hostages s.trustIssues d.sequel",
+      "unknown": "",
+      "sub": { "action_superhero": { "y": "heroi_sem_superpoderes", "u": "governo_contra_os_herois" } },
+      "doubts": ["Região: o banco dizia Reino Unido (rodado em parte lá). Filme da Warner, mudei pra EUA."]
+    },
+    {
+      "id": "f1a3f153", "title": "Crepúsculo",
+      "primaryGenre": "romance", "secondaryGenres": ["fantasy"], "subgenres": ["romance_fantasy", "romance_teen"],
+      "top": { "region": "EUA" },
+      "yes": "p.human p.female p.teen p.young a.exists s.onEarth s.forbiddenLove s.supernaturalThreat s.coupleLeads s.hunted d.sequel",
+      "unknown": "classic a.human",
+      "sub": {
+        "romance_fantasy": { "y": "vampiro_ou_lobisomem imortal" },
+        "romance_teen": { "y": "escola primeiro_amor mudanca_de_cidade" }
+      },
+      "doubts": ["Região: o banco dizia Reino Unido. Filme da Summit, rodado nos EUA; mudei pra EUA."]
+    },
+    {
+      "id": "c9077a6b", "title": "O Menino do Pijama Listrado",
+      "primaryGenre": "drama", "secondaryGenres": ["war"], "subgenres": ["war_ww2"],
+      "top": {},
+      "yes": "p.human p.male p.child p.young s.onEarth s.inPast s.historicalEra s.holocaust s.war s.ww2 s.historicalEvent s.discrimination s.personalTragedy",
+      "unknown": "classic a.exists",
+      "sub": { "war_ww2": { "y": "lado_alemao" } },
+      "doubts": []
+    },
+    {
+      "id": "1b460794", "title": "Kung Fu Panda",
+      "primaryGenre": "action", "secondaryGenres": ["comedy", "kids"], "subgenres": ["action_martial_arts"],
+      "top": {},
+      "yes": "p.animal p.anthropomorphic p.male p.hero p.specialDestiny a.exists s.onEarth s.inPast s.prophecy s.martialArts s.loserComeback s.talkingAnimals d.animation3d d.sequel",
+      "unknown": "classic",
+      "sub": { "action_martial_arts": { "y": "mestre_e_discipulo kung_fu_ou_shaolin saltos_impossiveis_wuxia" } },
+      "doubts": []
+    }
+  ]
+}
