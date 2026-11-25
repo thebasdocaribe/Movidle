@@ -3,6 +3,7 @@
  * pra apoiar a pré-curadoria. Não grava nada no banco.
  *
  *   node scripts/curation_facts.mjs "Toy Story:1995" "Matrix:1999" ...
+ *   node scripts/curation_facts.mjs --pool   # todo o pool que ainda não está em facts.json
  *   → server/data/curation/facts.json (acumula; chave = id do filme)
  */
 import fs from 'node:fs'
@@ -81,17 +82,25 @@ SELECT ?nominated ?awarded ?bpNom ?bpWin WHERE {
   }
 }
 
-const specs = process.argv.slice(2).map((s) => {
+const POOL = process.argv.includes('--pool')
+const specs = process.argv.slice(2).filter((a) => !a.startsWith('--')).map((s) => {
   const [title, year] = s.split(':')
   return { title, year: year ? Number(year) : null }
 })
-if (!specs.length) {
-  console.error('uso: node scripts/curation_facts.mjs "Título:ano" ...')
+if (!specs.length && !POOL) {
+  console.error('uso: node scripts/curation_facts.mjs "Título:ano" ... | --pool')
   process.exit(1)
 }
 
+fs.mkdirSync(OUT_DIR, { recursive: true })
 const facts = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {}
+if (POOL) {
+  const { rows } = await query(`SELECT title, year FROM movies WHERE whoami_pool = true ORDER BY year`)
+  for (const r of rows) specs.push({ title: r.title, year: r.year })
+}
+const known = new Set(Object.values(facts).map((f) => `${f.title}|${f.year}`))
 for (const s of specs) {
+  if (POOL && known.has(`${s.title}|${s.year}`)) continue
   const { rows } = await query(
     `SELECT id::text AS id, title, title_pt, year, source_url, attribution, cast_json
      FROM movies
@@ -137,8 +146,8 @@ for (const s of specs) {
     currentTraits: m.cast_json?._traits || null,
   }
   console.log(`✓ ${m.title} (${m.year}) · TMDB ${tid} · Oscar ${JSON.stringify(oscars)}`)
+  if (Object.keys(facts).length % 20 === 0) fs.writeFileSync(OUT, JSON.stringify(facts, null, 2) + '\n')
   await sleep(250)
 }
-fs.mkdirSync(OUT_DIR, { recursive: true })
 fs.writeFileSync(OUT, JSON.stringify(facts, null, 2) + '\n')
 await pool.end()

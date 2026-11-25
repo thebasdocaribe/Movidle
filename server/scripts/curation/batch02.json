@@ -1,0 +1,203 @@
+{
+  "_doc": "Pré-curadoria lote 02 (1903–1976). Formato em scripts/apply_curation.mjs.",
+  "films": [
+    {
+      "id": "7f0efbec", "title": "O Grande Roubo do Trem",
+      "primaryGenre": "western", "secondaryGenres": ["crime"], "subgenres": ["western_outlaw"],
+      "top": { "classic": true, "independent": null },
+      "yes": "p.human p.male p.multiple p.villain s.onEarth s.oldWest s.heist s.chase s.crimeOrg s.sheriffOutlaws s.gunDuel s.hunted",
+      "unknown": "s.inPast s.historicalEra",
+      "sub": { "western_outlaw": { "y": "assalto_a_trem bando_morre" } },
+      "doubts": ["Curta mudo de 12 minutos (1903). Na época o Velho Oeste era quase contemporâneo, então 'acontece no passado' ficou 'não sei'.", "Os protagonistas são os bandidos; marquei 'protagonista vilão'."]
+    },
+    {
+      "id": "5339af0e", "title": "Rastros de Ódio",
+      "primaryGenre": "western", "secondaryGenres": [], "subgenres": ["western_classic"],
+      "top": { "basedOnBook": true, "isAdaptation": true, "classic": true },
+      "yes": "p.human p.male a.exists a.human a.humanKiller s.onEarth s.inPast s.historicalEra s.oldWest s.journey s.revenge s.rescue s.saveSomeone s.indigenousConflict s.discrimination s.personalTragedy s.familyIssues",
+      "unknown": "p.hero p.gunslinger",
+      "sub": { "western_classic": { "y": "resgate_de_raptado familia_de_colonos", "u": "cavalaria_ou_forte" } },
+      "doubts": ["Ethan Edwards é um anti-herói racista; 'herói' ficou 'não sei'."]
+    },
+    {
+      "id": "478a9891", "title": "Um Corpo Que Cai",
+      "primaryGenre": "thriller", "secondaryGenres": ["mystery", "romance"], "subgenres": ["thriller_psychological", "romance_tragic"],
+      "top": { "basedOnBook": true, "isAdaptation": true, "classic": true },
+      "yes": "p.human p.male p.detective p.lawEnforcement a.exists a.human a.humanKiller s.onEarth s.inCity s.investigation s.bigTwist s.conspiracy s.psychologicalConflict s.personalTragedy s.trustIssues s.centralMystery s.identityMystery s.forbiddenLove",
+      "unknown": "p.hero s.crime s.impossibleLove",
+      "sub": {
+        "thriller_psychological": { "y": "obsessao identidade_roubada", "u": "duvidar_da_sanidade" },
+        "romance_tragic": { "y": "um_dos_dois_morre nao_ficam_juntos" }
+      },
+      "doubts": ["Scottie é ex-detetive, aposentado no começo. Marquei detetive/polícia como SIM."]
+    },
+    {
+      "id": "c069f9a8", "title": "Onde Começa o Inferno",
+      "primaryGenre": "western", "secondaryGenres": [], "subgenres": ["western_classic"],
+      "top": { "classic": true },
+      "yes": "p.human p.male p.hero p.multiple p.lawEnforcement p.gunslinger a.exists a.human s.onEarth s.inPast s.historicalEra s.oldWest s.sheriffOutlaws s.gunDuel s.prison s.hostages s.charactersSing",
+      "unknown": "p.addiction a.humanKiller s.singleLocation",
+      "sub": { "western_classic": { "y": "cidade_contra_bandidos" } },
+      "doubts": ["Dude (Dean Martin) é alcoólatra, mas o protagonista principal é o xerife Chance. 'Vício' ficou 'não sei'."]
+    },
+    {
+      "id": "4b28c26b", "title": "Psicose",
+      "primaryGenre": "horror", "secondaryGenres": ["thriller"], "subgenres": ["horror_slasher", "thriller_psychological"],
+      "top": { "basedOnBook": true, "isAdaptation": true, "classic": true },
+      "yes": "p.human p.female p.multiple a.exists a.human a.humanKiller s.onEarth s.crime s.investigation s.bigTwist s.psychologicalConflict s.centralMystery s.identityMystery d.hasRemake d.sequel",
+      "unknown": "s.serialKiller d.horrorDirector",
+      "sub": {
+        "horror_slasher": { "y": "identidade_misteriosa" },
+        "thriller_psychological": { "y": "dupla_personalidade identidade_roubada", "u": "obsessao" }
+      },
+      "doubts": ["A protagonista (Marion) morre na metade; depois a história passa pra Lila e Sam. Marquei 'mais de um protagonista'.", "Hitchcock conta como 'diretor de terror'? Deixei 'não sei'."]
+    },
+    {
+      "id": "85bc3424", "title": "Por um Punhado de Dólares",
+      "primaryGenre": "western", "secondaryGenres": [], "subgenres": ["western_spaghetti"],
+      "top": { "region": "Itália", "classic": true },
+      "yes": "p.human p.male p.gunslinger a.exists a.human a.humanKiller s.onEarth s.inPast s.historicalEra s.oldWest s.gunDuel s.crimeOrg d.isRemake",
+      "unknown": "p.hero",
+      "sub": { "western_spaghetti": { "y": "sem_nome entre_dois_bandos arma_inusitada" } },
+      "doubts": ["'É remake': é uma refilmagem não oficial de Yojimbo (Kurosawa), que deu processo. Marquei SIM.", "Região: Itália (produção ítalo-hispano-alemã)."]
+    },
+    {
+      "id": "7f603867", "title": "O Planeta dos Macacos",
+      "primaryGenre": "scifi", "secondaryGenres": ["adventure"], "subgenres": ["scifi_post_apocalyptic", "scifi_dystopia"],
+      "top": { "basedOnBook": true, "isAdaptation": true, "franchise": true, "classic": true },
+      "yes": "p.human p.male p.hero a.exists s.onEarth s.future s.spaceTravel s.bigTwist s.apocalypse s.dystopia s.talkingAnimals s.survival s.hunted s.discrimination s.prison s.journey s.exoticLocation d.hasRemake d.sequel",
+      "unknown": "s.timeTravel",
+      "sub": {
+        "scifi_post_apocalyptic": { "y": "guerra_nuclear" },
+        "scifi_dystopia": { "y": "castas coisas_proibidas" }
+      },
+      "doubts": ["'Na Terra' é SIM, mas essa é a grande reviravolta do final.", "Viagem no tempo: os astronautas chegam ao futuro por efeito da relatividade, sem máquina do tempo. Deixei 'não sei'."]
+    },
+    {
+      "id": "8a40f997", "title": "Era uma Vez no Oeste",
+      "primaryGenre": "western", "secondaryGenres": [], "subgenres": ["western_spaghetti"],
+      "top": { "region": "Itália", "classic": true },
+      "yes": "p.human p.male p.multiple p.gunslinger a.exists a.human a.humanKiller s.onEarth s.inPast s.historicalEra s.oldWest s.revenge s.landDispute s.gunDuel s.bigTwist d.originalSongs",
+      "unknown": "p.hero d.famousSong",
+      "sub": { "western_spaghetti": { "y": "sem_nome vinganca_de_familia rivais_aliados" } },
+      "doubts": ["Harmonica vinga o irmão (família). Marquei 'vinga a família'."]
+    },
+    {
+      "id": "8f78574a", "title": "2001: Uma Odisseia no Espaço",
+      "primaryGenre": "scifi", "secondaryGenres": ["adventure"], "subgenres": ["scifi_ai_robots", "scifi_first_contact"],
+      "top": { "classic": true },
+      "yes": "p.human p.male a.exists s.inSpace s.spaceTravel s.future s.ai s.aliens s.firstContact s.survival s.journey",
+      "unknown": "basedOnBook isAdaptation",
+      "sub": {
+        "scifi_ai_robots": { "y": "ia_sem_corpo contra_a_humanidade" },
+        "scifi_first_contact": { "y": "forma_incompreensivel humanos_vao_ate_eles", "u": "decifrar_sinais cientista" }
+      },
+      "doubts": ["Livro: o roteiro foi escrito junto com Arthur C. Clarke, e o romance saiu depois. Deixei 'não sei'.", "'As máquinas se voltam contra a humanidade': o HAL se volta contra a tripulação. Marquei SIM."]
+    },
+    {
+      "id": "eb156c46", "title": "El Topo",
+      "primaryGenre": "western", "secondaryGenres": ["fantasy"], "subgenres": [],
+      "top": { "region": "México", "classic": null, "independent": true },
+      "yes": "p.human p.male p.gunslinger s.onEarth s.gunDuel s.journey d.controversial",
+      "unknown": "p.hero a.exists s.revenge s.inPast s.oldWest s.mythology d.theatricalRelease",
+      "sub": {},
+      "doubts": ["Faroeste surrealista e cult (Jodorowsky). Nenhum subgênero encaixa; 'Weird western' aqui é sobre monstros. Fiz poucas afirmações e deixei bastante 'não sei'."]
+    },
+    {
+      "id": "d1a3f431", "title": "Laranja Mecânica",
+      "primaryGenre": "scifi", "secondaryGenres": ["crime", "drama"], "subgenres": ["scifi_dystopia"],
+      "top": { "basedOnBook": true, "isAdaptation": true, "classic": true },
+      "yes": "p.human p.male p.teen p.young p.villain a.exists a.human s.onEarth s.future s.inCity s.dystopia s.crimeOrg s.prison s.scienceExperiments s.psychologicalConflict s.revenge d.controversial",
+      "unknown": "s.moralLesson",
+      "sub": { "scifi_dystopia": { "y": "lavagem_cerebral" } },
+      "doubts": ["Antagonista: Alex é o vilão-protagonista. Marquei SIM pro governo/tratamento como antagonista; confira."]
+    },
+    {
+      "id": "3f1c909f", "title": "A Fantástica Fábrica de Chocolate",
+      "primaryGenre": "fantasy", "secondaryGenres": ["musical", "kids"], "subgenres": [],
+      "top": { "basedOnBook": true, "isAdaptation": true, "classic": true },
+      "yes": "p.human p.male p.child p.young p.hero s.onEarth s.moralLesson s.charactersSing s.musicalNumbers d.famousSong d.hasRemake d.originalSongs",
+      "unknown": "s.magic a.exists",
+      "sub": {},
+      "doubts": ["Nenhum subgênero de Fantasia encaixa bem (não é conto de fadas nem portal). 'Tem refilmagem' = A Fantástica Fábrica de Chocolate (2005)."]
+    },
+    {
+      "id": "5e9007ef", "title": "O Exorcista",
+      "primaryGenre": "horror", "secondaryGenres": [], "subgenres": ["horror_supernatural"],
+      "top": { "basedOnBook": true, "isAdaptation": true, "franchise": true, "classic": true },
+      "yes": "p.human p.multiple a.exists s.onEarth s.inCity s.possession s.supernaturalThreat s.goodVsEvil d.controversial d.sequel",
+      "unknown": "p.female a.monster",
+      "sub": { "horror_supernatural": { "y": "exorcismo crianca_como_alvo" } },
+      "doubts": ["Protagonistas: a mãe (Chris) e o padre Karras dividem o filme. Marquei 'vários' e deixei 'mulher' como 'não sei'."]
+    },
+    {
+      "id": "9a070a6d", "title": "Westworld",
+      "primaryGenre": "scifi", "secondaryGenres": ["western"], "subgenres": ["scifi_ai_robots"],
+      "top": { "classic": null },
+      "yes": "p.human p.male a.exists s.onEarth s.future s.robots s.ai s.hunted s.survival s.gunDuel d.sequel",
+      "unknown": "s.oldWest",
+      "sub": { "scifi_ai_robots": { "y": "contra_a_humanidade aparencia_humana" } },
+      "doubts": ["O Velho Oeste é um parque temático com robôs, então 'acontece no Velho Oeste' ficou 'não sei'.", "A série da HBO não conta como refilmagem."]
+    },
+    {
+      "id": "c67c1b23", "title": "O Massacre da Serra Elétrica",
+      "primaryGenre": "horror", "secondaryGenres": [], "subgenres": ["horror_slasher"],
+      "top": { "independent": true, "classic": true },
+      "yes": "p.human p.female p.multiple a.exists a.human a.humanKiller s.onEarth s.survival s.hunted s.journey d.hasRemake d.sequel d.controversial",
+      "unknown": "basedOnTrueEvents s.groupQuest",
+      "sub": { "horror_slasher": { "y": "assassino_mascarado familia_de_assassinos" } },
+      "doubts": ["Vendido como 'baseado em fatos reais', mas é só livremente inspirado em Ed Gein. Deixei 'não sei'."]
+    },
+    {
+      "id": "6e069c7a", "title": "O Fantasma do Paraíso",
+      "primaryGenre": "musical", "secondaryGenres": ["horror", "comedy"], "subgenres": ["musical_rock"],
+      "top": {},
+      "yes": "p.human p.male p.musician a.exists a.human s.onEarth s.musicIndustry s.charactersSing s.revenge d.originalSongs",
+      "unknown": "classic s.supernaturalThreat",
+      "sub": { "musical_rock": { "y": "pacto_com_o_diabo terror_ou_ficcao glam_rock" } },
+      "doubts": []
+    },
+    {
+      "id": "88a511ff", "title": "Monty Python em Busca do Cálice Sagrado",
+      "primaryGenre": "comedy", "secondaryGenres": [], "subgenres": ["comedy_parody", "comedy_absurd"],
+      "top": { "independent": true, "classic": true },
+      "yes": "p.human p.male p.multiple s.onEarth s.inPast s.historicalEra s.journey s.groupQuest s.powerfulObject s.kingdom s.absurdComedy s.satire",
+      "unknown": "s.mythicalCreatures",
+      "sub": {
+        "comedy_parody": { "y": "medieval_ou_contos_de_fadas quarta_parede" },
+        "comedy_absurd": { "y": "grupo_humoristico quarta_parede", "u": "esquetes" }
+      },
+      "doubts": ["Tem um coelho assassino e a 'Besta de Aaaargh'. Criaturas mitológicas ficou 'não sei'."]
+    },
+    {
+      "id": "58e7b8be", "title": "Tubarão",
+      "primaryGenre": "thriller", "secondaryGenres": ["horror", "adventure"], "subgenres": ["horror_creature", "action_survival"],
+      "top": { "basedOnBook": true, "isAdaptation": true, "franchise": true, "classic": true },
+      "yes": "p.human p.male p.lawEnforcement p.hero a.exists a.monster s.onEarth s.survival d.sequel",
+      "unknown": "p.multiple s.hunted d.famousSong",
+      "sub": {
+        "horror_creature": { "y": "na_agua animal_real cidade_pequena" },
+        "action_survival": { "y": "mar_ou_naufragio ataque_de_animal" }
+      },
+      "doubts": ["Gênero principal: Suspense, Terror ou Aventura? Fiquei com Suspense."]
+    },
+    {
+      "id": "8297d934", "title": "Um Estranho no Ninho",
+      "primaryGenre": "drama", "secondaryGenres": ["comedy"], "subgenres": ["drama_psychological"],
+      "top": { "basedOnBook": true, "isAdaptation": true, "classic": true },
+      "yes": "p.human p.male a.exists a.human s.onEarth s.psychologicalConflict s.personalTragedy",
+      "unknown": "s.prison s.discrimination",
+      "sub": { "drama_psychological": { "y": "clinica_psiquiatrica", "u": "doenca_mental" } },
+      "doubts": ["McMurphy finge loucura pra fugir da prisão. 'Doença mental diagnosticada' ficou 'não sei'."]
+    },
+    {
+      "id": "e27a0a91", "title": "Rocky: Um Lutador",
+      "primaryGenre": "drama", "secondaryGenres": ["romance"], "subgenres": ["drama_sports"],
+      "top": { "franchise": true, "classic": true },
+      "yes": "p.human p.male p.hero s.onEarth s.inCity s.loserComeback d.famousSong d.sequel d.originalSongs",
+      "unknown": "",
+      "sub": { "drama_sports": { "y": "boxe_ou_luta perde_a_final" } },
+      "doubts": ["Romance como secundário (Rocky e Adrian). Não há subgênero de romance que encaixe."]
+    }
+  ]
+}

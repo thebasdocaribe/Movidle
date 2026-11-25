@@ -7,9 +7,12 @@
       "primaryGenre": "comedy",
       "secondaryGenres": [
         "adventure",
+        "fantasy",
         "kids"
       ],
-      "subgenres": [],
+      "subgenres": [
+        "fantasy_urban"
+      ],
       "top": {
         "format": "animation",
         "studios": [
@@ -52,12 +55,17 @@
         "s.slapstick",
         "d.oscar"
       ],
-      "sub": {},
+      "sub": {
+        "fantasy_urban": {
+          "y": "brinquedo_ganha_vida",
+          "u": "mundo_magico_escondido"
+        }
+      },
       "doubts": [
         "Oscar: não ganhou em categoria competitiva, só o prêmio especial dado a John Lasseter pelo filme. Deixei 'não sei'; você decide se conta.",
-        "Nenhum subgênero encaixa bem. 'Brinquedo ganha vida' existe como nicho de Fantasia urbana; dá pra pôr Fantasia como secundário + fantasy_urban.",
         "Gênero principal: Comédia ou Aventura? Fiquei com Comédia.",
-        "Estúdio: Pixar produziu, Disney coproduziu/distribuiu. Marquei os dois."
+        "Estúdio: Pixar produziu, Disney coproduziu/distribuiu. Marquei os dois.",
+        "Subgênero: coloquei Fantasia como secundário + Fantasia urbana (brinquedos ganham vida escondidos dos humanos)."
       ]
     },
     {
