@@ -2,6 +2,7 @@
  * Exporta cast_json._traits (+ whoami_pool) do banco LOCAL.
  * Uso (pasta server/):
  *   node scripts/export_whoami_traits.mjs
+ *   node scripts/export_whoami_traits.mjs --curated   # só pré-curados (_traits.curation)
  * Gera: server/data/whoami_traits_export.json
  */
 import fs from 'node:fs'
@@ -23,7 +24,9 @@ const { rows } = await query(
    WHERE cast_json ? '_traits'
      AND cast_json -> '_traits' IS NOT NULL
      AND cast_json -> '_traits' <> '{}'::jsonb
+     AND ($1::boolean = false OR cast_json -> '_traits' ? 'curation')
    ORDER BY lower(COALESCE(title_pt, title))`,
+  [process.argv.includes('--curated')],
 )
 
 const payload = {
