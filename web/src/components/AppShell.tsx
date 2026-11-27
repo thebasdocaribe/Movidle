@@ -80,7 +80,7 @@ export function AppShell({
               <span className="font-display block text-2xl leading-none tracking-[0.06em] text-cinema-gold drop-shadow-[0_2px_0_#7a0c20] sm:text-3xl">
                 CINEBLITZ
               </span>
-              <span className="mt-0.5 hidden text-[9px] font-bold tracking-[0.12em] text-cinema-muted uppercase sm:block">
+              <span className="mt-0.5 hidden text-[0.6875rem] font-bold tracking-[0.12em] whitespace-nowrap text-cinema-muted uppercase lg:block">
                 Teste seus conhecimentos sobre cinema
               </span>
             </span>
@@ -131,7 +131,7 @@ export function AppShell({
                   alt=""
                   className="h-7 w-7 rounded-full object-cover"
                 />
-                <span className="truncate text-[11px] font-bold tracking-wide text-cinema-gold uppercase">
+                <span className="truncate text-[0.8125rem] font-bold tracking-wide text-cinema-gold uppercase">
                   @{username}
                 </span>
               </button>
@@ -161,7 +161,7 @@ export function AppShell({
         </div>
 
         {showFooter && curiosity ? (
-          <p className="mx-auto mt-2 max-w-3xl text-center text-[11px] leading-snug text-white/80 sm:text-[12px]">
+          <p className="mx-auto mt-2 max-w-3xl text-center text-[0.8125rem] leading-snug text-white/80 sm:text-[0.875rem]">
             <span className="font-bold tracking-wide text-cinema-gold uppercase">
               Curiosidade ·{' '}
             </span>

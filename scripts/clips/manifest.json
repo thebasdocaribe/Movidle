@@ -76,5 +76,229 @@
     "archiveId": "reefer-madness-colourised",
     "takeDurationSec": 1,
     "takes": [500, 1000, 1500, 2000, 300, 2500]
+  },
+  {
+    "slug": "a-trip-to-the-moon",
+    "title": "A Trip to the Moon",
+    "archiveId": "ATripToTheMoon1902",
+    "preferredFile": "A Trip to the Moon (1902).mp4",
+    "takeDurationSec": 1,
+    "takes": [300, 206, 421, 543, 94, 674]
+  },
+  {
+    "slug": "the-great-train-robbery",
+    "title": "The Great Train Robbery",
+    "archiveId": "TheGreatTrainRobbery1903_201307",
+    "preferredFile": "The Great Train Robbery (1903).mp4",
+    "takeDurationSec": 1,
+    "takes": [221, 152, 311, 400, 69, 497]
+  },
+  {
+    "slug": "the-cabinet-of-dr-caligari",
+    "title": "The Cabinet of Dr. Caligari",
+    "archiveId": "thecabinetofdrcaligari",
+    "preferredFile": "KabinettDesDoktorCaligariDas_512kb.mp4",
+    "takeDurationSec": 1,
+    "takes": [1375, 946, 1934, 2493, 430, 3094]
+  },
+  {
+    "slug": "haxan",
+    "title": "Häxan",
+    "archiveId": "Haxan_tinted_and_subtitled",
+    "preferredFile": "Haxan_512kb.mp4",
+    "takeDurationSec": 1,
+    "takes": [2014, 1384, 2832, 3650, 629, 4531]
+  },
+  {
+    "slug": "sherlock-jr",
+    "title": "Sherlock Jr.",
+    "archiveId": "sherlockjr1924_201909",
+    "preferredFile": "Sherlock Jr. - Buster Keaton (1924) HD [720p].mp4",
+    "takeDurationSec": 1,
+    "takes": [856, 588, 1203, 1551, 267, 1925]
+  },
+  {
+    "slug": "battleship-potemkin",
+    "title": "Battleship Potemkin",
+    "archiveId": "BattleshipPotemkin",
+    "preferredFile": "Battleship_Potemkin_512kb.mp4",
+    "takeDurationSec": 1,
+    "takes": [1402, 964, 1972, 2541, 438, 3155]
+  },
+  {
+    "slug": "the-gold-rush",
+    "title": "The Gold Rush",
+    "archiveId": "the-gold-rush-film-1925",
+    "preferredFile": "The-Gold-Rush-1925.mp4",
+    "takeDurationSec": 1,
+    "takes": [1662, 1143, 2338, 3013, 519, 3740]
+  },
+  {
+    "slug": "the-lost-world",
+    "title": "The Lost World",
+    "archiveId": "TheLostWorld512",
+    "preferredFile": "TheLostWorld512.mp4",
+    "takeDurationSec": 1,
+    "takes": [1461, 1004, 2054, 2648, 457, 3287]
+  },
+  {
+    "slug": "the-phantom-of-the-opera",
+    "title": "The Phantom of the Opera",
+    "archiveId": "ThePhantomOfTheOpera_201612",
+    "preferredFile": "The Phantom of the Opera.mp4",
+    "takeDurationSec": 1,
+    "takes": [2053, 1412, 2887, 3721, 642, 4620]
+  },
+  {
+    "slug": "the-general",
+    "title": "The General",
+    "archiveId": "TheGeneral_201312",
+    "preferredFile": "The-General-v2.mp4",
+    "takeDurationSec": 1,
+    "takes": [1509, 1037, 2121, 2734, 471, 3394]
+  },
+  {
+    "slug": "metropolis",
+    "title": "Metropolis",
+    "archiveId": "Metropolis1927EnglishVersion",
+    "preferredFile": "Metropolis_1927_English_Version.mp4",
+    "takeDurationSec": 1,
+    "takes": [2278, 1566, 3203, 4128, 712, 5125]
+  },
+  {
+    "slug": "sunrise",
+    "title": "Sunrise: A Song of Two Humans",
+    "archiveId": "sunrise-a-song-of-two-humans-f.-w.-murnau-1927",
+    "preferredFile": "Sunrise A Song of Two Humans - F.W. Murnau (1927).ia.mp4",
+    "takeDurationSec": 1,
+    "takes": [1811, 1245, 2547, 3282, 566, 4075]
+  },
+  {
+    "slug": "steamboat-willie",
+    "title": "Steamboat Willie",
+    "archiveId": "steamboat-willie_1928",
+    "preferredFile": "steamboat-willie_1928.ia.mp4",
+    "takeDurationSec": 1,
+    "takes": [148, 101, 208, 267, 46, 332]
+  },
+  {
+    "slug": "the-man-who-laughs",
+    "title": "The Man Who Laughs",
+    "archiveId": "the-man-who-laughs-1928-restored-movie-576p-sd",
+    "preferredFile": "the man who laughs-1928-restored movie-576p-sd.mp4",
+    "takeDurationSec": 1,
+    "takes": [2128, 1463, 2992, 3857, 665, 4787]
+  },
+  {
+    "slug": "un-chien-andalou",
+    "title": "Un Chien Andalou",
+    "archiveId": "UnChienAndalou1929_201807",
+    "preferredFile": "Un Chien Andalou 1929.mp4",
+    "takeDurationSec": 1,
+    "takes": [412, 283, 579, 746, 129, 926]
+  },
+  {
+    "slug": "his-girl-friday",
+    "title": "His Girl Friday",
+    "archiveId": "his_girl_friday",
+    "preferredFile": "his_girl_friday_512kb.mp4",
+    "takeDurationSec": 1,
+    "takes": [1761, 1211, 2477, 3193, 550, 3963]
+  },
+  {
+    "slug": "the-stranger",
+    "title": "The Stranger",
+    "archiveId": "the-stranger-1946_202404",
+    "preferredFile": "The Stranger 1946.mp4",
+    "takeDurationSec": 1,
+    "takes": [1806, 1242, 2539, 3273, 564, 4063]
+  },
+  {
+    "slug": "africa-screams",
+    "title": "Africa Screams",
+    "archiveId": "AfricaScreams",
+    "preferredFile": "Africa_Screams_512kb.mp4",
+    "takeDurationSec": 1,
+    "takes": [1515, 1042, 2131, 2746, 474, 3409]
+  },
+  {
+    "slug": "fear-and-desire",
+    "title": "Fear and Desire",
+    "archiveId": "FearAndDesire1953_201808",
+    "preferredFile": "Fear and Desire (1953).mp4",
+    "takeDurationSec": 1,
+    "takes": [1182, 812, 1662, 2142, 369, 2659]
+  },
+  {
+    "slug": "a-bucket-of-blood",
+    "title": "A Bucket of Blood",
+    "archiveId": "ABucketOfBlood1959",
+    "preferredFile": "A_Bucket_Of_Blood_512kb.mp4",
+    "takeDurationSec": 1,
+    "takes": [1246, 857, 1752, 2258, 389, 2804]
+  },
+  {
+    "slug": "safety-last",
+    "title": "Safety Last!",
+    "archiveId": "SafetyLastHaroldLloyd1923.FullMovieexcellentQuality.",
+    "preferredFile": "Safety Last - Harold Lloyd 1923. Full movie,excellent quality..mp4",
+    "takeDurationSec": 1,
+    "takes": [1412, 971, 1986, 2560, 441, 3178]
+  },
+  {
+    "slug": "the-mark-of-zorro",
+    "title": "The Mark of Zorro",
+    "archiveId": "vidzo",
+    "preferredFile": "The-Mark-of-Zorro-v2.mp4",
+    "takeDurationSec": 1,
+    "takes": [2050, 1409, 2883, 3715, 641, 4612]
+  },
+  {
+    "slug": "a-star-is-born-1937",
+    "title": "A Star Is Born",
+    "archiveId": "AStarIsBorn1937FullHDMovie",
+    "preferredFile": "A Star Is Born (1937) Full HD Movie.mp4",
+    "takeDurationSec": 1,
+    "takes": [2131, 1465, 2996, 3862, 666, 4794]
+  },
+  {
+    "slug": "dementia-13",
+    "title": "Dementia 13",
+    "archiveId": "Dementia13_201411",
+    "preferredFile": "Dementia13.mp4",
+    "takeDurationSec": 1,
+    "takes": [2305, 1585, 3241, 4178, 720, 5186]
+  },
+  {
+    "slug": "mclintock",
+    "title": "McLintock!",
+    "archiveId": "mclintok_widescreen",
+    "preferredFile": "McLintock_512kb.mp4",
+    "takeDurationSec": 1,
+    "takes": [2434, 1674, 3423, 4412, 761, 5477]
+  },
+  {
+    "slug": "santa-claus-conquers-the-martians",
+    "title": "Santa Claus Conquers the Martians",
+    "archiveId": "SantaClausConquerstheMartians1964",
+    "preferredFile": "SantaClausConquerstheMartians1964.mp4",
+    "takeDurationSec": 1,
+    "takes": [1554, 1068, 2185, 2817, 486, 3497]
+  },
+  {
+    "slug": "plan-9-from-outer-space",
+    "title": "Plan 9 from Outer Space",
+    "archiveId": "plan-9-from-outer-space",
+    "preferredFile": "plan-9-from-outer-space.mp4",
+    "takeDurationSec": 1,
+    "takes": [1504, 1034, 2115, 2726, 470, 3384]
+  },
+  {
+    "slug": "house-on-haunted-hill",
+    "title": "House on Haunted Hill",
+    "archiveId": "HouseOnHauntedHill1959",
+    "preferredFile": "House-On-Haunted-Hill_512kb.mp4",
+    "takeDurationSec": 1,
+    "takes": [1431, 984, 2013, 2594, 447, 3221]
   }
 ]

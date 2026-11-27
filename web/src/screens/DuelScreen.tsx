@@ -173,7 +173,7 @@ export function DuelScreen({ user, initialCode, onBack }: DuelScreenProps) {
           <button
             type="button"
             onClick={onBack}
-            className="self-start border border-cinema-line px-2 py-1 text-xs text-cinema-gold"
+            className="self-start border border-cinema-line px-2 py-1 text-xs text-cinema-gold shrink-0 whitespace-nowrap"
           >
             ← Lobby
           </button>
@@ -230,7 +230,7 @@ export function DuelScreen({ user, initialCode, onBack }: DuelScreenProps) {
           <button
             type="button"
             onClick={onBack}
-            className="border border-cinema-line px-2 py-1 text-xs text-cinema-gold"
+            className="border border-cinema-line px-2 py-1 text-xs text-cinema-gold shrink-0 whitespace-nowrap"
           >
             ← Lobby
           </button>
@@ -246,7 +246,7 @@ export function DuelScreen({ user, initialCode, onBack }: DuelScreenProps) {
                 : 'border-cinema-line bg-black/40'
             }`}
           >
-            <p className="text-[10px] text-cinema-muted uppercase">Host</p>
+            <p className="text-[0.75rem] text-cinema-muted uppercase">Host</p>
             <p className="font-semibold text-cinema-gold">
               @{duel.host.username}
               {duel.youAreHost ? ' (você)' : ''}
@@ -262,7 +262,7 @@ export function DuelScreen({ user, initialCode, onBack }: DuelScreenProps) {
                 : 'border-cinema-line bg-black/40'
             }`}
           >
-            <p className="text-[10px] text-cinema-muted uppercase">Convidado</p>
+            <p className="text-[0.75rem] text-cinema-muted uppercase">Convidado</p>
             <p className="font-semibold text-cinema-gold">
               {duel.guest
                 ? `@${duel.guest.username}${!duel.youAreHost ? ' (você)' : ''}`
@@ -278,7 +278,7 @@ export function DuelScreen({ user, initialCode, onBack }: DuelScreenProps) {
           <div className="panel-frame space-y-2 p-4 text-center">
             <p className="text-cinema-cyan">Aguardando amigo entrar…</p>
             <p className="break-all text-xs text-cinema-muted">{shareUrl}</p>
-            <p className="text-[11px] text-cinema-muted">
+            <p className="text-[0.8125rem] text-cinema-muted">
               Link copiado (se o browser permitir). Código: {duel.code}
             </p>
           </div>
@@ -372,7 +372,7 @@ export function DuelScreen({ user, initialCode, onBack }: DuelScreenProps) {
                         +{duel.lastReveal.points}
                       </p>
                     ) : null}
-                    <p className="text-[11px] text-cinema-muted">
+                    <p className="text-[0.8125rem] text-cinema-muted">
                       Próximo filme em instantes…
                     </p>
                   </div>

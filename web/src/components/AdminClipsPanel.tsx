@@ -278,7 +278,7 @@ export function AdminClipsPanel() {
           <button
             type="button"
             onClick={openNewClip}
-            className="border border-cinema-gold px-2 py-1 text-[10px] font-bold tracking-wide text-cinema-gold uppercase"
+            className="border border-cinema-gold px-2 py-1 text-[0.75rem] font-bold tracking-wide text-cinema-gold uppercase"
           >
             + Filme novo
           </button>
@@ -295,7 +295,7 @@ export function AdminClipsPanel() {
         <button
           type="button"
           onClick={() => void reloadList(listQ)}
-          className="shrink-0 self-start text-[10px] font-bold tracking-wide text-cinema-muted uppercase hover:text-white"
+          className="shrink-0 self-start text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase hover:text-white"
         >
           Filtrar
         </button>
@@ -343,7 +343,7 @@ export function AdminClipsPanel() {
                       <span className="block truncate text-sm text-white">
                         {c.titlePt || c.title}
                       </span>
-                      <span className="block truncate text-[10px] text-cinema-muted">
+                      <span className="block truncate text-[0.75rem] text-cinema-muted">
                         {c.year ?? '—'}
                       </span>
                     </span>
@@ -370,7 +370,7 @@ export function AdminClipsPanel() {
             <button
               type="button"
               onClick={openNewClip}
-              className="border border-cinema-line px-2.5 py-1 text-[10px] font-bold tracking-wide text-cinema-muted uppercase hover:border-cinema-gold hover:text-cinema-gold"
+              className="border border-cinema-line px-2.5 py-1 text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase hover:border-cinema-gold hover:text-cinema-gold"
             >
               ← Filme novo
             </button>
@@ -383,7 +383,7 @@ export function AdminClipsPanel() {
         >
           <div className="flex flex-col gap-3">
             <div className="relative">
-              <label className="block text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+              <label className="block text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
                 Filme (autocomplete do banco)
                 <input
                   value={filmQ}
@@ -432,7 +432,7 @@ export function AdminClipsPanel() {
             ) : null}
 
             <div>
-              <p className="text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+              <p className="text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
                 Arquivo MP4 (~6s)
               </p>
               <input
@@ -445,12 +445,12 @@ export function AdminClipsPanel() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="mt-1 border border-cinema-gold px-3 py-2 text-[11px] font-bold tracking-wide text-cinema-gold uppercase hover:bg-cinema-gold/10"
+                className="mt-1 border border-cinema-gold px-3 py-2 text-[0.8125rem] font-bold tracking-wide text-cinema-gold uppercase hover:bg-cinema-gold/10"
               >
                 Importar MP4
               </button>
               {localFile ? (
-                <p className="mt-1 text-[10px] text-cinema-cyan">
+                <p className="mt-1 text-[0.75rem] text-cinema-cyan">
                   {localFile.name} · {(localFile.size / (1024 * 1024)).toFixed(1)}
                   MB — teste o preview antes de salvar
                 </p>
@@ -458,7 +458,7 @@ export function AdminClipsPanel() {
             </div>
 
             {movie?.hasClip || movie?.clipUrl ? (
-              <label className="flex items-center gap-2 text-[11px] text-cinema-muted">
+              <label className="flex items-center gap-2 text-[0.8125rem] text-cinema-muted">
                 <input
                   type="checkbox"
                   checked={overwrite}
@@ -486,7 +486,7 @@ export function AdminClipsPanel() {
           </div>
 
           <div>
-            <p className="mb-2 text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+            <p className="mb-2 text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
               Preview dos takes
             </p>
             <div className="film-grain relative aspect-video w-full overflow-hidden border border-cinema-line bg-[#050308]">
@@ -507,7 +507,7 @@ export function AdminClipsPanel() {
               )}
             </div>
             {videoMeta ? (
-              <p className="mt-1 text-[10px] text-cinema-muted">{videoMeta}</p>
+              <p className="mt-1 text-[0.75rem] text-cinema-muted">{videoMeta}</p>
             ) : null}
             <div className="mt-2 flex flex-wrap gap-1">
               {TAKE_SECONDS.map((sec) => (
@@ -520,7 +520,7 @@ export function AdminClipsPanel() {
                     setPlayMode('slice')
                     setPlayNonce((n) => n + 1)
                   }}
-                  className={`border px-2.5 py-1 text-[10px] font-bold uppercase disabled:opacity-40 ${
+                  className={`border px-2.5 py-1 text-[0.75rem] font-bold uppercase disabled:opacity-40 ${
                     playMode === 'slice' && activeSlice === sec
                       ? 'border-cinema-gold text-cinema-gold'
                       : 'border-cinema-line text-cinema-muted hover:text-white'
@@ -537,7 +537,7 @@ export function AdminClipsPanel() {
                   setPlayMode('all')
                   setPlayNonce((n) => n + 1)
                 }}
-                className={`border px-2.5 py-1 text-[10px] font-bold uppercase disabled:opacity-40 ${
+                className={`border px-2.5 py-1 text-[0.75rem] font-bold uppercase disabled:opacity-40 ${
                   playMode === 'all'
                     ? 'border-cinema-gold text-cinema-gold'
                     : 'border-cinema-line text-cinema-muted hover:text-white'
@@ -549,12 +549,12 @@ export function AdminClipsPanel() {
                 type="button"
                 disabled={!previewSrc}
                 onClick={stopPreview}
-                className="border border-cinema-line px-2.5 py-1 text-[10px] font-bold text-cinema-muted uppercase disabled:opacity-40"
+                className="border border-cinema-line px-2.5 py-1 text-[0.75rem] font-bold text-cinema-muted uppercase disabled:opacity-40"
               >
                 Stop
               </button>
             </div>
-            <p className="mt-2 text-[11px] leading-relaxed text-cinema-muted">
+            <p className="mt-2 text-[0.8125rem] leading-relaxed text-cinema-muted">
               Cada botão toca só aquele segundo (ex.: 4s = do 3 ao 4). “Tudo
               1–6” roda a sequência completa como no clássico.
             </p>

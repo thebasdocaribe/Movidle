@@ -383,7 +383,7 @@ export function AdminCharactersPanel() {
           <div>
             <h2 className="font-display text-xl text-white">Lista</h2>
             {!loadingList && !listError ? (
-              <p className="text-[10px] text-cinema-muted">
+              <p className="text-[0.75rem] text-cinema-muted">
                 {list.length} personagem{list.length === 1 ? '' : 'ns'}
               </p>
             ) : null}
@@ -391,7 +391,7 @@ export function AdminCharactersPanel() {
           <button
             type="button"
             onClick={openNew}
-            className="border border-cinema-gold px-2 py-1 text-[10px] font-bold tracking-wide text-cinema-gold uppercase"
+            className="border border-cinema-gold px-2 py-1 text-[0.75rem] font-bold tracking-wide text-cinema-gold uppercase"
           >
             + Novo
           </button>
@@ -408,7 +408,7 @@ export function AdminCharactersPanel() {
         <button
           type="button"
           onClick={() => void reload(query)}
-          className="shrink-0 self-start text-[10px] font-bold tracking-wide text-cinema-muted uppercase hover:text-white"
+          className="shrink-0 self-start text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase hover:text-white"
         >
           Filtrar
         </button>
@@ -441,7 +441,7 @@ export function AdminCharactersPanel() {
                       <span className="block truncate text-sm text-white">
                         {ch.namePt || ch.name}
                       </span>
-                      <span className="block truncate text-[10px] text-cinema-muted">
+                      <span className="block truncate text-[0.75rem] text-cinema-muted">
                         {ch.filmTitle || '—'}
                       </span>
                     </span>
@@ -464,7 +464,7 @@ export function AdminCharactersPanel() {
 
         <form onSubmit={onSave} className="mt-4 grid gap-4 lg:grid-cols-2">
           <div className="flex flex-col gap-3">
-            <label className="block text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+            <label className="block text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
               Nome (EN / canônico)
               <input
                 value={editor.name}
@@ -475,7 +475,7 @@ export function AdminCharactersPanel() {
                 required
               />
             </label>
-            <label className="block text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+            <label className="block text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
               Nome PT
               <input
                 value={editor.namePt}
@@ -486,7 +486,7 @@ export function AdminCharactersPanel() {
               />
             </label>
             <div className="relative">
-              <label className="block text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+              <label className="block text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
                 Filme (autocomplete do banco)
                 <input
                   value={editor.filmTitle}
@@ -519,14 +519,14 @@ export function AdminCharactersPanel() {
                 </ul>
               ) : null}
               {editor.movieId ? (
-                <p className="mt-1 text-[10px] text-cinema-cyan">
+                <p className="mt-1 text-[0.75rem] text-cinema-cyan">
                   Ligado ao catálogo ✓
                 </p>
               ) : null}
             </div>
 
             <div>
-              <p className="text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+              <p className="text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
                 Foto (JPEG/PNG/WebP)
               </p>
               <input
@@ -539,27 +539,27 @@ export function AdminCharactersPanel() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="mt-1 border border-cinema-gold px-3 py-2 text-[11px] font-bold tracking-wide text-cinema-gold uppercase hover:bg-cinema-gold/10"
+                className="mt-1 border border-cinema-gold px-3 py-2 text-[0.8125rem] font-bold tracking-wide text-cinema-gold uppercase hover:bg-cinema-gold/10"
               >
                 {editor.id ? 'Trocar / importar foto' : 'Importar foto'}
               </button>
               {editor.imageDataUrl ? (
-                <p className="mt-1 text-[10px] text-cinema-cyan">
+                <p className="mt-1 text-[0.75rem] text-cinema-cyan">
                   Nova foto pronta — clique em Salvar pra gravar
                 </p>
               ) : editor.imageUrl ? (
-                <p className="mt-1 text-[10px] text-cinema-muted">
+                <p className="mt-1 text-[0.75rem] text-cinema-muted">
                   Já tem foto no banco; importe outra pra substituir
                 </p>
               ) : (
-                <p className="mt-1 text-[10px] text-cinema-muted">
+                <p className="mt-1 text-[0.75rem] text-cinema-muted">
                   Obrigatório pra personagem novo
                 </p>
               )}
             </div>
 
             <div>
-              <p className="text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+              <p className="text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
                 Estágio do crop
               </p>
               <div className="mt-1 flex flex-wrap gap-1">
@@ -568,7 +568,7 @@ export function AdminCharactersPanel() {
                     key={i}
                     type="button"
                     onClick={() => setStageIdx(i)}
-                    className={`border px-2 py-1 text-[10px] font-bold uppercase ${
+                    className={`border px-2 py-1 text-[0.75rem] font-bold uppercase ${
                       stageIdx === i
                         ? 'border-cinema-gold text-cinema-gold'
                         : 'border-cinema-line text-cinema-muted'
@@ -582,7 +582,7 @@ export function AdminCharactersPanel() {
 
             {activeStage ? (
               <div className="grid grid-cols-2 gap-2">
-                <label className="col-span-2 text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+                <label className="col-span-2 text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
                   Zoom {activeStage.zoom.toFixed(2)}×
                   <input
                     type="range"
@@ -597,7 +597,7 @@ export function AdminCharactersPanel() {
                     className="mt-2 w-full"
                   />
                 </label>
-                <label className="text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+                <label className="text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
                   X {activeStage.x.toFixed(0)}%
                   <input
                     type="range"
@@ -612,7 +612,7 @@ export function AdminCharactersPanel() {
                     className="mt-2 w-full"
                   />
                 </label>
-                <label className="text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+                <label className="text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
                   Y {activeStage.y.toFixed(0)}%
                   <input
                     type="range"
@@ -648,7 +648,7 @@ export function AdminCharactersPanel() {
           </div>
 
           <div>
-            <p className="mb-2 text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+            <p className="mb-2 text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
               Preview · arraste / scroll
             </p>
             {previewSrc ? (
@@ -670,7 +670,7 @@ export function AdminCharactersPanel() {
                 Sem foto
               </div>
             )}
-            <p className="mt-2 text-[11px] leading-relaxed text-cinema-muted">
+            <p className="mt-2 text-[0.8125rem] leading-relaxed text-cinema-muted">
               No jogo: tentativa 1 = estágio 1, e assim por diante até o
               completo. Ajuste o foco em cada parte (perna, mão, rosto…).
             </p>

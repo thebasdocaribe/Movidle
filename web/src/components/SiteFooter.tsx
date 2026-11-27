@@ -19,7 +19,7 @@ export function SiteFooter({ onAbout }: SiteFooterProps) {
       >
         Apoiar (Ko-fi) →
       </a>
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-[11px] text-cinema-muted drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] sm:gap-4">
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-[0.8125rem] text-cinema-muted drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] sm:gap-4">
         <button type="button" onClick={onAbout} className="hover:text-white">
           Sobre
         </button>

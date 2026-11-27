@@ -87,7 +87,7 @@ export function ProfilesBrowseScreen({
                       @{u.username}
                     </span>
                     {u.bio ? (
-                      <span className="block truncate text-[11px] text-cinema-muted">
+                      <span className="block truncate text-[0.8125rem] text-cinema-muted">
                         {u.bio}
                       </span>
                     ) : null}

@@ -220,7 +220,7 @@ export function HubScreen({
                   <span className="font-display block text-xl leading-none text-white sm:text-2xl">
                     JOGAR COM AMIGOS
                   </span>
-                  <span className="mt-1 block text-[11px] text-cinema-muted">
+                  <span className="mt-1 block text-[0.8125rem] text-cinema-muted">
                     Sala privada por convite
                   </span>
                 </span>
@@ -356,7 +356,7 @@ export function HubScreen({
         </section>
 
         {user ? (
-          <p className="mt-3 text-center text-[11px] text-cinema-muted sm:text-left">
+          <p className="mt-3 text-center text-[0.8125rem] text-cinema-muted sm:text-left">
             Clássico +{progress.daily.totalScore}
             <span className="mx-1.5 opacity-40">·</span>
             Poster +{progress.cast?.totalScore ?? 0}
@@ -476,7 +476,7 @@ function ModeRow({
             {title}
           </span>
           {subtitle ? (
-            <span className="mt-1 block text-[11px] leading-snug text-white/55">
+            <span className="mt-1 block text-[0.8125rem] leading-snug text-white/55">
               {subtitle}
             </span>
           ) : null}
@@ -514,7 +514,7 @@ function EndlessRow({
         <span className="font-display mt-0.5 block text-xl leading-none text-white">
           {title}
         </span>
-        <span className="mt-1 block text-[11px] text-white/55">{subtitle}</span>
+        <span className="mt-1 block text-[0.8125rem] text-white/55">{subtitle}</span>
       </span>
       <span className="text-xl text-cinema-gold" aria-hidden>
         ›

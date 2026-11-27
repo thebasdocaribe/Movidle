@@ -61,7 +61,7 @@ export function AchievementToastHost({
         />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-[10px] font-bold tracking-[0.14em] text-cinema-gold uppercase">
+        <p className="text-[0.75rem] font-bold tracking-[0.14em] text-cinema-gold uppercase">
           {current.tier === 'super'
             ? 'Super conquista'
             : current.tier === 'special'
@@ -71,7 +71,7 @@ export function AchievementToastHost({
         <p className="truncate font-display text-xl leading-none text-white">
           {current.title}
         </p>
-        <p className="mt-0.5 truncate text-[11px] text-cinema-muted">
+        <p className="mt-0.5 truncate text-[0.8125rem] text-cinema-muted">
           {current.desc}
         </p>
       </div>

@@ -173,7 +173,7 @@ function RegionFlagThumb({ region, show }: { region: string; show: boolean }) {
     )
   }
   return (
-    <div className={`${box} text-[10px] font-bold text-cinema-gold`}>
+    <div className={`${box} text-[0.75rem] font-bold text-cinema-gold`}>
       {region.slice(0, 3).toUpperCase()}
     </div>
   )
@@ -212,7 +212,7 @@ function PersonThumb({
 
   if (!name || name === '—' || name === 'Sem antagonista') {
     return (
-      <div className="flex h-10 w-10 items-center justify-center border border-cinema-cyan/40 bg-[#0a2030] text-[10px] text-cinema-cyan sm:h-12 sm:w-12">
+      <div className="flex h-10 w-10 items-center justify-center border border-cinema-cyan/40 bg-[#0a2030] text-[0.75rem] text-cinema-cyan sm:h-12 sm:w-12">
         —
       </div>
     )
@@ -567,14 +567,14 @@ export function CastScreen({
           <button
             type="button"
             onClick={onBack}
-            className="border border-cinema-line px-2 py-1 text-xs text-cinema-gold"
+            className="border border-cinema-line px-2 py-1 text-xs text-cinema-gold shrink-0 whitespace-nowrap"
           >
             ← Lobby
           </button>
           <h1 className="font-display text-2xl text-white sm:text-3xl">
             POSTER
           </h1>
-          <p className="text-[10px] text-cinema-muted">
+          <p className="text-[0.75rem] text-cinema-muted">
             +{prog.totalScore} · ×
             {multiplierForStreak(prog.firstTryStreak)
               .toFixed(2)
@@ -624,7 +624,7 @@ export function CastScreen({
           <p className="text-center text-cinema-red">{loadError}</p>
         ) : daily ? (
           <>
-            <div className="panel-frame overflow-hidden p-0">
+            <div className="panel-frame mx-auto w-full max-w-[min(100%,max(20rem,calc((100svh_-_28rem)*16/9)))] overflow-hidden p-0">
               <div className="relative aspect-[16/9] w-full bg-[#050308]">
                 {daily.posterUrl ? (
                   <PixelPoster
@@ -727,7 +727,7 @@ export function CastScreen({
             </div>
 
             <div className="overflow-x-auto pb-1">
-              <ul className="mx-auto flex w-max min-w-full justify-center gap-1.5 sm:gap-2">
+              <ul className="mx-auto flex flex-wrap justify-center gap-1.5 sm:w-max sm:min-w-full sm:flex-nowrap sm:gap-2">
                 {hints.map((h, i) => {
                   const open = i < unlocked
                   const current = i === attempt && !ended
@@ -741,7 +741,7 @@ export function CastScreen({
                           : 'w-[4.6rem] shrink-0 sm:w-[5.4rem]'
                       }
                     >
-                      <p className="mb-1 truncate text-center text-[9px] font-bold tracking-wide text-white uppercase sm:text-[10px]">
+                      <p className="mb-1 truncate text-center text-[0.6875rem] font-bold tracking-wide text-white uppercase sm:text-[0.75rem]">
                         {h.label}
                       </p>
                       <button
@@ -761,7 +761,7 @@ export function CastScreen({
                         }`}
                       >
                         {h.kind === 'year' ? (
-                          <div className="flex h-10 w-10 items-center justify-center border border-white/20 bg-black/50 text-[10px] font-bold text-cinema-gold sm:h-12 sm:w-12">
+                          <div className="flex h-10 w-10 items-center justify-center border border-white/20 bg-black/50 text-[0.75rem] font-bold text-cinema-gold sm:h-12 sm:w-12">
                             {open ? h.name : '?'}
                           </div>
                         ) : h.kind === 'region' ? (
@@ -774,7 +774,7 @@ export function CastScreen({
                           />
                         )}
                         <p
-                          className={`mt-1 line-clamp-2 min-h-[2rem] text-center text-[10px] font-semibold leading-tight sm:text-[11px] ${
+                          className={`mt-1 line-clamp-2 min-h-[2rem] text-center text-[0.75rem] font-semibold leading-tight sm:text-[0.8125rem] ${
                             open ? 'text-white' : 'text-cinema-muted'
                           }`}
                         >
@@ -794,8 +794,8 @@ export function CastScreen({
                     key={`${g.text}-${i}`}
                     className={
                       g.franchise
-                        ? 'border border-cinema-gold bg-cinema-gold/25 px-2 py-0.5 text-[11px] text-cinema-gold'
-                        : 'border border-cinema-red/60 bg-cinema-red/20 px-2 py-0.5 text-[11px] text-white'
+                        ? 'border border-cinema-gold bg-cinema-gold/25 px-2 py-0.5 text-[0.8125rem] text-cinema-gold'
+                        : 'border border-cinema-red/60 bg-cinema-red/20 px-2 py-0.5 text-[0.8125rem] text-white'
                     }
                     title={g.franchise ? 'Mesma franquia' : 'Errou'}
                   >
@@ -884,7 +884,7 @@ export function CastScreen({
           aria-labelledby="specialist-title"
         >
           <div className="specialist-card">
-            <p className="text-[10px] font-bold tracking-[0.2em] text-cinema-gold uppercase">
+            <p className="text-[0.75rem] font-bold tracking-[0.2em] text-cinema-gold uppercase">
               Novo ciclo
             </p>
             <h2

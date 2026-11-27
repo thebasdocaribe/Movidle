@@ -189,7 +189,7 @@ export function AdminWhoamiQuestionsPanel() {
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
           <h2 className="font-display text-2xl text-cinema-gold">Perguntas</h2>
-          <p className="text-[11px] text-cinema-muted">
+          <p className="text-[0.8125rem] text-cinema-muted">
             Crie ou edite perguntas e a regra que liga cada uma a um trait.
             Sem trait no filme → o jogo responde NÃO SEI.
           </p>
@@ -214,7 +214,7 @@ export function AdminWhoamiQuestionsPanel() {
           type="button"
           disabled={busy || !newCatLabel.trim()}
           onClick={() => void addCategory()}
-          className="border border-cinema-line px-3 py-1.5 text-[11px] font-bold text-cinema-gold uppercase disabled:opacity-40"
+          className="border border-cinema-line px-3 py-1.5 text-[0.8125rem] font-bold text-cinema-gold uppercase disabled:opacity-40"
         >
           + Categoria
         </button>
@@ -224,7 +224,7 @@ export function AdminWhoamiQuestionsPanel() {
         <button
           type="button"
           onClick={() => setFilterCat('all')}
-          className={`border px-2 py-1 text-[10px] font-bold uppercase ${
+          className={`border px-2 py-1 text-[0.75rem] font-bold uppercase ${
             filterCat === 'all'
               ? 'border-cinema-gold text-cinema-gold'
               : 'border-cinema-line text-cinema-muted'
@@ -237,7 +237,7 @@ export function AdminWhoamiQuestionsPanel() {
             key={c.id}
             type="button"
             onClick={() => setFilterCat(c.id)}
-            className={`border px-2 py-1 text-[10px] font-bold uppercase ${
+            className={`border px-2 py-1 text-[0.75rem] font-bold uppercase ${
               filterCat === c.id
                 ? 'border-cinema-gold text-cinema-gold'
                 : 'border-cinema-line text-cinema-muted'
@@ -269,7 +269,7 @@ export function AdminWhoamiQuestionsPanel() {
                   onClick={() => openEdit(q)}
                 >
                   <p className="text-sm text-white">{q.text}</p>
-                  <p className="text-[10px] text-cinema-muted">
+                  <p className="text-[0.75rem] text-cinema-muted">
                     {q.categoryId} · {ruleSummary(q.rule)}
                     {!q.active ? ' · inativa' : ''}
                   </p>
@@ -283,7 +283,7 @@ export function AdminWhoamiQuestionsPanel() {
               <h3 className="font-display text-xl text-white">
                 {formId ? 'Editar' : 'Nova'} pergunta
               </h3>
-              <label className="flex flex-col gap-1 text-[11px]">
+              <label className="flex flex-col gap-1 text-[0.8125rem]">
                 <span className="font-bold text-cinema-muted uppercase">
                   Texto
                 </span>
@@ -294,7 +294,7 @@ export function AdminWhoamiQuestionsPanel() {
                   placeholder="Sou uma animação?"
                 />
               </label>
-              <label className="flex flex-col gap-1 text-[11px]">
+              <label className="flex flex-col gap-1 text-[0.8125rem]">
                 <span className="font-bold text-cinema-muted uppercase">
                   Categoria
                 </span>
@@ -310,7 +310,7 @@ export function AdminWhoamiQuestionsPanel() {
                   ))}
                 </select>
               </label>
-              <label className="flex flex-col gap-1 text-[11px]">
+              <label className="flex flex-col gap-1 text-[0.8125rem]">
                 <span className="font-bold text-cinema-muted uppercase">
                   Tipo de regra
                 </span>
@@ -507,7 +507,7 @@ export function AdminWhoamiQuestionsPanel() {
               ) : null}
 
               <div className="flex flex-wrap items-center gap-3">
-                <label className="flex items-center gap-2 text-[11px] text-cinema-muted">
+                <label className="flex items-center gap-2 text-[0.8125rem] text-cinema-muted">
                   <input
                     type="checkbox"
                     checked={formActive}
@@ -515,7 +515,7 @@ export function AdminWhoamiQuestionsPanel() {
                   />
                   Ativa no jogo
                 </label>
-                <label className="flex items-center gap-2 text-[11px] text-cinema-muted">
+                <label className="flex items-center gap-2 text-[0.8125rem] text-cinema-muted">
                   Ordem
                   <input
                     type="number"

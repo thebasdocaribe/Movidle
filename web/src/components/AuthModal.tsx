@@ -40,7 +40,7 @@ function isValidEmailFormat(email: string) {
 function ReqLine({ ok, label }: { ok: boolean; label: string }) {
   return (
     <li
-      className={`flex items-center gap-2 text-[11px] leading-snug ${
+      className={`flex items-center gap-2 text-[0.8125rem] leading-snug ${
         ok ? 'text-cinema-cyan' : 'text-cinema-red'
       }`}
     >
@@ -55,7 +55,7 @@ function PasswordHints({ password }: { password: string }) {
   const strong = passwordLooksStrong(password)
   if (!password) {
     return (
-      <p className="text-[11px] leading-snug text-cinema-muted">
+      <p className="text-[0.8125rem] leading-snug text-cinema-muted">
         Digite a senha: mín. 6, maiúscula, número e especial.
       </p>
     )
@@ -341,28 +341,28 @@ export function AuthModal({
                   required
                 />
                 {usernameStatus === 'idle' ? (
-                  <p className="text-[11px] text-cinema-muted">
+                  <p className="text-[0.8125rem] text-cinema-muted">
                     3–32 caracteres; letras, números e _
                   </p>
                 ) : usernameStatus === 'checking' ? (
-                  <p className="text-[11px] text-cinema-muted">
+                  <p className="text-[0.8125rem] text-cinema-muted">
                     Verificando disponibilidade…
                   </p>
                 ) : usernameStatus === 'ok' ? (
-                  <p className="text-[11px] text-cinema-cyan">
+                  <p className="text-[0.8125rem] text-cinema-cyan">
                     Nome de usuário disponível
                   </p>
                 ) : usernameStatus === 'taken' ? (
-                  <p className="text-[11px] text-cinema-red">
+                  <p className="text-[0.8125rem] text-cinema-red">
                     Esse nome de usuário já está em uso
                   </p>
                 ) : usernameStatus === 'error' ? (
-                  <p className="text-[11px] text-cinema-red">
+                  <p className="text-[0.8125rem] text-cinema-red">
                     Servidor/banco não respondeu — confira DATABASE_URL no
                     Render
                   </p>
                 ) : (
-                  <p className="text-[11px] text-cinema-red">
+                  <p className="text-[0.8125rem] text-cinema-red">
                     Usuário inválido (mín. 3; só letras, números e _)
                   </p>
                 )}
@@ -379,16 +379,16 @@ export function AuthModal({
                   required
                 />
                 {email.length === 0 ? (
-                  <p className="text-[11px] text-cinema-muted">
+                  <p className="text-[0.8125rem] text-cinema-muted">
                     Vamos enviar um link pra confirmar que o e-mail é seu.
                   </p>
                 ) : emailOk ? (
-                  <p className="text-[11px] text-cinema-cyan">
+                  <p className="text-[0.8125rem] text-cinema-cyan">
                     Formato de e-mail válido — ainda precisa confirmar no
                     inbox.
                   </p>
                 ) : (
-                  <p className="text-[11px] text-cinema-red">
+                  <p className="text-[0.8125rem] text-cinema-red">
                     E-mail inválido (use algo como nome@dominio.com).
                   </p>
                 )}
@@ -415,7 +415,7 @@ export function AuthModal({
                 />
                 {passwordConfirm.length > 0 ? (
                   <p
-                    className={`text-[11px] ${
+                    className={`text-[0.8125rem] ${
                       passwordsMatch ? 'text-cinema-cyan' : 'text-cinema-red'
                     }`}
                   >
@@ -450,7 +450,7 @@ export function AuthModal({
               <button
                 type="button"
                 onClick={() => switchMode('forgot')}
-                className="self-start text-[11px] text-cinema-muted underline hover:text-cinema-gold"
+                className="self-start text-[0.8125rem] text-cinema-muted underline hover:text-cinema-gold"
               >
                 Esqueci a senha
               </button>
@@ -459,7 +459,7 @@ export function AuthModal({
 
           {mode === 'forgot' ? (
             <>
-              <p className="text-[11px] leading-snug text-cinema-muted">
+              <p className="text-[0.8125rem] leading-snug text-cinema-muted">
                 Enviamos um link pro e-mail cadastrado (válido por 1h).
               </p>
               <input
@@ -474,7 +474,7 @@ export function AuthModal({
               <button
                 type="button"
                 onClick={() => switchMode('login')}
-                className="self-start text-[11px] text-cinema-muted underline hover:text-cinema-gold"
+                className="self-start text-[0.8125rem] text-cinema-muted underline hover:text-cinema-gold"
               >
                 Voltar ao login
               </button>
@@ -483,7 +483,7 @@ export function AuthModal({
 
           {mode === 'reset' ? (
             <>
-              <p className="text-[11px] leading-snug text-cinema-muted">
+              <p className="text-[0.8125rem] leading-snug text-cinema-muted">
                 Defina a nova senha da conta.
               </p>
               <input
@@ -508,7 +508,7 @@ export function AuthModal({
                 />
                 {passwordConfirm.length > 0 ? (
                   <p
-                    className={`text-[11px] ${
+                    className={`text-[0.8125rem] ${
                       passwordsMatch ? 'text-cinema-cyan' : 'text-cinema-red'
                     }`}
                   >
@@ -532,7 +532,7 @@ export function AuthModal({
               type="button"
               disabled={busy}
               onClick={handleResend}
-              className="self-start text-[11px] text-cinema-gold underline disabled:opacity-50"
+              className="self-start text-[0.8125rem] text-cinema-gold underline disabled:opacity-50"
             >
               Reenviar confirmação
             </button>

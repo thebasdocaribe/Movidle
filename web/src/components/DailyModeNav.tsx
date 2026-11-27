@@ -105,11 +105,11 @@ const MODES: {
 export function DailyModeNav({ active, played, onSelect }: DailyModeNavProps) {
   return (
     <nav
-      className="daily-mode-nav relative mx-auto mt-1 mb-3 w-full max-w-md px-1"
+      className="daily-mode-nav relative mx-auto mt-1 mb-3 w-full max-w-lg px-1"
       aria-label="Modos diários"
     >
       <div
-        className="pointer-events-none absolute top-[22px] right-8 left-8 h-px bg-cinema-line/80 sm:top-[24px]"
+        className="pointer-events-none absolute top-[1.375rem] right-8 left-8 h-px bg-cinema-line/80 sm:top-6"
         aria-hidden
       />
       <ul className="relative z-[1] flex items-start justify-between gap-1">
@@ -137,7 +137,7 @@ export function DailyModeNav({ active, played, onSelect }: DailyModeNavProps) {
                 <Icon />
                 {isDone ? (
                   <span
-                    className="absolute -right-1 -bottom-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-[10px] font-black text-white ring-2 ring-[#0a0610]"
+                    className="absolute -right-1 -bottom-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-[0.75rem] font-black text-white ring-2 ring-[#0a0610]"
                     aria-hidden
                   >
                     ✓
@@ -145,7 +145,7 @@ export function DailyModeNav({ active, played, onSelect }: DailyModeNavProps) {
                 ) : null}
               </button>
               <span
-                className={`mt-1.5 max-w-full truncate text-center text-[9px] font-bold tracking-wide uppercase sm:text-[10px] ${
+                className={`mt-1.5 -mx-1 whitespace-nowrap text-center text-[0.625rem] font-bold tracking-tighter uppercase min-[400px]:tracking-normal min-[400px]:text-[0.6875rem] sm:text-[0.75rem] sm:tracking-wide ${
                   lit ? 'text-cinema-gold' : 'text-cinema-muted'
                 }`}
               >

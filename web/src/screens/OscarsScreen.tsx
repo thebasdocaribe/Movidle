@@ -103,14 +103,14 @@ export function OscarsScreen({ onBack }: OscarsScreenProps) {
         <section className="panel-frame px-4 py-3">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-[10px] font-bold tracking-[0.22em] text-cinema-muted uppercase">
+              <p className="text-[0.75rem] font-bold tracking-[0.22em] text-cinema-muted uppercase">
                 Sua estante
               </p>
               <p className="font-display text-2xl text-white sm:text-3xl">
                 {unlocked}
                 <span className="text-cinema-muted"> / {total}</span>
               </p>
-              <p className="mt-0.5 text-[11px] text-cinema-muted">
+              <p className="mt-0.5 text-[0.8125rem] text-cinema-muted">
                 {remaining > 0
                   ? `Faltam ${remaining} pra platinar`
                   : total > 0
@@ -137,7 +137,7 @@ export function OscarsScreen({ onBack }: OscarsScreenProps) {
               key={f.key}
               type="button"
               onClick={() => setFilter(f.key)}
-              className={`border px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] uppercase transition ${
+              className={`border px-2.5 py-1 text-[0.75rem] font-bold tracking-[0.14em] uppercase transition ${
                 filter === f.key
                   ? 'border-cinema-gold bg-cinema-gold/15 text-cinema-gold'
                   : 'border-cinema-line/70 text-cinema-muted hover:border-cinema-gold/50 hover:text-white'
@@ -159,7 +159,7 @@ export function OscarsScreen({ onBack }: OscarsScreenProps) {
                 <h2 className="font-display text-2xl text-cinema-gold">
                   {section.label}
                 </h2>
-                <p className="text-[10px] font-bold tracking-[0.16em] text-cinema-muted uppercase">
+                <p className="text-[0.75rem] font-bold tracking-[0.16em] text-cinema-muted uppercase">
                   {section.items.filter((a) => !a.locked).length}/
                   {section.items.length}
                 </p>
@@ -238,27 +238,27 @@ function OscarCard({ oscar }: { oscar: Achievement }) {
               {oscar.title}
             </h3>
             {locked ? (
-              <span className="shrink-0 border border-cinema-line/80 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-cinema-muted uppercase">
+              <span className="shrink-0 border border-cinema-line/80 px-1.5 py-0.5 text-[0.6875rem] font-bold tracking-wide text-cinema-muted uppercase">
                 Locked
               </span>
             ) : (
-              <span className="shrink-0 border border-cinema-gold/60 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-cinema-gold uppercase">
+              <span className="shrink-0 border border-cinema-gold/60 px-1.5 py-0.5 text-[0.6875rem] font-bold tracking-wide text-cinema-gold uppercase">
                 Won
               </span>
             )}
           </div>
 
-          <p className="mt-1 text-[12px] leading-snug text-cinema-muted">
+          <p className="mt-1 text-[0.875rem] leading-snug text-cinema-muted">
             {oscar.desc}
           </p>
 
           {progress ? (
             <div className="mt-2.5">
               <div className="mb-1 flex items-center justify-between gap-2">
-                <p className="text-[9px] font-bold tracking-[0.18em] text-cinema-cyan uppercase">
+                <p className="text-[0.6875rem] font-bold tracking-[0.18em] text-cinema-cyan uppercase">
                   Seu progresso
                 </p>
-                <p className="text-[10px] font-semibold text-cinema-muted">
+                <p className="text-[0.75rem] font-semibold text-cinema-muted">
                   {formatProgressValue(progress.current)}/
                   {formatProgressValue(progress.max)}
                 </p>
@@ -278,7 +278,7 @@ function OscarCard({ oscar }: { oscar: Achievement }) {
                 />
               </div>
               {locked && remainingToGoal > 0 ? (
-                <p className="mt-1 text-[10px] text-cinema-muted/90">
+                <p className="mt-1 text-[0.75rem] text-cinema-muted/90">
                   Falta {formatProgressValue(remainingToGoal)} (
                   {Math.max(0, 100 - Math.round(progressPct))}%)
                 </p>
@@ -288,7 +288,7 @@ function OscarCard({ oscar }: { oscar: Achievement }) {
 
           <div className="mt-auto flex justify-end pt-2.5">
             <p
-              className="inline-flex items-center gap-1.5 border border-cinema-line/90 bg-black/40 px-2 py-1 text-[10px] text-cinema-muted"
+              className="inline-flex items-center gap-1.5 border border-cinema-line/90 bg-black/40 px-2 py-1 text-[0.75rem] text-cinema-muted"
               title="Porcentagem de jogadores que já desbloquearam"
             >
               <span

@@ -283,7 +283,7 @@ export function ProfileScreen({
                     <span className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-full bg-black/0 transition group-hover:bg-black/35">
                       <span className="flex flex-col items-center gap-0.5 text-cinema-gold opacity-0 transition group-hover:opacity-100">
                         <CameraIcon />
-                        <span className="text-[9px] font-bold tracking-wide uppercase">
+                        <span className="text-[0.6875rem] font-bold tracking-wide uppercase">
                           {busy ? '…' : 'Trocar'}
                         </span>
                       </span>
@@ -311,7 +311,7 @@ export function ProfileScreen({
                   onSubmit={save}
                   className="flex w-full flex-col gap-3 text-left"
                 >
-                  <p className="text-center text-[11px] text-cinema-muted">
+                  <p className="text-center text-[0.8125rem] text-cinema-muted">
                     Clique na foto acima pra trocar · máx. ~200KB
                   </p>
                   <label className="flex flex-col gap-1 text-xs">
@@ -392,7 +392,7 @@ export function ProfileScreen({
                     </p>
                   )}
                   {prog ? (
-                    <p className="text-[11px] text-cinema-muted">
+                    <p className="text-[0.8125rem] text-cinema-muted">
                       Clássico +{prog.daily?.totalScore ?? 0}
                       <span className="mx-1.5 opacity-40">·</span>
                       Poster +{prog.cast?.totalScore ?? 0}
@@ -419,7 +419,7 @@ export function ProfileScreen({
                   <h2 className="font-display text-2xl text-cinema-gold">
                     Óscares
                   </h2>
-                  <p className="text-[11px] text-cinema-muted">
+                  <p className="text-[0.8125rem] text-cinema-muted">
                     {unlockedCount}/{total || '—'}
                     <span className="mx-1.5 opacity-40">·</span>
                     {platinumPct}% da platina
@@ -429,7 +429,7 @@ export function ProfileScreen({
                   <button
                     type="button"
                     onClick={onOpenOscars}
-                    className="border border-cinema-gold/70 px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-cinema-gold uppercase"
+                    className="border border-cinema-gold/70 px-2.5 py-1 text-[0.75rem] font-bold tracking-[0.14em] text-cinema-gold uppercase"
                   >
                     Ver todos
                   </button>
@@ -446,7 +446,7 @@ export function ProfileScreen({
               ) : null}
 
               {unlockedCount === 0 ? (
-                <p className="text-center text-[12px] text-cinema-muted italic">
+                <p className="text-center text-[0.875rem] text-cinema-muted italic">
                   Nenhum óscar ainda
                   {isOwn ? ' · jogue pra encher a estante' : ''}
                 </p>
@@ -483,11 +483,11 @@ export function ProfileScreen({
                             className={art ? 'h-7 w-7' : 'h-5 w-5'}
                           />
                         </div>
-                        <p className="line-clamp-2 text-[9px] leading-tight font-bold tracking-wide text-white uppercase">
+                        <p className="line-clamp-2 text-[0.6875rem] leading-tight font-bold tracking-wide text-white uppercase">
                           {a.title}
                         </p>
                         {diff !== 'easy' ? (
-                          <p className="text-[8px] font-bold tracking-[0.12em] text-cinema-gold uppercase">
+                          <p className="text-[0.625rem] font-bold tracking-[0.12em] text-cinema-gold uppercase">
                             {DIFFICULTY_LABEL[diff]}
                           </p>
                         ) : null}

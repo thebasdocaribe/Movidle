@@ -115,7 +115,7 @@ export function DayCalendarModal({
             Fechar
           </button>
         </div>
-        <p className="mb-3 text-[11px] text-cinema-muted">
+        <p className="mb-3 text-[0.8125rem] text-cinema-muted">
           {hint ||
             'Dias anteriores: pode jogar, sem pontos no rank.'}
         </p>
@@ -140,7 +140,7 @@ export function DayCalendarModal({
             ›
           </button>
         </div>
-        <div className="grid grid-cols-7 gap-1 text-center text-[10px] text-cinema-muted">
+        <div className="grid grid-cols-7 gap-1 text-center text-[0.75rem] text-cinema-muted">
           {WEEK.map((w, i) => (
             <span key={`${w}-${i}`}>{w}</span>
           ))}

@@ -41,7 +41,7 @@ export function SideMenu({
       />
       <aside className="relative z-10 flex h-full w-[min(100%,20rem)] flex-col border-r border-cinema-line bg-[#140b18] shadow-2xl">
         <div className="flex items-center justify-between border-b border-cinema-line px-4 py-3">
-          <p className="text-[11px] font-bold tracking-[0.3em] text-cinema-muted uppercase">
+          <p className="text-[0.8125rem] font-bold tracking-[0.3em] text-cinema-muted uppercase">
             Menu
           </p>
           <button
@@ -172,7 +172,7 @@ function MenuRow({
     >
       <span>{label}</span>
       {badge ? (
-        <span className="text-[9px] font-bold tracking-wide text-cinema-gold uppercase">
+        <span className="text-[0.6875rem] font-bold tracking-wide text-cinema-gold uppercase">
           {badge}
         </span>
       ) : null}

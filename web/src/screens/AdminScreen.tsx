@@ -61,7 +61,7 @@ export function AdminScreen({ user, onBack }: AdminScreenProps) {
           <button
             type="button"
             onClick={onBack}
-            className="border border-cinema-line px-2.5 py-1 text-xs font-semibold tracking-wide text-cinema-gold uppercase"
+            className="border border-cinema-line px-2.5 py-1 text-xs font-semibold tracking-wide text-cinema-gold uppercase shrink-0 whitespace-nowrap"
           >
             ← Lobby
           </button>
@@ -69,7 +69,7 @@ export function AdminScreen({ user, onBack }: AdminScreenProps) {
             <h1 className="font-display text-3xl text-white sm:text-4xl">
               DASHBOARD
             </h1>
-            <p className="text-[11px] font-bold tracking-widest text-cinema-cyan uppercase">
+            <p className="text-[0.8125rem] font-bold tracking-widest text-cinema-cyan uppercase">
               Admin · @{user.username}
             </p>
           </div>
@@ -90,7 +90,7 @@ export function AdminScreen({ user, onBack }: AdminScreenProps) {
               key={id}
               type="button"
               onClick={() => setTab(id)}
-              className={`border px-3 py-1.5 text-[11px] font-bold tracking-wide uppercase ${
+              className={`border px-3 py-1.5 text-[0.8125rem] font-bold tracking-wide uppercase ${
                 tab === id
                   ? 'border-cinema-gold bg-cinema-gold/15 text-cinema-gold'
                   : 'border-cinema-line text-cinema-muted hover:border-cinema-muted hover:text-white'
@@ -132,7 +132,7 @@ export function AdminScreen({ user, onBack }: AdminScreenProps) {
 function StatCard({ label, value }: { label: string; value: number }) {
   return (
     <div className="border border-cinema-line bg-black/40 px-3 py-3">
-      <p className="text-[10px] font-bold tracking-widest text-cinema-muted uppercase">
+      <p className="text-[0.75rem] font-bold tracking-widest text-cinema-muted uppercase">
         {label}
       </p>
       <p className="mt-1 font-display text-3xl text-cinema-gold tabular-nums">

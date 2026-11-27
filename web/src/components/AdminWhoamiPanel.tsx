@@ -302,7 +302,7 @@ function TriToggle({
   onChange: (v: Tri) => void
 }) {
   return (
-    <label className="flex flex-col gap-1 text-[11px]">
+    <label className="flex flex-col gap-1 text-[0.8125rem]">
       <span className="font-bold tracking-wide text-cinema-muted uppercase">
         {label}
       </span>
@@ -318,7 +318,7 @@ function TriToggle({
             key={String(v)}
             type="button"
             onClick={() => onChange(v)}
-            className={`flex-1 border px-2 py-1 text-[10px] font-bold uppercase ${
+            className={`flex-1 border px-2 py-1 text-[0.75rem] font-bold uppercase ${
               value === v
                 ? 'border-cinema-gold bg-cinema-gold/15 text-cinema-gold'
                 : 'border-cinema-line text-cinema-muted'
@@ -345,7 +345,7 @@ function ChipMulti({
 }) {
   return (
     <div>
-      <p className="mb-1 text-[11px] font-bold tracking-wide text-cinema-muted uppercase">
+      <p className="mb-1 text-[0.8125rem] font-bold tracking-wide text-cinema-muted uppercase">
         {label}
       </p>
       <div className="flex flex-wrap gap-1.5">
@@ -356,7 +356,7 @@ function ChipMulti({
               key={o.id}
               type="button"
               onClick={() => onToggle(o.id)}
-              className={`border px-2 py-1 text-[11px] ${
+              className={`border px-2 py-1 text-[0.8125rem] ${
                 on
                   ? 'border-cinema-gold bg-cinema-gold/15 text-cinema-gold'
                   : 'border-cinema-line text-cinema-muted'
@@ -528,7 +528,7 @@ export function AdminWhoamiPanel() {
             key={id}
             type="button"
             onClick={() => setSubTab(id)}
-            className={`border px-3 py-1.5 text-[11px] font-bold tracking-wide uppercase ${
+            className={`border px-3 py-1.5 text-[0.8125rem] font-bold tracking-wide uppercase ${
               subTab === id
                 ? 'border-cinema-gold bg-cinema-gold/15 text-cinema-gold'
                 : 'border-cinema-line text-cinema-muted'
@@ -546,7 +546,7 @@ export function AdminWhoamiPanel() {
       <section className="panel-frame flex flex-col gap-3 p-3">
         <div>
           <h2 className="font-display text-2xl text-cinema-gold">Filmes</h2>
-          <p className="text-[11px] text-cinema-muted">
+          <p className="text-[0.8125rem] text-cinema-muted">
             Quanto mais traits você preenche, menos “NÃO SEI” o jogo responde.
             Campo vazio = informação indisponível (nunca inventa NÃO).
           </p>
@@ -562,7 +562,7 @@ export function AdminWhoamiPanel() {
         ) : listError ? (
           <p className="text-sm text-cinema-red">{listError}</p>
         ) : list.length === 0 ? (
-          <p className="rounded-md border border-dashed border-cinema-line/70 px-3 py-6 text-center text-[12px] text-cinema-muted">
+          <p className="rounded-md border border-dashed border-cinema-line/70 px-3 py-6 text-center text-[0.875rem] text-cinema-muted">
             Nenhum filme na pool curada
             {query.trim() ? ' para essa busca' : ''}.
           </p>
@@ -584,7 +584,7 @@ export function AdminWhoamiPanel() {
                       className="h-12 w-8 object-cover"
                     />
                   ) : (
-                    <span className="flex h-12 w-8 items-center justify-center border border-cinema-line text-[10px] text-cinema-muted">
+                    <span className="flex h-12 w-8 items-center justify-center border border-cinema-line text-[0.75rem] text-cinema-muted">
                       —
                     </span>
                   )}
@@ -593,7 +593,7 @@ export function AdminWhoamiPanel() {
                       {m.titlePt}
                       {m.year ? ` (${m.year})` : ''}
                     </span>
-                    <span className="text-[10px] text-cinema-muted">
+                    <span className="text-[0.75rem] text-cinema-muted">
                       Traits {m.completeness.pct}%
                     </span>
                   </span>
@@ -623,7 +623,7 @@ export function AdminWhoamiPanel() {
                   {detail.titlePt}
                   {detail.year ? ` (${detail.year})` : ''}
                 </h2>
-                <p className="text-[11px] text-cinema-muted">
+                <p className="text-[0.8125rem] text-cinema-muted">
                   Completude {detail.completeness.filled}/
                   {detail.completeness.total} ({detail.completeness.pct}%)
                 </p>
@@ -645,7 +645,7 @@ export function AdminWhoamiPanel() {
             ) : null}
 
             <div className="grid gap-3 sm:grid-cols-2">
-              <label className="flex flex-col gap-1 text-[11px]">
+              <label className="flex flex-col gap-1 text-[0.8125rem]">
                 <span className="font-bold text-cinema-muted uppercase">
                   Formato
                 </span>
@@ -674,7 +674,7 @@ export function AdminWhoamiPanel() {
                   <option value="hybrid">Mistura animação + live-action</option>
                 </select>
               </label>
-              <label className="flex flex-col gap-1 text-[11px]">
+              <label className="flex flex-col gap-1 text-[0.8125rem]">
                 <span className="font-bold text-cinema-muted uppercase">
                   Região
                 </span>
@@ -709,7 +709,7 @@ export function AdminWhoamiPanel() {
               }
             />
 
-            <label className="flex flex-col gap-1 text-[11px]">
+            <label className="flex flex-col gap-1 text-[0.8125rem]">
               <span className="font-bold text-cinema-muted uppercase">
                 Gênero principal (1)
               </span>
@@ -765,12 +765,12 @@ export function AdminWhoamiPanel() {
               }
             />
             {!traits.primaryGenre ? (
-              <p className="text-[11px] text-cinema-muted">
+              <p className="text-[0.8125rem] text-cinema-muted">
                 Escolha o gênero principal pra liberar subgêneros.
               </p>
             ) : null}
             {orphanSubgenres.length ? (
-              <p className="text-[11px] text-red-400">
+              <p className="text-[0.8125rem] text-red-400">
                 Inalcançável no jogo (nenhum gênero do filme libera):{' '}
                 {orphanSubgenres.join(', ')} — marque o gênero ou remova.
               </p>
@@ -913,7 +913,7 @@ export function AdminWhoamiPanel() {
                   )
                 }
               />
-              <label className="flex flex-col gap-1 text-[11px]">
+              <label className="flex flex-col gap-1 text-[0.8125rem]">
                 <span className="font-bold text-cinema-muted uppercase">
                   Cor do protagonista
                 </span>
@@ -936,7 +936,7 @@ export function AdminWhoamiPanel() {
                   placeholder="green, azul…"
                 />
               </label>
-              <label className="flex flex-col gap-1 text-[11px]">
+              <label className="flex flex-col gap-1 text-[0.8125rem]">
                 <span className="font-bold text-cinema-muted uppercase">
                   Espécie (ex.: robô)
                 </span>
@@ -1030,7 +1030,7 @@ export function AdminWhoamiPanel() {
               ))}
             </div>
 
-            <p className="rounded-md border border-dashed border-cinema-line/60 px-3 py-2 text-[11px] text-cinema-muted">
+            <p className="rounded-md border border-dashed border-cinema-line/60 px-3 py-2 text-[0.8125rem] text-cinema-muted">
               Blocos de aprofundamento aparecem conforme as tags/formato
               (ex.: marque <span className="text-cinema-gold">Ação</span> para
               curar espião, perseguição, heist…).
@@ -1065,11 +1065,11 @@ export function AdminWhoamiPanel() {
             <h3 className="font-display text-xl text-cinema-gold">
               Preview das respostas
             </h3>
-            <p className="text-[10px] text-cinema-muted">
+            <p className="text-[0.75rem] text-cinema-muted">
               Só gerais + nichos liberados pelas tags atuais. Salve pra
               atualizar o preview.
             </p>
-            <ul className="max-h-56 overflow-y-auto border border-cinema-line/50 bg-black/30 p-2 text-[11px]">
+            <ul className="max-h-56 overflow-y-auto border border-cinema-line/50 bg-black/30 p-2 text-[0.8125rem]">
               {visiblePreview.map((p) => (
                 <li
                   key={p.questionId}

@@ -43,7 +43,7 @@ export function DailyCalendarButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1.5 border border-cinema-line/80 px-2 py-0.5 text-[10px] font-bold tracking-wide text-cinema-gold uppercase hover:border-cinema-gold"
+        className="inline-flex items-center gap-1.5 border border-cinema-line/80 px-2 py-0.5 text-[0.75rem] font-bold tracking-wide text-cinema-gold uppercase hover:border-cinema-gold"
         title="Abrir calendário de dias anteriores"
       >
         <CalendarGlyph />

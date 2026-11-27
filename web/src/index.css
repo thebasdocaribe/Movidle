@@ -24,6 +24,14 @@ body,
   min-height: 100%;
 }
 
+/* Escala fluida: 16px no celular → ~18.5px em telas grandes.
+   Tudo em rem (textos, espaçamentos, larguras máx.) cresce junto. */
+html {
+  font-size: clamp(16px, 11.5px + 0.5vw, 18.5px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -131,7 +139,7 @@ input:disabled {
   content: '✦';
   position: absolute;
   color: #ffc44d;
-  font-size: 10px;
+  font-size: 0.75rem;
   opacity: 0.75;
 }
 
@@ -224,7 +232,7 @@ input:disabled {
   left: -2px;
   z-index: 1;
   padding: 1px 10px 2px 12px;
-  font-size: 9px;
+  font-size: 0.6875rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1155,7 +1163,7 @@ input:disabled {
   border: 1px solid rgba(255, 196, 77, 0.55);
   background: rgba(10, 6, 12, 0.85);
   padding: 0.15rem 0.4rem;
-  font-size: 8px;
+  font-size: 0.625rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1409,14 +1417,23 @@ input:disabled {
   padding: 0.35rem 0 0.5rem;
 }
 
+/* Placa só atrás de título + subtítulo (cresce se o subtítulo quebrar linha) */
+.whoami-plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.35rem 1rem 0.5rem;
+}
+
 .whoami-parchment {
   position: absolute;
-  top: 50%;
+  top: 0.9rem;
+  bottom: 0;
   left: 50%;
   z-index: 0;
-  width: min(22rem, 92%);
-  height: 4.6rem;
-  transform: translate(-50%, -58%) rotate(-1.5deg);
+  width: min(22rem, 100%);
+  transform: translateX(-50%) rotate(-1.5deg);
   border-radius: 2px 3px 4px 2px;
   background:
     linear-gradient(135deg, rgba(232, 205, 150, 0.22), rgba(180, 140, 80, 0.12)),

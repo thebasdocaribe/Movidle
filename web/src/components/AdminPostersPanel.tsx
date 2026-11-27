@@ -234,7 +234,7 @@ export function AdminPostersPanel() {
                       <span className="block truncate text-sm text-white">
                         {hit.titlePt || hit.title}
                       </span>
-                      <span className="block truncate text-[10px] text-cinema-muted">
+                      <span className="block truncate text-[0.75rem] text-cinema-muted">
                         {hit.year ?? '—'} · TMDB {hit.tmdbId}
                       </span>
                     </span>
@@ -266,16 +266,16 @@ export function AdminPostersPanel() {
           >
             <div className="flex flex-col gap-3">
               {existingId ? (
-                <p className="text-[11px] font-bold tracking-wide text-cinema-cyan uppercase">
+                <p className="text-[0.8125rem] font-bold tracking-wide text-cinema-cyan uppercase">
                   Já no catálogo — salvar atualiza
                 </p>
               ) : (
-                <p className="text-[11px] font-bold tracking-wide text-cinema-gold uppercase">
+                <p className="text-[0.8125rem] font-bold tracking-wide text-cinema-gold uppercase">
                   Novo no catálogo
                 </p>
               )}
 
-              <label className="block text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+              <label className="block text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
                 Título (EN / original)
                 <input
                   value={title}
@@ -284,7 +284,7 @@ export function AdminPostersPanel() {
                   required
                 />
               </label>
-              <label className="block text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+              <label className="block text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
                 Título PT
                 <input
                   value={titlePt}
@@ -292,7 +292,7 @@ export function AdminPostersPanel() {
                   className="mt-1 w-full border border-cinema-line bg-black/50 px-2 py-2 text-sm text-white outline-none focus:border-cinema-gold"
                 />
               </label>
-              <label className="block text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+              <label className="block text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
                 Diretor
                 <input
                   value={director}
@@ -300,7 +300,7 @@ export function AdminPostersPanel() {
                   className="mt-1 w-full border border-cinema-line bg-black/50 px-2 py-2 text-sm text-white outline-none focus:border-cinema-gold"
                 />
               </label>
-              <label className="block text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+              <label className="block text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
                 Roteirista
                 <input
                   value={screenwriter}
@@ -308,7 +308,7 @@ export function AdminPostersPanel() {
                   className="mt-1 w-full border border-cinema-line bg-black/50 px-2 py-2 text-sm text-white outline-none focus:border-cinema-gold"
                 />
               </label>
-              <label className="block text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+              <label className="block text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
                 Protagonista
                 <input
                   value={protagonist}
@@ -316,7 +316,7 @@ export function AdminPostersPanel() {
                   className="mt-1 w-full border border-cinema-line bg-black/50 px-2 py-2 text-sm text-white outline-none focus:border-cinema-gold"
                 />
               </label>
-              <label className="block text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+              <label className="block text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
                 Secundário
                 <input
                   value={secondary}
@@ -325,7 +325,7 @@ export function AdminPostersPanel() {
                 />
               </label>
               <div>
-                <label className="flex items-center gap-2 text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+                <label className="flex items-center gap-2 text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
                   <input
                     type="checkbox"
                     checked={noAntagonist}
@@ -342,7 +342,7 @@ export function AdminPostersPanel() {
                   />
                 ) : null}
               </div>
-              <label className="block text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+              <label className="block text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
                 Origem
                 <input
                   value={region}
@@ -369,7 +369,7 @@ export function AdminPostersPanel() {
             </div>
 
             <div>
-              <p className="mb-2 text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
+              <p className="mb-2 text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
                 Preview
               </p>
               {movie.posterUrl ? (
@@ -383,7 +383,7 @@ export function AdminPostersPanel() {
                   Sem pôster
                 </div>
               )}
-              <p className="mt-2 text-[11px] text-cinema-muted">
+              <p className="mt-2 text-[0.8125rem] text-cinema-muted">
                 {movie.year ?? '—'} · TMDB {movie.tmdbId}
               </p>
               <ul className="mt-3 space-y-1.5">
@@ -402,7 +402,7 @@ export function AdminPostersPanel() {
                       <div className="h-8 w-8 rounded-full bg-black/50" />
                     )}
                     <span className="min-w-0">
-                      <span className="block text-[9px] font-bold tracking-wide text-cinema-muted uppercase">
+                      <span className="block text-[0.6875rem] font-bold tracking-wide text-cinema-muted uppercase">
                         {h.label}
                       </span>
                       <span className="block truncate text-xs text-white">
