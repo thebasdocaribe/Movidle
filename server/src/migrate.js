@@ -152,8 +152,15 @@ export async function migrate() {
     )
     await client.query(
       `UPDATE movies SET clip_path = '/clips/reefer-madness.mp4'
-       WHERE title ILIKE 'Reefer Madness%'
+       WHERE title ILIKE 'Reefer Madness'
+         AND year = 1936
          AND (clip_path IS NULL OR clip_path = '')`,
+    )
+    // o musical de 2005 não tem clipe próprio — não reaproveitar o de 1936
+    await client.query(
+      `UPDATE movies SET clip_path = NULL
+       WHERE clip_path = '/clips/reefer-madness.mp4'
+         AND year <> 1936`,
     )
     console.log('[migrate] clip_path atualizado')
 
