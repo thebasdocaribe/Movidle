@@ -267,7 +267,7 @@ export function CharacterScreen({
           <h1 className="font-display text-2xl text-white sm:text-3xl">
             PERSONAGEM
           </h1>
-          <p className="text-[0.75rem] text-cinema-muted">
+          <p className="text-[10px] text-cinema-muted">
             +{prog.totalScore}
           </p>
         </div>
@@ -307,7 +307,7 @@ export function CharacterScreen({
           <p className="text-center text-cinema-red">{loadError}</p>
         ) : puzzle ? (
           <>
-            <div className="panel-frame mx-auto w-full max-w-[min(24rem,max(15rem,calc((100svh_-_24rem)*3/4)))] overflow-hidden p-0">
+            <div className="panel-frame mx-auto w-full max-w-sm overflow-hidden p-0">
               <div className="relative">
                 <CharacterCrop
                   src={puzzle.imageUrl}
@@ -356,7 +356,7 @@ export function CharacterScreen({
                 {wrong.map((w) => (
                   <li
                     key={w}
-                    className="border border-cinema-red/50 px-2 py-0.5 text-[0.8125rem] text-cinema-red"
+                    className="border border-cinema-red/50 px-2 py-0.5 text-[11px] text-cinema-red"
                   >
                     {w}
                   </li>
@@ -407,7 +407,7 @@ export function CharacterScreen({
                       ))}
                     </ul>
                   ) : null}
-                  <p className="mt-1 text-[0.75rem] text-cinema-muted">
+                  <p className="mt-1 text-[10px] text-cinema-muted">
                     Sem o nome? Digite o filme pra listar os personagens.
                   </p>
                 </div>
@@ -430,7 +430,7 @@ export function CharacterScreen({
             {hint ? (
               <p className="text-center text-xs text-cinema-muted">{hint}</p>
             ) : (
-              <p className="text-center text-[0.8125rem] text-cinema-muted">
+              <p className="text-center text-[11px] text-cinema-muted">
                 Errou? Abre outro pedaço do personagem. Confirmar vazio pula.
               </p>
             )}

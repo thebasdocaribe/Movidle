@@ -48,6 +48,17 @@ type Screen =
   | 'oscars'
   | 'admin'
 
+const GAME_SCREENS = new Set<Screen>([
+  'play',
+  'cast',
+  'cast-endless',
+  'character',
+  'whoami',
+  'whoami-endless',
+  'keywords',
+  'duel',
+])
+
 export default function App() {
   const [screen, setScreen] = useState<Screen>('hub')
   const [mode, setMode] = useState<GameMode>('daily')
@@ -69,6 +80,12 @@ export default function App() {
     'hub',
   )
   const [achToasts, setAchToasts] = useState<Achievement[]>([])
+
+  /* Escala de UI maior só fora dos modos de jogo (clipe/pôster mantêm o tamanho original) */
+  useEffect(() => {
+    const inGame = GAME_SCREENS.has(screen)
+    document.documentElement.classList.toggle('ui-scaled', !inGame)
+  }, [screen])
 
   function pushAchievements(list?: Achievement[] | null) {
     if (!list?.length) return

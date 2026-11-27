@@ -244,7 +244,7 @@ export function KeywordsScreen({
           <h1 className="font-display text-2xl text-white sm:text-3xl">
             PALAVRA-CHAVE
           </h1>
-          <p className="text-[0.75rem] text-cinema-muted">+{prog.totalScore}</p>
+          <p className="text-[10px] text-cinema-muted">+{prog.totalScore}</p>
         </div>
 
         {modeNav ? (
@@ -343,7 +343,7 @@ export function KeywordsScreen({
 
                 {pixelPoster ? (
                   <div className="flex flex-col items-center gap-1">
-                    <p className="text-[0.8125rem] text-cinema-muted uppercase tracking-wide">
+                    <p className="text-[11px] text-cinema-muted uppercase tracking-wide">
                       Pôster pixelizado
                     </p>
                     <div className="keyword-pixel-wrap">

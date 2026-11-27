@@ -83,7 +83,7 @@
     "archiveId": "ATripToTheMoon1902",
     "preferredFile": "A Trip to the Moon (1902).mp4",
     "takeDurationSec": 1,
-    "takes": [300, 206, 421, 543, 94, 674]
+    "takes": [790, 295, 685, 400, 449, 453.5]
   },
   {
     "slug": "the-great-train-robbery",
@@ -91,7 +91,7 @@
     "archiveId": "TheGreatTrainRobbery1903_201307",
     "preferredFile": "The Great Train Robbery (1903).mp4",
     "takeDurationSec": 1,
-    "takes": [221, 152, 311, 400, 69, 497]
+    "takes": [547, 457, 150, 213.8, 288, 678.8]
   },
   {
     "slug": "the-cabinet-of-dr-caligari",
@@ -99,7 +99,7 @@
     "archiveId": "thecabinetofdrcaligari",
     "preferredFile": "KabinettDesDoktorCaligariDas_512kb.mp4",
     "takeDurationSec": 1,
-    "takes": [1375, 946, 1934, 2493, 430, 3094]
+    "takes": [1920, 2880, 1590, 2489.3, 2617.5, 969.8]
   },
   {
     "slug": "haxan",
@@ -107,7 +107,7 @@
     "archiveId": "Haxan_tinted_and_subtitled",
     "preferredFile": "Haxan_512kb.mp4",
     "takeDurationSec": 1,
-    "takes": [2014, 1384, 2832, 3650, 629, 4531]
+    "takes": [5960, 4240, 4680, 1605, 5146, 5160.8]
   },
   {
     "slug": "sherlock-jr",
@@ -115,7 +115,7 @@
     "archiveId": "sherlockjr1924_201909",
     "preferredFile": "Sherlock Jr. - Buster Keaton (1924) HD [720p].mp4",
     "takeDurationSec": 1,
-    "takes": [856, 588, 1203, 1551, 267, 1925]
+    "takes": [560, 400, 1701, 2460, 2200, 1116.5]
   },
   {
     "slug": "battleship-potemkin",
@@ -123,7 +123,7 @@
     "archiveId": "BattleshipPotemkin",
     "preferredFile": "Battleship_Potemkin_512kb.mp4",
     "takeDurationSec": 1,
-    "takes": [1402, 964, 1972, 2541, 438, 3155]
+    "takes": [2700, 780, 1080, 3246.2, 3281.6, 3295.1]
   },
   {
     "slug": "the-gold-rush",
@@ -131,7 +131,7 @@
     "archiveId": "the-gold-rush-film-1925",
     "preferredFile": "The-Gold-Rush-1925.mp4",
     "takeDurationSec": 1,
-    "takes": [1662, 1143, 2338, 3013, 519, 3740]
+    "takes": [3535, 3885, 1855, 4582.6, 966.5, 3363]
   },
   {
     "slug": "the-lost-world",
@@ -139,7 +139,7 @@
     "archiveId": "TheLostWorld512",
     "preferredFile": "TheLostWorld512.mp4",
     "takeDurationSec": 1,
-    "takes": [1461, 1004, 2054, 2648, 457, 3287]
+    "takes": [420, 810, 1769, 3191, 4299.8, 4313]
   },
   {
     "slug": "the-phantom-of-the-opera",
@@ -147,7 +147,7 @@
     "archiveId": "ThePhantomOfTheOpera_201612",
     "preferredFile": "The Phantom of the Opera.mp4",
     "takeDurationSec": 1,
-    "takes": [2053, 1412, 2887, 3721, 642, 4620]
+    "takes": [280, 1440, 4320.3, 4240, 3691.5, 3722]
   },
   {
     "slug": "the-general",
@@ -155,7 +155,7 @@
     "archiveId": "TheGeneral_201312",
     "preferredFile": "The-General-v2.mp4",
     "takeDurationSec": 1,
-    "takes": [1509, 1037, 2121, 2734, 471, 3394]
+    "takes": [2192, 980, 1291, 1862, 4095.5, 667]
   },
   {
     "slug": "metropolis",
@@ -163,7 +163,7 @@
     "archiveId": "Metropolis1927EnglishVersion",
     "preferredFile": "Metropolis_1927_English_Version.mp4",
     "takeDurationSec": 1,
-    "takes": [2278, 1566, 3203, 4128, 712, 5125]
+    "takes": [4771, 1215, 1845.5, 895, 2205.5, 4102]
   },
   {
     "slug": "sunrise",
@@ -179,7 +179,7 @@
     "archiveId": "steamboat-willie_1928",
     "preferredFile": "steamboat-willie_1928.ia.mp4",
     "takeDurationSec": 1,
-    "takes": [148, 101, 208, 267, 46, 332]
+    "takes": [77, 132, 216, 385, 61, 33]
   },
   {
     "slug": "the-man-who-laughs",
@@ -187,7 +187,7 @@
     "archiveId": "the-man-who-laughs-1928-restored-movie-576p-sd",
     "preferredFile": "the man who laughs-1928-restored movie-576p-sd.mp4",
     "takeDurationSec": 1,
-    "takes": [2128, 1463, 2992, 3857, 665, 4787]
+    "takes": [5671.5, 4545, 2520, 1095, 1397.5, 3147.5]
   },
   {
     "slug": "un-chien-andalou",
@@ -195,7 +195,7 @@
     "archiveId": "UnChienAndalou1929_201807",
     "preferredFile": "Un Chien Andalou 1929.mp4",
     "takeDurationSec": 1,
-    "takes": [412, 283, 579, 746, 129, 926]
+    "takes": [1180, 1000, 344.15, 683.5, 629, 96.5]
   },
   {
     "slug": "his-girl-friday",
@@ -203,7 +203,7 @@
     "archiveId": "his_girl_friday",
     "preferredFile": "his_girl_friday_512kb.mp4",
     "takeDurationSec": 1,
-    "takes": [1761, 1211, 2477, 3193, 550, 3963]
+    "takes": [2120, 2800, 2241, 4200, 1320, 600]
   },
   {
     "slug": "the-stranger",

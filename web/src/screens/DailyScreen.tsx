@@ -598,7 +598,7 @@ export function DailyScreen({
   return (
     <div className="min-h-0 flex-1">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-5 lg:flex-row lg:items-start sm:px-6">
-        <div className="mx-auto flex w-full max-w-[min(48rem,max(22rem,calc((100svh_-_26rem)*16/9)))] min-w-0 flex-1 flex-col">
+        <div className="mx-auto flex w-full max-w-3xl min-w-0 flex-1 flex-col">
           <div className="mb-4 flex items-center justify-between gap-3">
             <button
               type="button"
@@ -612,7 +612,7 @@ export function DailyScreen({
                 {title}
               </p>
               <div className="mt-0.5 flex flex-wrap items-center justify-center gap-2">
-                <p className="text-[0.8125rem] font-bold tracking-widest text-cinema-cyan uppercase">
+                <p className="text-[11px] font-bold tracking-widest text-cinema-cyan uppercase">
                   {mode === 'daily'
                     ? `${dateLabel} · BRT${isArchive ? ' · 0 PTS' : ''}`
                     : 'SESSÃO CORRIDA'}
@@ -640,7 +640,7 @@ export function DailyScreen({
           {mode === 'classic' ? (
             <div className="mb-3 flex items-center justify-between gap-3 border-2 border-cinema-gold/80 bg-black/50 px-3 py-2 lg:hidden">
               <div>
-                <p className="text-[0.75rem] font-bold tracking-widest text-cinema-muted uppercase">
+                <p className="text-[10px] font-bold tracking-widest text-cinema-muted uppercase">
                   Pontuação
                 </p>
                 <p className="score-rail-total text-3xl">+{sessionScore}</p>
@@ -974,7 +974,7 @@ export function DailyScreen({
                   }`}
                 >
                   <span>{index + 1}</span>
-                  <span className="text-[0.6875rem] opacity-70">{sec}s</span>
+                  <span className="text-[9px] opacity-70">{sec}s</span>
                 </button>
               )
             })}
@@ -1025,10 +1025,10 @@ export function DailyScreen({
                   className="relative flex min-w-[5.5rem] flex-col items-center border border-cinema-line bg-[#2a1520] px-3 py-2"
                 >
                   <span
-                    className="absolute top-1 right-1.5 text-right text-[0.75rem] leading-tight text-white/90"
+                    className="absolute top-1 right-1.5 text-right text-[10px] leading-tight text-white/90"
                     title="Pessoas que também chutaram isso hoje"
                   >
-                    <span className="block text-[0.625rem] tracking-wide text-cinema-muted uppercase">
+                    <span className="block text-[8px] tracking-wide text-cinema-muted uppercase">
                       tb
                     </span>
                     <span className="font-bold text-cinema-gold">{g.count}</span>
@@ -1117,7 +1117,7 @@ export function DailyScreen({
 
         {mode === 'classic' ? (
           <aside className="score-rail sticky top-6 hidden w-44 shrink-0 lg:block">
-            <p className="text-[0.75rem] font-bold tracking-[0.2em] text-cinema-muted uppercase">
+            <p className="text-[10px] font-bold tracking-[0.2em] text-cinema-muted uppercase">
               Infinito
             </p>
             <p className="score-rail-total mt-1">+{sessionScore}</p>
@@ -1127,10 +1127,10 @@ export function DailyScreen({
             <p className="mt-2 font-display text-xl text-cinema-cyan">
               ×{currentMult.toFixed(2).replace(/\.00$/, '')}
             </p>
-            <p className="mt-1 text-[0.75rem] text-cinema-muted">
+            <p className="mt-1 text-[10px] text-cinema-muted">
               streak 1ª: {firstTryStreak}
             </p>
-            <p className="mt-3 text-[0.8125rem] leading-snug text-cinema-muted">
+            <p className="mt-3 text-[11px] leading-snug text-cinema-muted">
               1ª sobe o mult. 2ª–6ª mantém. Errou = zera.
             </p>
           </aside>

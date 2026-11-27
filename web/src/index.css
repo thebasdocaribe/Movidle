@@ -24,12 +24,16 @@ body,
   min-height: 100%;
 }
 
-/* Escala fluida: 16px no celular → ~18.5px em telas grandes.
-   Tudo em rem (textos, espaçamentos, larguras máx.) cresce junto. */
+/* Escala fluida (só fora dos modos de jogo — App.tsx põe .ui-scaled no <html>):
+   16px no celular → ~18.5px em telas grandes. */
 html {
-  font-size: clamp(16px, 11.5px + 0.5vw, 18.5px);
+  font-size: 16px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+
+html.ui-scaled {
+  font-size: clamp(16px, 11.5px + 0.5vw, 18.5px);
 }
 
 body {

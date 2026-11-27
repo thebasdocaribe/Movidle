@@ -110,7 +110,7 @@ export function CharacterCrop({
         }
       />
       {!reveal ? (
-        <p className="absolute bottom-2 left-2 rounded bg-black/70 px-2 py-0.5 text-[0.75rem] font-bold tracking-wide text-cinema-gold uppercase">
+        <p className="absolute bottom-2 left-2 rounded bg-black/70 px-2 py-0.5 text-[10px] font-bold tracking-wide text-cinema-gold uppercase">
           {s.label}
         </p>
       ) : null}

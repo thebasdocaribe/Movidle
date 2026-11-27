@@ -711,7 +711,7 @@ export function WhoAmIScreen({
           >
             ← Lobby
           </button>
-          <p className="text-[0.75rem] text-cinema-muted">+{prog.totalScore}</p>
+          <p className="text-[10px] text-cinema-muted">+{prog.totalScore}</p>
         </div>
 
         {modeNav ? (
@@ -785,7 +785,7 @@ export function WhoAmIScreen({
                   {revealTitle}
                   {revealYear ? ` (${revealYear})` : ''}
                 </p>
-                <p className="text-[0.8125rem] text-cinema-muted">
+                <p className="text-[11px] text-cinema-muted">
                   {asksUsed} pergunta(s) · {wrong} chute(s) ·{' '}
                   {formatElapsed(elapsed)}
                 </p>
@@ -833,7 +833,7 @@ export function WhoAmIScreen({
                         <h2 className="font-display text-2xl leading-none text-cinema-gold tracking-wide">
                           FAÇA UMA PERGUNTA
                         </h2>
-                        <p className="mt-1 text-[0.8125rem] text-cinema-muted">
+                        <p className="mt-1 text-[11px] text-cinema-muted">
                           {asksExhausted
                             ? 'Sem perguntas restantes — use os chutes.'
                             : categoryId
@@ -844,7 +844,7 @@ export function WhoAmIScreen({
                     </div>
 
                     {asksExhausted ? (
-                      <p className="rounded-md border border-dashed border-cinema-line/70 bg-black/20 px-3 py-6 text-center text-[0.875rem] text-cinema-muted">
+                      <p className="rounded-md border border-dashed border-cinema-line/70 bg-black/20 px-3 py-6 text-center text-[12px] text-cinema-muted">
                         Investigação encerrada. Chute o filme à direita.
                       </p>
                     ) : categoryId && selectedMeta ? (
@@ -855,7 +855,7 @@ export function WhoAmIScreen({
                             setCategoryId(null)
                             setUnlockNotice(null)
                           }}
-                          className="self-start border border-cinema-line px-2 py-1 text-[0.75rem] font-bold tracking-wide text-cinema-gold uppercase hover:border-cinema-gold"
+                          className="self-start border border-cinema-line px-2 py-1 text-[10px] font-bold tracking-wide text-cinema-gold uppercase hover:border-cinema-gold"
                         >
                           ← Categorias
                         </button>
@@ -905,7 +905,7 @@ export function WhoAmIScreen({
                                 >
                                   <span>{q.text}</span>
                                   {used ? (
-                                    <span className="shrink-0 text-[0.6875rem] uppercase tracking-wide opacity-70">
+                                    <span className="shrink-0 text-[9px] uppercase tracking-wide opacity-70">
                                       feita
                                     </span>
                                   ) : (
@@ -963,10 +963,10 @@ export function WhoAmIScreen({
                                     </span>
                                   ) : null}
                                 </span>
-                                <span className="mt-0.5 block text-[0.75rem] leading-snug text-cinema-muted">
+                                <span className="mt-0.5 block text-[10px] leading-snug text-cinema-muted">
                                   {meta.blurb}
                                 </span>
-                                <span className="mt-1 block text-[0.6875rem] font-bold tracking-wide text-white/50 uppercase">
+                                <span className="mt-1 block text-[9px] font-bold tracking-wide text-white/50 uppercase">
                                   {remaining}{' '}
                                   {remaining === 1
                                     ? 'disponível'
@@ -989,27 +989,27 @@ export function WhoAmIScreen({
                         <h2 className="font-display text-xl leading-none text-cinema-gold tracking-wide sm:text-2xl">
                           HISTÓRICO DA INVESTIGAÇÃO
                         </h2>
-                        <span className="shrink-0 text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
+                        <span className="shrink-0 text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
                           {asksUsed}/{maxAsks} pergunta
                           {maxAsks === 1 ? '' : 's'}
                         </span>
                       </div>
                       {asksExhausted ? (
-                        <p className="mb-2 rounded-md border border-cinema-gold/40 bg-cinema-gold/10 px-3 py-2 text-center text-[0.8125rem] text-cinema-gold">
+                        <p className="mb-2 rounded-md border border-cinema-gold/40 bg-cinema-gold/10 px-3 py-2 text-center text-[11px] text-cinema-gold">
                           Orçamento de perguntas esgotado — chute o filme (
                           {wrongLeft} restante
                           {wrongLeft === 1 ? '' : 's'}).
                         </p>
                       ) : null}
                       {history.length === 0 ? (
-                        <p className="rounded-md border border-dashed border-cinema-line/70 bg-black/20 px-3 py-6 text-center text-[0.875rem] text-cinema-muted italic">
+                        <p className="rounded-md border border-dashed border-cinema-line/70 bg-black/20 px-3 py-6 text-center text-[12px] text-cinema-muted italic">
                           Nenhuma pergunta ainda — comece por uma categoria.
                         </p>
                       ) : (
                         <ul className="flex max-h-64 flex-col gap-2 overflow-y-auto pr-1 sm:max-h-80">
                           {history.map((h) => (
                             <li key={h.key} className="whoami-history-row">
-                              <span className="min-w-0 flex-1 text-[0.9375rem] text-white/90">
+                              <span className="min-w-0 flex-1 text-[13px] text-white/90">
                                 {h.text}
                               </span>
                               <span
@@ -1028,11 +1028,11 @@ export function WhoAmIScreen({
                         <h2 className="font-display text-xl leading-none text-cinema-gold tracking-wide sm:text-2xl">
                           SEU PALPITE
                         </h2>
-                        <span className="shrink-0 text-[0.75rem] font-bold tracking-wide text-cinema-muted uppercase">
+                        <span className="shrink-0 text-[10px] font-bold tracking-wide text-cinema-muted uppercase">
                           {wrong}/{maxWrong} erro{maxWrong === 1 ? '' : 's'}
                         </span>
                       </div>
-                      <p className="mt-1 mb-3 text-[0.8125rem] text-cinema-muted">
+                      <p className="mt-1 mb-3 text-[11px] text-cinema-muted">
                         Acha que já descobriu? Digite o nome do filme ·{' '}
                         {wrongLeft} chute{wrongLeft === 1 ? '' : 's'} restante
                         {wrongLeft === 1 ? '' : 's'}.
@@ -1135,7 +1135,7 @@ export function WhoAmIScreen({
                       <IconExit />
                       DESISTIR
                     </button>
-                    <p className="text-[0.8125rem] text-cinema-muted">
+                    <p className="text-[11px] text-cinema-muted">
                       Revele o filme e encerre a partida.
                     </p>
                   </div>
@@ -1152,7 +1152,7 @@ export function WhoAmIScreen({
             ★
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[0.75rem] font-bold tracking-[0.14em] text-cinema-gold uppercase">
+            <p className="text-[10px] font-bold tracking-[0.14em] text-cinema-gold uppercase">
               Categoria desbloqueada
               {unlockNotice.askBonus
                 ? ` · +${unlockNotice.askBonus} perguntas`
@@ -1161,13 +1161,13 @@ export function WhoAmIScreen({
             <p className="truncate font-display text-xl leading-none text-white">
               {unlockNotice.titles.join(' · ')}
             </p>
-            <p className="mt-0.5 text-[0.8125rem] text-cinema-muted">
+            <p className="mt-0.5 text-[11px] text-cinema-muted">
               Abra a carta marcada como NOVO pra continuar.
             </p>
           </div>
           <button
             type="button"
-            className="shrink-0 border border-cinema-line px-2 py-1 text-[0.75rem] font-bold uppercase text-cinema-muted hover:border-cinema-gold hover:text-cinema-gold"
+            className="shrink-0 border border-cinema-line px-2 py-1 text-[10px] font-bold uppercase text-cinema-muted hover:border-cinema-gold hover:text-cinema-gold"
             onClick={() => setUnlockNotice(null)}
           >
             OK

@@ -57,6 +57,12 @@ const CLIP_BY_TITLE = [
   ['Stay Alive', '/clips/stay-alive.mp4', 2006],
   ['Scary Movie', '/clips/scary-movie-6.mp4', 2026],
   ['Ice Cream Man', '/clips/ice-cream-man.mp4', 2026],
+  ['Charlie and the Chocolate Factory', '/clips/charlie-and-the-chocolate-factory.mp4', 2005],
+  ['Corpse Bride', '/clips/corpse-bride.mp4', 2005],
+  ['Jumanji', '/clips/jumanji.mp4', 1995],
+  ['The Mask', '/clips/the-mask.mp4', 1994],
+  ['Little Man', '/clips/little-man.mp4', 2006],
+  ['Scooby-Doo', '/clips/scooby-doo.mp4', 2002],
   // Domínio público (Internet Archive) — scripts/clips/manifest.json
   ['A Trip to the Moon', '/clips/a-trip-to-the-moon.mp4', 1902],
   ['The Great Train Robbery', '/clips/the-great-train-robbery.mp4', 1903],
