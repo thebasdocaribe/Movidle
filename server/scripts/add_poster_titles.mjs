@@ -3,6 +3,7 @@
  *
  *   node scripts/add_poster_titles.mjs
  *   node scripts/add_poster_titles.mjs --dry-run
+ *   node scripts/add_poster_titles.mjs --want lista.json   (usa a lista do arquivo em vez da WANT abaixo)
  */
 import dotenv from 'dotenv'
 import fs from 'fs'
@@ -20,7 +21,7 @@ const PERSON_IMG = 'https://image.tmdb.org/t/p/w185'
 const dryRun = process.argv.includes('--dry-run')
 
 /** query/year ou tmdbId forçado + aliases PT extras */
-const WANT = [
+const WANT_DEFAULT = [
   {
     tmdbId: 608654,
     aliases: ['Banana Split Movie', 'The Banana Splits Movie', 'Banana Splits'],
@@ -141,6 +142,12 @@ const WANT = [
   },
   { tmdbId: 11962, aliases: ['Joe e as Baratas', "Joe's Apartment"] },
 ]
+
+const wantArg = process.argv.indexOf('--want')
+const WANT =
+  wantArg > -1
+    ? JSON.parse(fs.readFileSync(path.resolve(process.argv[wantArg + 1]), 'utf8'))
+    : WANT_DEFAULT
 
 function apiKey() {
   const k = process.env.TMDB_API_KEY?.trim()
