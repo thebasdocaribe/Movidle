@@ -1,6 +1,6 @@
 {
-  "exportedAt": "2026-11-10T19:52:03.009Z",
-  "count": 259,
+  "exportedAt": "2026-11-30T12:38:16.627Z",
+  "count": 310,
   "characters": [
     {
       "id": "cddf5c60-256a-47d7-8f14-1ada758018bb",
@@ -799,8 +799,8 @@
           "label": "Pernas"
         },
         "1": {
-          "x": 84.23853260472626,
-          "y": 76.8048074035902,
+          "x": 80.29061691802706,
+          "y": 61.999977409622204,
           "zoom": 3.4,
           "label": "Mão"
         },
@@ -891,8 +891,8 @@
           "label": "Pernas"
         },
         "1": {
-          "x": 34.49480097635755,
-          "y": 56.07809059279059,
+          "x": 40.41667450640636,
+          "y": 54.893710970386486,
           "zoom": 3.4,
           "label": "Mão"
         },
@@ -1023,7 +1023,7 @@
       "movieId": null,
       "cropJson": {
         "0": {
-          "x": 76.30470957839573,
+          "x": 74.72553727967478,
           "y": 100,
           "zoom": 3.4,
           "label": "Pernas"
@@ -1047,7 +1047,7 @@
           "label": "Busto"
         },
         "4": {
-          "x": 53.79755572264273,
+          "x": 55.17847549838322,
           "y": 2.0624676984496695,
           "zoom": 2.6,
           "label": "Rosto"
@@ -1431,7 +1431,7 @@
     {
       "id": "26650527-0017-4375-aa9d-7f8a1dd7ba81",
       "name": "Bob Parr",
-      "namePt": "Senhor incrivel",
+      "namePt": "Beto Pêra",
       "filmTitle": "The Incredibles",
       "imagePath": "/characters/beto-pera.jpg",
       "movieId": null,
@@ -1521,6 +1521,52 @@
       }
     },
     {
+      "id": "0c47e85e-f7d1-4be7-9e15-25215f093d8f",
+      "name": "Bugs Bunny",
+      "namePt": "Pernalonga",
+      "filmTitle": "Space Jam",
+      "imagePath": "/characters/pernalonga.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 65.57542860962835,
+          "y": 100,
+          "zoom": 3.35,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 81.47500367211936,
+          "y": 70.2906799472065,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 39.82035885294064,
+          "y": 2.9954236077847614,
+          "zoom": 4.1,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 56.12823373465948,
+          "y": 72.81245864625578,
+          "zoom": 2.6,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 43.09529576387206,
+          "y": 18.633905672200108,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
       "id": "254379d7-593f-4f91-bbdd-0d753de253a4",
       "name": "Butterball",
       "namePt": "Butterball",
@@ -1535,8 +1581,8 @@
           "label": "Pernas"
         },
         "1": {
-          "x": 78.31662895447111,
-          "y": 54.0053895442195,
+          "x": 77.5270578652138,
+          "y": 52.228803167829994,
           "zoom": 3.4,
           "label": "Mão"
         },
@@ -2660,6 +2706,52 @@
           "x": 48.89470578089659,
           "y": 1.8132139606936675,
           "zoom": 5.1,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "5099cddb-f9e0-4c84-960b-66d5df41d20d",
+      "name": "Daffy Duck",
+      "namePt": "Patolino",
+      "filmTitle": "Space Jam",
+      "imagePath": "/characters/patolino.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 7.936115284348286,
+          "y": 97.6656862396966,
+          "zoom": 2.1,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 47.12814924591882,
+          "y": 15.512831559902693,
+          "zoom": 2.85,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 58.42453220134838,
+          "y": 29.819399208647706,
+          "zoom": 7.8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 84.33668464698138,
+          "y": 100,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 75.54741094154467,
+          "y": 44.785746968619165,
+          "zoom": 2.6,
           "label": "Rosto"
         },
         "5": {
@@ -5983,6 +6075,52 @@
       }
     },
     {
+      "id": "9a5f746f-440d-40f6-b393-addd343c1412",
+      "name": "Jack-Jack Parr",
+      "namePt": "Zezé",
+      "filmTitle": "The Incredibles",
+      "imagePath": "/characters/zeze.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 61.408403534500714,
+          "y": 100,
+          "zoom": 4.2,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 77.52711810562651,
+          "y": 63.184413507970795,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 28.68121914757667,
+          "y": 0,
+          "zoom": 3.4,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 32.62763729051229,
+          "y": 98.22269288482246,
+          "zoom": 2.5,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 41.714375988131565,
+          "y": 31.062513784581405,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
       "id": "27dd6aa6-d7f0-4fe7-b756-a5ae39e2b62f",
       "name": "Jack Dawson",
       "namePt": "Jack Dawson",
@@ -6294,6 +6432,52 @@
           "x": 49.44609117801202,
           "y": 4.194115842074152,
           "zoom": 3.95,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "15888ec7-2cfe-423e-af20-4918b724842c",
+      "name": "James P. Sullivan",
+      "namePt": "Sullivan",
+      "filmTitle": "Monsters, Inc.",
+      "imagePath": "/characters/sullivan.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 62.72477581441726,
+          "y": 93.31637690738884,
+          "zoom": 3.6,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 85.02810369398357,
+          "y": 64.6648626218009,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 67.25670136950832,
+          "y": 15.282363034797239,
+          "zoom": 6.95,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 68.42456353243891,
+          "y": 66.30175826601499,
+          "zoom": 2.85,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 64.84507196470489,
+          "y": 13.45536587614965,
+          "zoom": 2.6,
           "label": "Rosto"
         },
         "5": {
@@ -7823,6 +8007,98 @@
       }
     },
     {
+      "id": "c3911ab1-7d1e-42e3-b2e3-deee7d580b1f",
+      "name": "Lightning McQueen",
+      "namePt": "Relâmpago McQueen",
+      "filmTitle": "Cars",
+      "imagePath": "/characters/relampago-mcqueen.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 23.670187887514,
+          "y": 67.24604082849159,
+          "zoom": 3,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 37.258329908964456,
+          "y": 77.1009220757718,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 57.10626028414111,
+          "y": 21.0282436175785,
+          "zoom": 3.4,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 22.36315470134165,
+          "y": 53.49352480567404,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 69.33319293264334,
+          "y": 65.75898920485082,
+          "zoom": 1.65,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "9373a681-d8b2-42d8-b3b6-6175c9643fb4",
+      "name": "Lil Zé",
+      "namePt": "Zé Pequeno",
+      "filmTitle": "City of God",
+      "imagePath": "/characters/ze-pequeno.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 85.37062035035737,
+          "y": 100,
+          "zoom": 2.1,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 42.25357956607944,
+          "y": 84.48452122421384,
+          "zoom": 2.2,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 54.8143049925962,
+          "y": 5.743280862632054,
+          "zoom": 7.9,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 50.2791768339235,
+          "y": 100,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 48.96428382883826,
+          "y": 8.276747061249928,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
       "id": "d76fdb70-83c4-4c63-9b98-082cf0a61f1f",
       "name": "Linguini",
       "namePt": "Linguini",
@@ -7996,6 +8272,52 @@
           "x": 50.41626684661468,
           "y": 9.68044296297426,
           "zoom": 3.75,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "02391e8b-168a-44af-895b-7777d3521013",
+      "name": "Lord Voldemort",
+      "namePt": "Voldemort",
+      "filmTitle": "Harry Potter",
+      "imagePath": "/characters/voldemort.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 17.96858697158281,
+          "y": 100,
+          "zoom": 4.2,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 21.80599287067567,
+          "y": 34.166926388453504,
+          "zoom": 4.95,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 29.470850477246675,
+          "y": 0,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 19.292422510204712,
+          "y": 45.32801697813414,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 27.972218602047622,
+          "y": 7.411400517578563,
+          "zoom": 4.85,
           "label": "Rosto"
         },
         "5": {
@@ -8835,6 +9157,52 @@
       }
     },
     {
+      "id": "16f03477-7971-4d36-a8cf-3386c3b3101f",
+      "name": "Morticia Addams",
+      "namePt": "Morticia Addams",
+      "filmTitle": "The Addams Family",
+      "imagePath": "/characters/morticia-addams.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 49.472102597361264,
+          "y": 100,
+          "zoom": 1.7,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 29.311812855557985,
+          "y": 35.06592251145804,
+          "zoom": 3.15,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 29.882090949898917,
+          "y": 6.699894847627477,
+          "zoom": 6.8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 57.25812912156356,
+          "y": 39.25622828720399,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 30.321603462777905,
+          "y": 11.642851266405978,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
       "id": "9b5b4c22-a646-460c-ad79-46f0bafc9d85",
       "name": "Mr. Freeze",
       "namePt": "Dr. Frio",
@@ -8889,7 +9257,7 @@
       "movieId": null,
       "cropJson": {
         "0": {
-          "x": 70.0410173242797,
+          "x": 71.71666017194228,
           "y": 100,
           "zoom": 2.45,
           "label": "Pernas"
@@ -8973,6 +9341,144 @@
       }
     },
     {
+      "id": "1b35243a-271d-455a-9385-4973648c93aa",
+      "name": "Mufasa",
+      "namePt": "Mufasa",
+      "filmTitle": "The Lion King",
+      "imagePath": "/characters/mufasa.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 68.31368828824874,
+          "y": 99.72419740826018,
+          "zoom": 2.95,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 43.574988983641916,
+          "y": 100,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 50,
+          "y": 8,
+          "zoom": 3.4,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 58.37479386085326,
+          "y": 100,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 33.08344301425889,
+          "y": 20.18747551290017,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "d5d50440-42d5-4eca-a466-e7e9d847d0c4",
+      "name": "Mulan",
+      "namePt": "Mulan",
+      "filmTitle": "Mulan",
+      "imagePath": "/characters/mulan.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 32.851228248642556,
+          "y": 100,
+          "zoom": 2.2,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 25.414582848866836,
+          "y": 42.7537210078416,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 90.09140961047413,
+          "y": 24.46033303003513,
+          "zoom": 6.15,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 100,
+          "y": 66.89333047473832,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 80.3807091747055,
+          "y": 21.223234834362284,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "b66a8560-b32a-4dfa-86d2-bae8f18ec45c",
+      "name": "Mushu",
+      "namePt": "Mushu",
+      "filmTitle": "Mulan",
+      "imagePath": "/characters/mushu.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 40.78546099405964,
+          "y": 100,
+          "zoom": 4.2,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 26.204153938124136,
+          "y": 52.8209873314376,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 62.740510831304775,
+          "y": 5.119418011226868,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 48.60420102319112,
+          "y": 71.70887490465516,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 75.5473846021883,
+          "y": 14.49108568818713,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
       "id": "437a1446-21e3-4a02-bf31-f8771bb3df43",
       "name": "Nancy Thompson",
       "namePt": "Nancy Thompson",
@@ -8981,7 +9487,7 @@
       "movieId": null,
       "cropJson": {
         "0": {
-          "x": 35.7372655870588,
+          "x": 37.06403569854741,
           "y": 100,
           "zoom": 2.4,
           "label": "Pernas"
@@ -9203,6 +9709,98 @@
       }
     },
     {
+      "id": "4ecfeb54-13c9-48c0-be48-587e554fede8",
+      "name": "Oh Dae-su",
+      "namePt": "Oh Dae-su",
+      "filmTitle": "Oldboy",
+      "imagePath": "/characters/oh-dae-su.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 82.13858690263427,
+          "y": 100,
+          "zoom": 2.55,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 60.551038484531034,
+          "y": 30.021558176878003,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 96.30642832779286,
+          "y": 4.155282738170148,
+          "zoom": 4.65,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 92.43230167391114,
+          "y": 87.20242367104319,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 92.07670298003387,
+          "y": 7.324026620467758,
+          "zoom": 3.5,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "8f1e0e22-bbe8-4ef4-af86-7a034d63a64c",
+      "name": "Other Mother",
+      "namePt": "Outra Mãe",
+      "filmTitle": "Coraline",
+      "imagePath": "/characters/outra-mae.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 54.975368938555995,
+          "y": 99.96067079575334,
+          "zoom": 2.4,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 0,
+          "y": 100,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 34.25481486294804,
+          "y": 3.1793436211448185,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 49.44168892855731,
+          "y": 76.10568189677377,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 48.746436322921596,
+          "y": 0,
+          "zoom": 4.5,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
       "id": "a6c3818f-ecc7-4403-995c-9e7fb187ba53",
       "name": "Pamela Voorhees",
       "namePt": "Pamela Voorhees",
@@ -9237,6 +9835,98 @@
         "4": {
           "x": 58.97611023909505,
           "y": 2.8392624961558646,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "176a711f-ca86-49c4-b71a-f157774da33e",
+      "name": "Patrick Bateman",
+      "namePt": "Patrick Bateman",
+      "filmTitle": "American Psycho",
+      "imagePath": "/characters/patrick-bateman.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 22.528634312564254,
+          "y": 100,
+          "zoom": 3.15,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 98.84583871763714,
+          "y": 30.909857012667203,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 68.451520201822,
+          "y": 2.7251417746790696,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 69.26200884140077,
+          "y": 41.97806156741573,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 57.59516412399819,
+          "y": 0,
+          "zoom": 4.2,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "1dd27930-6e45-44b7-bda8-450c96a7b907",
+      "name": "Pennywise",
+      "namePt": "Pennywise",
+      "filmTitle": "It",
+      "imagePath": "/characters/pennywise.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 61.05925302188538,
+          "y": 100,
+          "zoom": 2.45,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 65.68337104552889,
+          "y": 59.9273441321845,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 60.90041327457068,
+          "y": 0.7329437168365773,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 62.0038797198372,
+          "y": 86.57427757982254,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 61.047516242062166,
+          "y": 6.464262083574731,
           "zoom": 2.6,
           "label": "Rosto"
         },
@@ -9330,6 +10020,52 @@
           "x": 35.86375782712495,
           "y": 15.519029610505198,
           "zoom": 4.1,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "4a012bd5-9c33-4901-863f-b4973d91e4ed",
+      "name": "Peter Parker",
+      "namePt": "Peter Parker",
+      "filmTitle": "Spider-Man",
+      "imagePath": "/characters/peter-parker.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 36.66738210795931,
+          "y": 97.66965511630606,
+          "zoom": 2.6,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 21.46666716216763,
+          "y": 44.8263768756571,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 34.49243903172019,
+          "y": 0,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 50,
+          "y": 38,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 46.20239159864454,
+          "y": 0,
+          "zoom": 4.65,
           "label": "Rosto"
         },
         "5": {
@@ -9847,6 +10583,98 @@
       }
     },
     {
+      "id": "ca4c683f-c47a-4300-86ca-9331a2c2bb52",
+      "name": "Raiden",
+      "namePt": "Raiden",
+      "filmTitle": "Mortal Kombat",
+      "imagePath": "/characters/raiden.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 90.22976191379571,
+          "y": 100,
+          "zoom": 1.55,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 55.418766163945875,
+          "y": 42.161525549045095,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 48.8156132459077,
+          "y": 8,
+          "zoom": 3.4,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 56.420641216197374,
+          "y": 69.82454046075385,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 60.01180007090042,
+          "y": 0,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "d9e0dff0-3b36-4c18-8ae7-894315281d36",
+      "name": "Raphael",
+      "namePt": "Raphael",
+      "filmTitle": "Teenage Mutant Ninja Turtles",
+      "imagePath": "/characters/raphael.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 66.14586538815884,
+          "y": 93.5785661094096,
+          "zoom": 3.65,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 69.63125661202174,
+          "y": 61.703930508574,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 50,
+          "y": 6.1832272661947165,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 51.116664739289696,
+          "y": 69.4057870491463,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 50,
+          "y": 17.598205614874942,
+          "zoom": 4.15,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
       "id": "826097e2-268d-497e-b0ac-6cd449796c2f",
       "name": "Regan MacNeil",
       "namePt": "Regan MacNeil",
@@ -9881,6 +10709,52 @@
         "4": {
           "x": 48.273823940968015,
           "y": 5.687477163224699,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "276f04ef-7db5-4d99-8f4b-6d981afac113",
+      "name": "Remy",
+      "namePt": "Remy",
+      "filmTitle": "Ratatouille",
+      "imagePath": "/characters/remy.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 99.5609319807852,
+          "y": 100,
+          "zoom": 2.35,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 53.44477820038992,
+          "y": 73.8438639951744,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 45.242795623539195,
+          "y": 0,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 55.02488483579282,
+          "y": 90.13361768324938,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 46.54764788193603,
+          "y": 2.0624676984496695,
           "zoom": 2.6,
           "label": "Rosto"
         },
@@ -10215,6 +11089,52 @@
       }
     },
     {
+      "id": "3336c7ac-759e-41e6-8c5d-30fa192a30d7",
+      "name": "Ron Weasley",
+      "namePt": "Ron Weasley",
+      "filmTitle": "Harry Potter",
+      "imagePath": "/characters/ron-weasley.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 61.84721661229803,
+          "y": 100,
+          "zoom": 3.6,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 56.60312279783183,
+          "y": 75.62043907637499,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 59.094710034316435,
+          "y": 3.6852519240859785,
+          "zoom": 6.65,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 66.19123405385952,
+          "y": 91.80859938206092,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 60.01185274961317,
+          "y": 8.017831924274796,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
       "id": "2c5be739-1329-4980-ab15-04db2793d72a",
       "name": "Rose DeWitt Bukater",
       "namePt": "Rose",
@@ -10353,6 +11273,144 @@
       }
     },
     {
+      "id": "0a71c846-4cbf-4979-92f1-49cbdea4d0ac",
+      "name": "Russell",
+      "namePt": "Russell",
+      "filmTitle": "Up",
+      "imagePath": "/characters/russell.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 50,
+          "y": 92,
+          "zoom": 4.2,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 31.094549308373985,
+          "y": 61.90930654328049,
+          "zoom": 4.8,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 53.1583445974419,
+          "y": 24.8775084521613,
+          "zoom": 3.4,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 47.20840204638225,
+          "y": 97.46162667447885,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 42.40483587600181,
+          "y": 49.44646636807551,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "8afcf99d-852b-460c-8126-936b23375b00",
+      "name": "Samara Morgan",
+      "namePt": "Samara",
+      "filmTitle": "The Ring",
+      "imagePath": "/characters/samara.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 52.314891263376964,
+          "y": 100,
+          "zoom": 3.5,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 60.598930420841384,
+          "y": 51.568504674648466,
+          "zoom": 4.7,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 54.47780167745834,
+          "y": 3.1489560025859005,
+          "zoom": 5.4,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 54.241506581072784,
+          "y": 50.89170027795512,
+          "zoom": 3.15,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 54.833324572517206,
+          "y": 12.419626309399852,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "8d339649-4f49-4165-a8ba-027571b66e52",
+      "name": "Samwise Gamgee",
+      "namePt": "Sam",
+      "filmTitle": "The Lord of the Rings",
+      "imagePath": "/characters/sam.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 66.67385917742916,
+          "y": 100,
+          "zoom": 4.2,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 34.49480097635755,
+          "y": 58.7429306242137,
+          "zoom": 5.6,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 45.155320542093634,
+          "y": 14.81287176272653,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 57.53730595548707,
+          "y": 78.82752316389019,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 41.62056980995464,
+          "y": 21.260641167428226,
+          "zoom": 5.3,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
       "id": "30fbda1a-14c7-44b1-ad23-e9c2cb24c5b1",
       "name": "Sandy Olsson",
       "namePt": "Sandy",
@@ -10388,6 +11446,52 @@
           "x": 53.79760840135546,
           "y": 3.61602766179358,
           "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "f153b3e7-43c9-4758-b3ae-234efd81fc39",
+      "name": "Sara Goldfarb",
+      "namePt": "Sara Goldfarb",
+      "filmTitle": "Requiem for a Dream",
+      "imagePath": "/characters/sara-goldfarb.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 46.05091663698809,
+          "y": 84.75995211716251,
+          "zoom": 4.2,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 49.89164805831936,
+          "y": 65.0126026359595,
+          "zoom": 4.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 50,
+          "y": 15.244328409083895,
+          "zoom": 7.95,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 50.67746244294651,
+          "y": 61.63741275069553,
+          "zoom": 2.55,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 50,
+          "y": 22,
+          "zoom": 4.15,
           "label": "Rosto"
         },
         "5": {
@@ -10445,6 +11549,98 @@
       }
     },
     {
+      "id": "b1b2372d-7b76-4450-ac56-3190c94279c8",
+      "name": "Saruman",
+      "namePt": "Saruman",
+      "filmTitle": "The Lord of the Rings",
+      "imagePath": "/characters/saruman.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 42.06942354568308,
+          "y": 100,
+          "zoom": 1.75,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 34.099985311522545,
+          "y": 21.4347635574899,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 49.76245215372166,
+          "y": 0,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 44.416804092764494,
+          "y": 29.834492172460095,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 52.07140600296711,
+          "y": 4.910692242874667,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "fe8556e8-59fb-4fd5-a2a4-6146071eb36b",
+      "name": "Sauron",
+      "namePt": "Sauron",
+      "filmTitle": "The Lord of the Rings",
+      "imagePath": "/characters/sauron.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 44.21915838939833,
+          "y": 100,
+          "zoom": 2.25,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 100,
+          "y": 100,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 48.90824541449366,
+          "y": 3.0871964167142023,
+          "zoom": 6.5,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 43.858493021321806,
+          "y": 92.22733681985915,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 46.202417938000906,
+          "y": 2.839232864087389,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
       "id": "33073afd-4c03-49b7-bb59-e607d0c62658",
       "name": "Scarecrow",
       "namePt": "Espantalho",
@@ -10480,6 +11676,52 @@
           "x": 51.03571617116174,
           "y": 10.607141331724655,
           "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "f8c911dc-f947-46e1-b19b-26266af6c9f2",
+      "name": "Scorpion",
+      "namePt": "Scorpion",
+      "filmTitle": "Mortal Kombat",
+      "imagePath": "/characters/scorpion.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 36.83641110778544,
+          "y": 88.70908283932906,
+          "zoom": 4.2,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 15.939549056541123,
+          "y": 28.837178554473898,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 68.16037601456873,
+          "y": 0,
+          "zoom": 7.9,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 70.5281348524444,
+          "y": 32.541401818052854,
+          "zoom": 2.35,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 62.05667010050312,
+          "y": 2.755245993895147,
+          "zoom": 4.6,
           "label": "Rosto"
         },
         "5": {
@@ -10537,6 +11779,52 @@
       }
     },
     {
+      "id": "487664f7-b3e3-426f-844d-cac2b4a61f66",
+      "name": "Seth",
+      "namePt": "Seth",
+      "filmTitle": "Superbad",
+      "imagePath": "/characters/seth.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 47.36728891690463,
+          "y": 100,
+          "zoom": 4.2,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 75.5102702852146,
+          "y": 47.84902984592371,
+          "zoom": 4.2,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 56.036872102066766,
+          "y": 0,
+          "zoom": 7.95,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 51.8814536977565,
+          "y": 39.84141249695304,
+          "zoom": 2.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 54.142838345290585,
+          "y": 9.312486627999725,
+          "zoom": 3.9,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
       "id": "62654fc3-016b-4530-b270-41bed74bd8d8",
       "name": "Seth Brundle",
       "namePt": "Seth Brundle",
@@ -10583,6 +11871,98 @@
       }
     },
     {
+      "id": "27c41079-3ab7-4e62-838e-aa3ce3f6e7ee",
+      "name": "Sherman Klump",
+      "namePt": "Sherman Klump",
+      "filmTitle": "The Nutty Professor",
+      "imagePath": "/characters/sherman-klump.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 30.504742344873613,
+          "y": 100,
+          "zoom": 2.7,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 33.310414222265244,
+          "y": 25.876212555680297,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 53.47624879393574,
+          "y": 0,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 56.141549575082514,
+          "y": 32.556333439576505,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 47.58336405309777,
+          "y": 0,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "f5e6f132-a182-4a3e-b007-2338cc5f40be",
+      "name": "Shrek",
+      "namePt": "Shrek",
+      "filmTitle": "Shrek",
+      "imagePath": "/characters/shrek.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 16.213468567344364,
+          "y": 95.62001766446845,
+          "zoom": 4.2,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 52.26042156650397,
+          "y": 68.218024079391,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 21.12665330032579,
+          "y": 4.383918460181599,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 22.08397786741814,
+          "y": 95.57727625676822,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 19.964547108585986,
+          "y": 11.383906497362371,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
       "id": "219344b4-7087-436f-a6a0-dcc7ea84cd50",
       "name": "Sidney Prescott",
       "namePt": "Sidney Prescott",
@@ -10617,6 +11997,98 @@
         "4": {
           "x": 44.47621553961255,
           "y": 3.8749526761248703,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "16db9ac0-13a6-45d8-bf67-1d1c6cd6fd51",
+      "name": "Simba",
+      "namePt": "Simba",
+      "filmTitle": "The Lion King",
+      "imagePath": "/characters/simba.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 26.26609960059389,
+          "y": 91.44373983792947,
+          "zoom": 3,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 77.52711810562651,
+          "y": 100,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 73.58742016947545,
+          "y": 0,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 37.71698604264361,
+          "y": 100,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 77.27361333993302,
+          "y": 10.607101822300022,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "88d7d0dc-8ce9-403a-bb6d-5bd437f553a7",
+      "name": "Sirius Black",
+      "namePt": "Sirius Black",
+      "filmTitle": "Harry Potter",
+      "imagePath": "/characters/sirius-black.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 28.674316248180666,
+          "y": 100,
+          "zoom": 3.55,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 89.37083504551777,
+          "y": 100,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 69.87708244926094,
+          "y": 0,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 85.7324623255881,
+          "y": 59.77469818931263,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 68.98793664935185,
+          "y": 0,
           "zoom": 2.6,
           "label": "Rosto"
         },
@@ -10683,21 +12155,21 @@
       "movieId": null,
       "cropJson": {
         "0": {
-          "x": 82.71847306816599,
+          "x": 83.42208575479617,
           "y": 100,
-          "zoom": 2.7,
+          "zoom": 3.6,
           "label": "Pernas"
         },
         "1": {
-          "x": 46.338548036455165,
-          "y": 84.7994404497485,
+          "x": 45.548916706785164,
+          "y": 86.8721189079418,
           "zoom": 3.4,
           "label": "Mão"
         },
         "2": {
-          "x": 61.84374706009761,
-          "y": 1.1897804618125,
-          "zoom": 3.4,
+          "x": 64.27730490254471,
+          "y": 21.520932039589574,
+          "zoom": 7.75,
           "label": "Cabelo"
         },
         "3": {
@@ -10707,9 +12179,9 @@
           "label": "Busto"
         },
         "4": {
-          "x": 68.6427330447731,
+          "x": 66.58352950091779,
           "y": 29.508924189169026,
-          "zoom": 2.6,
+          "zoom": 3.7,
           "label": "Rosto"
         },
         "5": {
@@ -10767,6 +12239,144 @@
       }
     },
     {
+      "id": "c46f9a0b-337d-4186-97c1-bf4d96570150",
+      "name": "Spawn",
+      "namePt": "Spawn",
+      "filmTitle": "Spawn",
+      "imagePath": "/characters/spawn.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 50,
+          "y": 92,
+          "zoom": 2.9,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 18.70313822956073,
+          "y": 51.932699790837304,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 49.21049119511125,
+          "y": 4.08772998804746,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 51.67493321432806,
+          "y": 62.49652348261971,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 47.58336405309777,
+          "y": 10.607141331724655,
+          "zoom": 3.8,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "700902e2-45db-49e0-9a31-14ff1a54c537",
+      "name": "Stan Marsh",
+      "namePt": "Stan",
+      "filmTitle": "South Park: Bigger, Longer & Uncut",
+      "imagePath": "/characters/stan.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 21.69010194964288,
+          "y": 100,
+          "zoom": 3.25,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 1.3322730638365954,
+          "y": 90.1291769885392,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 50,
+          "y": 8,
+          "zoom": 3.4,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 46.33454041507209,
+          "y": 100,
+          "zoom": 2.6,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 48.61902754554677,
+          "y": 48.928616339412926,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "4866e3f0-93fd-47f3-8d6d-eed3d6209a16",
+      "name": "Stanley Ipkiss",
+      "namePt": "Stanley Ipkiss",
+      "filmTitle": "The Mask",
+      "imagePath": "/characters/stanley-ipkiss.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 24.989194495487407,
+          "y": 100,
+          "zoom": 4.2,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 54.869973611184975,
+          "y": 41.95470531769503,
+          "zoom": 5.25,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 56.51409702730131,
+          "y": 8,
+          "zoom": 7.65,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 45.96593782835523,
+          "y": 39.21021213350878,
+          "zoom": 3.55,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 45.25090734081652,
+          "y": 17.258747365807775,
+          "zoom": 4.7,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
       "id": "3bd58baf-a345-4c35-8ef0-0f5f2a3eb340",
       "name": "Stripe",
       "namePt": "Stripe",
@@ -10802,6 +12412,98 @@
           "x": 46.20244427735727,
           "y": 29.767868958212635,
           "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "e8f62da2-66d0-4a38-8aae-32877cdd993f",
+      "name": "Stuart Little",
+      "namePt": "Stuart Little",
+      "filmTitle": "Stuart Little",
+      "imagePath": "/characters/stuart-little.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 52.750984861140005,
+          "y": 100,
+          "zoom": 3.25,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 29.770213961685208,
+          "y": 21.759117995096254,
+          "zoom": 6.85,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 50.95269608136211,
+          "y": 11.929964650900178,
+          "zoom": 4.95,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 41.34602930522323,
+          "y": 100,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 40.67865981696983,
+          "y": 16.044625896818722,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "6fa9cfc9-fc23-4ca8-b169-d9a36e7f7616",
+      "name": "Sub-Zero",
+      "namePt": "Sub-Zero",
+      "filmTitle": "Mortal Kombat",
+      "imagePath": "/characters/sub-zero.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 100,
+          "y": 100,
+          "zoom": 1.7,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 84.63334826956127,
+          "y": 15.808923641706492,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 45.68770250706209,
+          "y": 3.633545467610568,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 37.9961202801628,
+          "y": 44.90925557962192,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 46.29335492952349,
+          "y": 8.155370401045918,
+          "zoom": 4.15,
           "label": "Rosto"
         },
         "5": {
@@ -10893,6 +12595,52 @@
         "4": {
           "x": 53.79755572264273,
           "y": 13.973196150099916,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "8fa5ad43-0f65-4cd3-b5ae-b461ddf0c741",
+      "name": "Syndrome",
+      "namePt": "Síndrome",
+      "filmTitle": "The Incredibles",
+      "imagePath": "/characters/sindrome.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 28.938244381761614,
+          "y": 100,
+          "zoom": 4.2,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 15.150038207696518,
+          "y": 34.166926388453504,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 50,
+          "y": 8,
+          "zoom": 3.4,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 56.69983934832304,
+          "y": 76.94317274617954,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 50,
+          "y": 22,
           "zoom": 2.6,
           "label": "Rosto"
         },
@@ -10997,6 +12745,52 @@
       }
     },
     {
+      "id": "3f41d178-de93-4949-b84b-a54a9297f79f",
+      "name": "Tarzan",
+      "namePt": "Tarzan",
+      "filmTitle": "Tarzan",
+      "imagePath": "/characters/tarzan.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 17.968653925058213,
+          "y": 77.19081628442811,
+          "zoom": 2.95,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 43.96977452827056,
+          "y": 16.105038313888095,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 98.82733749569539,
+          "y": 20.62887368398625,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 74.63854244987466,
+          "y": 52.066153123814985,
+          "zoom": 2.95,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 100,
+          "y": 27.369304530549577,
+          "zoom": 4.05,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
       "id": "c2d00f3e-9e82-4012-b82e-312ecbef5ff8",
       "name": "Tetsuo",
       "namePt": "Tetsuo",
@@ -11005,9 +12799,9 @@
       "movieId": null,
       "cropJson": {
         "0": {
-          "x": 72.61968838856349,
+          "x": 65.44412750807909,
           "y": 100,
-          "zoom": 1.95,
+          "zoom": 2.55,
           "label": "Pernas"
         },
         "1": {
@@ -11023,8 +12817,8 @@
           "label": "Cabelo"
         },
         "3": {
-          "x": 49.270793085026455,
-          "y": 65.07249126839841,
+          "x": 48.17695489510543,
+          "y": 65.34594656135162,
           "zoom": 2.9,
           "label": "Busto"
         },
@@ -11032,6 +12826,52 @@
           "x": 42.40483587600181,
           "y": 15.52677586815614,
           "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "5c40254d-344d-4217-8db0-7ef8549860ad",
+      "name": "The Bride",
+      "namePt": "Noiva de Frankenstein",
+      "filmTitle": "Bride of Frankenstein",
+      "imagePath": "/characters/noiva-de-frankenstein.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 50,
+          "y": 92,
+          "zoom": 2.75,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 70.8156132459077,
+          "y": 58.150723870228305,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 50,
+          "y": 8,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 49.42024696815553,
+          "y": 43.50611085776501,
+          "zoom": 2.95,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 49.57808833632965,
+          "y": 15.555578091812736,
+          "zoom": 5.15,
           "label": "Rosto"
         },
         "5": {
@@ -11135,6 +12975,52 @@
       }
     },
     {
+      "id": "b30fd1ac-93e4-4d45-b3cb-71830d225e95",
+      "name": "The Penguin",
+      "namePt": "Penguin",
+      "filmTitle": "Batman Returns",
+      "imagePath": "/characters/penguin.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 61.84725008903573,
+          "y": 93.97452769938151,
+          "zoom": 4.2,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 80.29064703823342,
+          "y": 45.1225141382165,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 36.67715459190122,
+          "y": 16.175477302123777,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 45.07716573491894,
+          "y": 49.13714154012785,
+          "zoom": 2.4,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 49.17074531607347,
+          "y": 12.574434444220362,
+          "zoom": 4.35,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
       "id": "295c89cd-da24-4afc-b98a-36bd846a06e8",
       "name": "The Riddler",
       "namePt": "Charada",
@@ -11170,6 +13056,98 @@
           "x": 63.03848196628003,
           "y": 25.27556848866483,
           "zoom": 3.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "65776907-d88d-4d32-8f71-48787bf303c7",
+      "name": "Tiffany Valentine",
+      "namePt": "Tiffany",
+      "filmTitle": "Bride of Chucky",
+      "imagePath": "/characters/tiffany.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 38.41469606928591,
+          "y": 93.06168859591439,
+          "zoom": 3.55,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 89.37080492531143,
+          "y": 56.0780680024128,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 82.95133658620745,
+          "y": 8.95572973434832,
+          "zoom": 5.4,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 83.22004120589386,
+          "y": 62.49653146952438,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 65.88084081457937,
+          "y": 0.7678228720808988,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "7ea6c6e0-1bfe-4741-994d-38220d590352",
+      "name": "Timon",
+      "namePt": "Timão",
+      "filmTitle": "The Lion King",
+      "imagePath": "/characters/timao.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 0,
+          "y": 100,
+          "zoom": 2.75,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 5.675064655783508,
+          "y": 48.083457546632296,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 25.706886295850882,
+          "y": 0,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 24.596484179921035,
+          "y": 65.21834877592678,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 29.97637351884278,
+          "y": 0,
+          "zoom": 2.6,
           "label": "Rosto"
         },
         "5": {
@@ -11262,6 +13240,52 @@
           "x": 51.035663492449004,
           "y": 2.5803276044684154,
           "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "eeab5d95-0569-4020-ad3a-8bac5f4c8081",
+      "name": "Tony Stark",
+      "namePt": "Tony Stark",
+      "filmTitle": "Iron Man",
+      "imagePath": "/characters/tony-stark.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 42.540646351773496,
+          "y": 94.3036407570796,
+          "zoom": 4.2,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 32.8198448050159,
+          "y": 50.64426394161554,
+          "zoom": 4.7,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 57.26697298457209,
+          "y": 0,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 66.19127665026383,
+          "y": 49.9342086629612,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 58.790823763072815,
+          "y": 6.011916955138299,
+          "zoom": 4.85,
           "label": "Rosto"
         },
         "5": {
@@ -11687,6 +13711,282 @@
       }
     },
     {
+      "id": "1fc2fcc3-d036-42e0-ab55-9ca5f5a51035",
+      "name": "Victor Van Dort",
+      "namePt": "Victor Van Dort",
+      "filmTitle": "Corpse Bride",
+      "imagePath": "/characters/victor-van-dort.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 79.54386455034295,
+          "y": 100,
+          "zoom": 3.1,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 56.20830713299683,
+          "y": 56.0780680024128,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 30.23010633532096,
+          "y": 4.372982284112302,
+          "zoom": 5.15,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 82.3825320023255,
+          "y": 76.94316475927488,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 35.15490169593874,
+          "y": 13.714271135768625,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "20a550c0-f4bc-4770-b7bf-9cad123a7e32",
+      "name": "Violet Parr",
+      "namePt": "Violeta",
+      "filmTitle": "The Incredibles",
+      "imagePath": "/characters/violeta.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 47.23165377570084,
+          "y": 100,
+          "zoom": 1.95,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 13.463644028858749,
+          "y": 36.49066483272426,
+          "zoom": 4.45,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 51.794713262810234,
+          "y": 1.1651477484565729,
+          "zoom": 5.85,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 29.621347717511696,
+          "y": 39.67497371190687,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 34.119185524777,
+          "y": 3.8749625534810264,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "242c177f-0def-4e1e-9119-ae86551f5969",
+      "name": "WALL-E",
+      "namePt": "WALL-E",
+      "filmTitle": "WALL-E",
+      "imagePath": "/characters/wall-e.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 45.61213703592848,
+          "y": 100,
+          "zoom": 4.2,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 90.55519167940372,
+          "y": 83.0228653685479,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 67.76562059014643,
+          "y": 23.989243501938798,
+          "zoom": 3.4,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 59.419289453745336,
+          "y": 80.16373983284439,
+          "zoom": 2.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 66.57130070244962,
+          "y": 30.285718986875217,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "2bbbabbe-49c4-457a-8c21-9e0255421e87",
+      "name": "Wallace",
+      "namePt": "Wallace",
+      "filmTitle": "Wallace & Gromit",
+      "imagePath": "/characters/wallace.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 77.64355006434567,
+          "y": 100,
+          "zoom": 2.5,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 91.34482300907374,
+          "y": 24.0996261792908,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 51.52562216003348,
+          "y": 0,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 47.20840204638225,
+          "y": 50.9810602443614,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 51.03571617116174,
+          "y": 0,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "196f7adb-d8c5-4966-9bd8-67a8c6d7a0fa",
+      "name": "Wednesday Addams",
+      "namePt": "Wednesday",
+      "filmTitle": "The Addams Family",
+      "imagePath": "/characters/wednesday.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 77.6196174214242,
+          "y": 100,
+          "zoom": 3.3,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 42.39063234975596,
+          "y": 100,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 47.6546243778994,
+          "y": 6.240917364532104,
+          "zoom": 7.5,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 45.53346883205419,
+          "y": 78.19942499409753,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 47.928567657676524,
+          "y": 8.794626721980984,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "92269762-d5be-4272-9a2c-a9857669636e",
+      "name": "Will Turner",
+      "namePt": "Will Turner",
+      "filmTitle": "Pirates of the Caribbean",
+      "imagePath": "/characters/will-turner.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 33.44656314236293,
+          "y": 100,
+          "zoom": 3.8,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 100,
+          "y": 100,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 50.501962144497405,
+          "y": 2.7251417746790696,
+          "zoom": 8,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 37.43780920872011,
+          "y": 52.23728853156539,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 64.15466475554739,
+          "y": 0,
+          "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
       "id": "addcd104-b277-4eb6-9163-5dfe7b584f4e",
       "name": "Willy Wonka",
       "namePt": "Willy Wonka",
@@ -11906,6 +14206,52 @@
           "x": 45.85713531535304,
           "y": 11.383916374718531,
           "zoom": 2.6,
+          "label": "Rosto"
+        },
+        "5": {
+          "x": 50,
+          "y": 50,
+          "zoom": 1,
+          "label": "Completo"
+        }
+      }
+    },
+    {
+      "id": "7b2541bb-6ebf-4129-8ea4-956e993258ac",
+      "name": "Zorro",
+      "namePt": "Zorro",
+      "filmTitle": "The Mask of Zorro",
+      "imagePath": "/characters/zorro.jpg",
+      "movieId": null,
+      "cropJson": {
+        "0": {
+          "x": 53.5103037619523,
+          "y": 100,
+          "zoom": 4.2,
+          "label": "Pernas"
+        },
+        "1": {
+          "x": 16.729180386211127,
+          "y": 44.530296089042196,
+          "zoom": 3.4,
+          "label": "Mão"
+        },
+        "2": {
+          "x": 43.768710980651214,
+          "y": 0.8527469459488551,
+          "zoom": 7.05,
+          "label": "Cabelo"
+        },
+        "3": {
+          "x": 33.25041227829348,
+          "y": 57.890331797792655,
+          "zoom": 1.7,
+          "label": "Busto"
+        },
+        "4": {
+          "x": 44.130959256321056,
+          "y": 5.3596266654632165,
+          "zoom": 4.5,
           "label": "Rosto"
         },
         "5": {

@@ -179,6 +179,29 @@ export async function migrate() {
     } catch (err) {
       console.warn('[migrate] seed personagens:', err.message)
     }
+
+    // Recortes curados (server/data/character_crops_export.json) — só preenche
+    // quem está sem crop, pra não sobrescrever ajustes feitos pelo admin online.
+    try {
+      const cropsPath = path.join(__dirname, '../data/character_crops_export.json')
+      if (fs.existsSync(cropsPath)) {
+        const list = JSON.parse(fs.readFileSync(cropsPath, 'utf8')).characters || []
+        let applied = 0
+        for (const ch of list) {
+          if (!ch.imagePath || !ch.cropJson || typeof ch.cropJson !== 'object') continue
+          const { rowCount } = await client.query(
+            `UPDATE characters SET crop_json = $2::jsonb
+             WHERE image_path = $1
+               AND (crop_json IS NULL OR crop_json = '{}'::jsonb)`,
+            [ch.imagePath, JSON.stringify(ch.cropJson)],
+          )
+          applied += rowCount
+        }
+        console.log(`[migrate] recortes de personagens: ${applied} aplicados`)
+      }
+    } catch (err) {
+      console.warn('[migrate] recortes personagens:', err.message)
+    }
   } finally {
     client.release()
   }

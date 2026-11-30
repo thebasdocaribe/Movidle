@@ -17,19 +17,45 @@ export function signToken(user) {
   )
 }
 
-export function authOptional(req, _res, next) {
+/**
+ * Ids confirmados no banco (cache curto). Um JWT válido pode apontar pra conta
+ * que não existe mais (banco recriado) — aí a pessoa vira visitante e o
+ * /api/me responde 401, o que faz o front apagar o token.
+ */
+const knownUsers = new Map()
+const KNOWN_USER_TTL_MS = 5 * 60 * 1000
+
+async function userExists(id) {
+  const at = knownUsers.get(id)
+  if (at && Date.now() - at < KNOWN_USER_TTL_MS) return true
+  const { rows } = await query('SELECT 1 FROM users WHERE id = $1', [id])
+  if (rows.length) knownUsers.set(id, Date.now())
+  else knownUsers.delete(id)
+  return rows.length > 0
+}
+
+export async function authOptional(req, _res, next) {
   const header = req.headers.authorization || ''
   const token = header.startsWith('Bearer ') ? header.slice(7) : null
+  req.user = null
   if (!token) {
-    req.user = null
+    next()
+    return
+  }
+  let payload
+  try {
+    payload = jwt.verify(token, JWT_SECRET)
+  } catch {
     next()
     return
   }
   try {
-    const payload = jwt.verify(token, JWT_SECRET)
-    req.user = { id: payload.sub, username: payload.username }
+    if (await userExists(payload.sub)) {
+      req.user = { id: payload.sub, username: payload.username }
+    }
   } catch {
-    req.user = null
+    // banco fora do ar: mantém o comportamento antigo (confia no JWT)
+    req.user = { id: payload.sub, username: payload.username }
   }
   next()
 }
