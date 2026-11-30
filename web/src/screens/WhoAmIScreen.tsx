@@ -30,6 +30,11 @@ import type { AuthUser, ProgressMap } from '../auth'
 import { modeProgress } from '../auth'
 import { DailyCalendarButton } from '../components/DailyCalendarButton'
 import { todayBRT } from '../components/DayCalendarModal'
+import {
+  ModeHowtoHelpButton,
+  ModeHowtoModal,
+} from '../components/ModeHowtoModal'
+import { useModeHowto } from '../hooks/useModeHowto'
 // Quadro visual (estúdio / pistas) — pausado; volta com as artes novas
 // import {
 //   WhoamiStudioBoard,
@@ -265,6 +270,9 @@ export function WhoAmIScreen({
   modeNav = null,
   onDailyModePlayed,
 }: WhoAmIScreenProps) {
+  const howto = useModeHowto(
+    variant === 'endless' ? 'whoami-endless' : 'whoami',
+  )
   const endless = variant === 'endless'
   const todayKey = todayBRT()
   const activeDate = endless ? null : puzzleDate || todayKey
@@ -711,8 +719,19 @@ export function WhoAmIScreen({
           >
             ← Lobby
           </button>
-          <p className="text-[10px] text-cinema-muted">+{prog.totalScore}</p>
+          <div className="flex items-center gap-2">
+            <p className="text-[10px] text-cinema-muted">+{prog.totalScore}</p>
+            <ModeHowtoHelpButton onClick={howto.show} />
+          </div>
         </div>
+
+        {howto.open ? (
+          <ModeHowtoModal
+            mode={howto.mode}
+            onClose={howto.close}
+            onDismissForever={howto.dismissForever}
+          />
+        ) : null}
 
         {modeNav ? (
           <DailyModeNav

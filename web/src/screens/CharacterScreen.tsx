@@ -21,6 +21,11 @@ import {
   CharacterCrop,
 } from '../components/CharacterCrop'
 import { DailyCalendarButton } from '../components/DailyCalendarButton'
+import {
+  ModeHowtoHelpButton,
+  ModeHowtoModal,
+} from '../components/ModeHowtoModal'
+import { useModeHowto } from '../hooks/useModeHowto'
 
 const CHARACTER_EPOCH = '2026-10-30'
 
@@ -53,6 +58,7 @@ export function CharacterScreen({
   modeNav = null,
   onDailyModePlayed,
 }: CharacterScreenProps) {
+  const howto = useModeHowto('character')
   const endless = variant === 'endless'
   const [puzzle, setPuzzle] = useState<CharacterPayload | null>(null)
   const [loading, setLoading] = useState(true)
@@ -267,10 +273,19 @@ export function CharacterScreen({
           <h1 className="font-display text-2xl text-white sm:text-3xl">
             PERSONAGEM
           </h1>
-          <p className="text-[10px] text-cinema-muted">
-            +{prog.totalScore}
-          </p>
+          <div className="flex items-center gap-2">
+            <p className="text-[10px] text-cinema-muted">+{prog.totalScore}</p>
+            <ModeHowtoHelpButton onClick={howto.show} />
+          </div>
         </div>
+
+        {howto.open ? (
+          <ModeHowtoModal
+            mode={howto.mode}
+            onClose={howto.close}
+            onDismissForever={howto.dismissForever}
+          />
+        ) : null}
 
         {modeNav ? (
           <DailyModeNav

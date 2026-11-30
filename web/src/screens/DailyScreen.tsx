@@ -18,6 +18,11 @@ import {
   type DailyPlayedMap,
 } from '../components/DailyModeNav'
 import { DailyCalendarButton } from '../components/DailyCalendarButton'
+import {
+  ModeHowtoHelpButton,
+  ModeHowtoModal,
+} from '../components/ModeHowtoModal'
+import { useModeHowto } from '../hooks/useModeHowto'
 import { clipFreezeAt, watchClipBoundary } from '../lib/clipPlayback'
 import { multiplierForStreak } from '../scoring'
 
@@ -85,6 +90,7 @@ export function DailyScreen({
   onPickArchiveDate,
   modeNav = null,
 }: DailyScreenProps) {
+  const howto = useModeHowto('classic')
   const [phase, setPhase] = useState<Phase>('idle')
   const [countdown, setCountdown] = useState(COUNTDOWN_FROM)
   const [attempt, setAttempt] = useState(0)
@@ -626,8 +632,18 @@ export function DailyScreen({
                 ) : null}
               </div>
             </div>
-            <div className="w-[4.5rem] shrink-0" />
+            <div className="flex w-[4.5rem] shrink-0 justify-end">
+              <ModeHowtoHelpButton onClick={howto.show} />
+            </div>
           </div>
+
+          {howto.open ? (
+            <ModeHowtoModal
+              mode={howto.mode}
+              onClose={howto.close}
+              onDismissForever={howto.dismissForever}
+            />
+          ) : null}
 
           {modeNav ? (
             <DailyModeNav

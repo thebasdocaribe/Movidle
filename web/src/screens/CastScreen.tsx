@@ -19,6 +19,11 @@ import { PixelPoster, castMosaicColumns } from '../components/PixelPoster'
 import type { AuthUser, ProgressMap } from '../auth'
 import { modeProgress } from '../auth'
 import { DailyCalendarButton } from '../components/DailyCalendarButton'
+import {
+  ModeHowtoHelpButton,
+  ModeHowtoModal,
+} from '../components/ModeHowtoModal'
+import { useModeHowto } from '../hooks/useModeHowto'
 import { multiplierForStreak } from '../scoring'
 
 type CastScreenProps = {
@@ -245,6 +250,7 @@ export function CastScreen({
   onPlayEndless,
   onPickArchiveDate,
 }: CastScreenProps) {
+  const howto = useModeHowto(variant === 'endless' ? 'cast-endless' : 'cast')
   const endless = variant === 'endless'
   const [daily, setDaily] = useState<CastDailyPayload | null>(null)
   const [loading, setLoading] = useState(true)
@@ -574,13 +580,24 @@ export function CastScreen({
           <h1 className="font-display text-2xl text-white sm:text-3xl">
             POSTER
           </h1>
-          <p className="text-[10px] text-cinema-muted">
-            +{prog.totalScore} · ×
-            {multiplierForStreak(prog.firstTryStreak)
-              .toFixed(2)
-              .replace(/\.00$/, '')}
-          </p>
+          <div className="flex items-center gap-2">
+            <p className="text-[10px] text-cinema-muted">
+              +{prog.totalScore} · ×
+              {multiplierForStreak(prog.firstTryStreak)
+                .toFixed(2)
+                .replace(/\.00$/, '')}
+            </p>
+            <ModeHowtoHelpButton onClick={howto.show} />
+          </div>
         </div>
+
+        {howto.open ? (
+          <ModeHowtoModal
+            mode={howto.mode}
+            onClose={howto.close}
+            onDismissForever={howto.dismissForever}
+          />
+        ) : null}
 
         {modeNav ? (
           <DailyModeNav

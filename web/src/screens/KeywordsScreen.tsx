@@ -23,7 +23,12 @@ import type { AuthUser, ProgressMap } from '../auth'
 import { modeProgress } from '../auth'
 import { DailyCalendarButton } from '../components/DailyCalendarButton'
 import { todayBRT } from '../components/DayCalendarModal'
+import {
+  ModeHowtoHelpButton,
+  ModeHowtoModal,
+} from '../components/ModeHowtoModal'
 import { PixelatedPoster } from '../components/PixelatedPoster'
+import { useModeHowto } from '../hooks/useModeHowto'
 
 type KeywordsScreenProps = {
   user: AuthUser | null
@@ -52,6 +57,7 @@ export function KeywordsScreen({
   modeNav = null,
   onDailyModePlayed,
 }: KeywordsScreenProps) {
+  const howto = useModeHowto('keywords')
   const todayKey = todayBRT()
   const activeDate = puzzleDate || todayKey
   const isArchive = activeDate < todayKey
@@ -244,8 +250,19 @@ export function KeywordsScreen({
           <h1 className="font-display text-2xl text-white sm:text-3xl">
             PALAVRA-CHAVE
           </h1>
-          <p className="text-[10px] text-cinema-muted">+{prog.totalScore}</p>
+          <div className="flex items-center gap-2">
+            <p className="text-[10px] text-cinema-muted">+{prog.totalScore}</p>
+            <ModeHowtoHelpButton onClick={howto.show} />
+          </div>
         </div>
+
+        {howto.open ? (
+          <ModeHowtoModal
+            mode={howto.mode}
+            onClose={howto.close}
+            onDismissForever={howto.dismissForever}
+          />
+        ) : null}
 
         {modeNav ? (
           <DailyModeNav
