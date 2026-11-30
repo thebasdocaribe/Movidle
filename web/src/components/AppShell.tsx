@@ -1,7 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import type { AuthUser } from '../auth'
 import { curiosityOfWeek } from '../data/curiosities'
-import { AboutModal } from './AboutModal'
 import { BugReportModal } from './BugReportModal'
 import { SideMenu } from './SideMenu'
 import { SiteFooter } from './SiteFooter'
@@ -49,7 +48,6 @@ export function AppShell({
   navActive = 'play',
 }: AppShellProps) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [aboutOpen, setAboutOpen] = useState(false)
   const [bugOpen, setBugOpen] = useState(false)
   const curiosity = useMemo(() => curiosityOfWeek(), [])
   const [logoOk, setLogoOk] = useState(true)
@@ -174,7 +172,7 @@ export function AppShell({
 
       {showFooter ? (
         <div className="relative z-10">
-          <SiteFooter onAbout={() => setAboutOpen(true)} />
+          <SiteFooter />
         </div>
       ) : null}
 
@@ -182,7 +180,7 @@ export function AppShell({
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
         onHome={onHome}
-        onAbout={() => setAboutOpen(true)}
+        onAbout={() => window.location.assign('/sobre/')}
         onBug={() => setBugOpen(true)}
         onAuth={onAuth}
         onProfile={loggedIn ? onProfile : undefined}
@@ -193,8 +191,6 @@ export function AppShell({
         loggedIn={loggedIn}
         onLogout={onLogout}
       />
-
-      {aboutOpen ? <AboutModal onClose={() => setAboutOpen(false)} /> : null}
       {bugOpen ? <BugReportModal onClose={() => setBugOpen(false)} /> : null}
     </div>
   )

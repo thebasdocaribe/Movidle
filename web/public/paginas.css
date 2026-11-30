@@ -1,0 +1,109 @@
+/* Páginas institucionais (Sobre, Como jogar, Privacidade) — mesmas cores do jogo */
+:root {
+  --bg: #05060a;
+  --panel: #140b14;
+  --line: #3d2a3d;
+  --red: #ff2a3c;
+  --gold: #ffc44d;
+  --cyan: #4de0ff;
+  --muted: #a89bb0;
+  --text: #ece6f0;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 'Manrope', system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: var(--gold); text-underline-offset: 2px; }
+a:hover { color: #fff; }
+.topo {
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.topo-in {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.marca {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 30px;
+  letter-spacing: 1px;
+  color: var(--gold);
+  text-decoration: none;
+}
+.jogar {
+  border: 1px solid var(--red);
+  background: var(--red);
+  color: #fff;
+  padding: 6px 14px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.jogar:hover { background: #b01020; color: #fff; }
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 16px 56px;
+}
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1;
+  margin: 0 0 8px;
+  color: var(--gold);
+}
+h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: 400;
+  font-size: 30px;
+  margin: 36px 0 8px;
+  color: #fff;
+}
+h3 { font-size: 17px; margin: 22px 0 4px; color: var(--cyan); }
+.lead { color: var(--muted); margin: 0 0 8px; }
+.atualizado { color: var(--muted); font-size: 13px; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+.caixa {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.caixa p:first-child { margin-top: 0; }
+.caixa p:last-child { margin-bottom: 0; }
+.tabela { overflow-x: auto; margin: 10px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+th { background: var(--panel); color: var(--gold); font-weight: 700; }
+.rodape {
+  border-top: 1px solid var(--line);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.rodape a { color: var(--muted); }
+.rodape a:hover { color: #fff; }
+@media (max-width: 480px) {
+  h1 { font-size: 40px; }
+  table { font-size: 14px; }
+  th, td { padding: 5px 7px; }
+}

@@ -4150,8 +4150,8 @@ if (fs.existsSync(distPath)) {
         if (rel.startsWith('assets/')) {
           // JS/CSS do Vite têm hash no nome: nunca mudam
           res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
-        } else if (rel === 'index.html') {
-          // sempre confere, pra pegar deploy novo na hora
+        } else if (rel.endsWith('.html')) {
+          // páginas (jogo, /sobre, /privacidade…): sempre confere, pra pegar deploy novo na hora
           res.setHeader('Cache-Control', 'no-cache')
         } else {
           // clipes, fotos, ícones: guarda 1 dia; depois revalida via ETag
