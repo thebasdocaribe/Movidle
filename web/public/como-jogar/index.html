@@ -12,106 +12,141 @@
   <link rel="stylesheet" href="/paginas.css" />
 </head>
 <body>
-  <header class="topo"><div class="topo-in">
-    <a class="marca" href="/">CineBlitz</a>
-    <a class="jogar" href="/">Jogar</a>
-  </div></header>
+  <div class="shell">
+    <header class="topo"><div class="topo-in">
+      <a class="marca" href="/">CineBlitz</a>
+      <nav class="topo-nav" aria-label="Páginas">
+        <a href="/como-jogar/" aria-current="page">Como jogar</a>
+        <a href="/sobre/">Sobre</a>
+        <a href="/privacidade/">Privacidade</a>
+      </nav>
+      <a class="jogar" href="/">Jogar</a>
+    </div></header>
 
-  <main>
-    <h1>Como jogar</h1>
-    <p class="lead">
-      Todo dia tem um filme novo em cada modo, o mesmo para todos os jogadores. Ele troca à
-      meia-noite, horário de Brasília. Acerte com o mínimo de pistas para fazer mais pontos.
-    </p>
+    <div class="page">
+      <main class="panel">
+        <p class="eyebrow">Regras</p>
+        <h1>Como jogar</h1>
+        <p class="lead">
+          Todo dia tem um filme novo em cada modo, o mesmo para todos os jogadores. Ele troca à
+          meia-noite, horário de Brasília. Acerte com o mínimo de pistas para fazer mais pontos.
+        </p>
 
-    <h2>Clássico</h2>
-    <p>Adivinhe o filme por um clipe.</p>
-    <ol>
-      <li>Aperte <strong>Play</strong>: as cortinas abrem e roda um trecho de <strong>1 segundo</strong> do filme.</li>
-      <li>Digite o título e chute. A lista de sugestões ajuda a achar o nome certo.</li>
-      <li>Errou, ou quer pular? O clipe ganha mais um segundo, com outra cena do filme.</li>
-      <li>São até <strong>6 tentativas</strong>. As primeiras cenas são as mais difíceis, e a última costuma ser a mais famosa.</li>
-    </ol>
+        <section class="mode-block">
+          <p class="mode-tag">Fácil</p>
+          <h2>Clássico</h2>
+          <p>Adivinhe o filme por um clipe.</p>
+          <ol>
+            <li>Aperte <strong>Play</strong>: as cortinas abrem e roda um trecho de <strong>1 segundo</strong> do filme.</li>
+            <li>Digite o título e chute. A lista de sugestões ajuda a achar o nome certo.</li>
+            <li>Errou, ou quer pular? O clipe ganha mais um segundo, com outra cena do filme.</li>
+            <li>São até <strong>6 tentativas</strong>. As primeiras cenas são as mais difíceis, e a última costuma ser a mais famosa.</li>
+          </ol>
+        </section>
 
-    <h2>Poster</h2>
-    <p>Adivinhe o filme pelo pôster e pelo elenco.</p>
-    <ol>
-      <li>O pôster começa todo pixelado.</li>
-      <li>A cada rodada aparece mais uma pista do elenco e da equipe, e o pôster fica mais nítido.</li>
-      <li>Chute o título a qualquer momento, ou confirme em branco para ir para a próxima pista.</li>
-    </ol>
-    <p>Um filme da mesma franquia conta como "quase", mas ainda gasta a pista.</p>
+        <section class="mode-block">
+          <p class="mode-tag">Fácil</p>
+          <h2>Poster</h2>
+          <p>Adivinhe o filme pelo pôster e pelo elenco.</p>
+          <ol>
+            <li>O pôster começa todo pixelado.</li>
+            <li>A cada rodada aparece mais uma pista do elenco e da equipe, e o pôster fica mais nítido.</li>
+            <li>Chute o título a qualquer momento, ou confirme em branco para ir para a próxima pista.</li>
+          </ol>
+          <p>Um filme da mesma franquia conta como "quase", mas ainda gasta a pista.</p>
+        </section>
 
-    <h2>Personagem</h2>
-    <p>Descubra quem é o personagem por um recorte da foto.</p>
-    <ol>
-      <li>Você começa vendo só um pedaço bem pequeno da imagem: uma mão, um sapato, o cabelo.</li>
-      <li>A cada erro ou pulo, o recorte abre e mostra mais.</li>
-      <li>Vale o <strong>nome do personagem</strong>, não o do filme. São até 6 tentativas.</li>
-    </ol>
+        <section class="mode-block">
+          <p class="mode-tag">Médio</p>
+          <h2>Personagem</h2>
+          <p>Descubra quem é o personagem por um recorte da foto.</p>
+          <ol>
+            <li>Você começa vendo só um pedaço bem pequeno da imagem: uma mão, um sapato, o cabelo.</li>
+            <li>A cada erro ou pulo, o recorte abre e mostra mais.</li>
+            <li>Vale o <strong>nome do personagem</strong>, não o do filme. São até 6 tentativas.</li>
+          </ol>
+        </section>
 
-    <h2>Palavra-chave</h2>
-    <p>Adivinhe o filme por palavras ligadas à história.</p>
-    <ol>
-      <li>Você começa com <strong>4 palavras</strong> escritas na lousa.</li>
-      <li>Cada chute errado, ou pulo, libera <strong>mais 3 palavras</strong>.</li>
-      <li>Na 6ª e última tentativa, o pôster aparece para ajudar.</li>
-    </ol>
+        <section class="mode-block">
+          <p class="mode-tag">Médio</p>
+          <h2>Palavra-chave</h2>
+          <p>Adivinhe o filme por palavras ligadas à história.</p>
+          <ol>
+            <li>Você começa com <strong>4 palavras</strong> escritas na lousa.</li>
+            <li>Cada chute errado, ou pulo, libera <strong>mais 3 palavras</strong>.</li>
+            <li>Na 6ª e última tentativa, o pôster aparece para ajudar.</li>
+          </ol>
+        </section>
 
-    <h2>Quem sou eu</h2>
-    <p>Investigue o filme misterioso fazendo perguntas.</p>
-    <ol>
-      <li>Você tem <strong>20 perguntas</strong> e <strong>5 chutes</strong>.</li>
-      <li>Escolha uma categoria (gênero, época, país, história…) e faça uma pergunta de cada vez.</li>
-      <li>As respostas são <strong>SIM</strong>, <strong>NÃO</strong>, <strong>PARCIALMENTE</strong> ou <strong>NÃO SEI</strong>.</li>
-      <li>Acertou o gênero principal? Aí se abrem perguntas sobre os subgêneros.</li>
-      <li>Quando tiver um palpite, chute o título.</li>
-    </ol>
+        <section class="mode-block">
+          <p class="mode-tag">Difícil</p>
+          <h2>Quem sou eu</h2>
+          <p>Investigue o filme misterioso fazendo perguntas.</p>
+          <ol>
+            <li>Você tem <strong>20 perguntas</strong> e <strong>5 chutes</strong>.</li>
+            <li>Escolha uma categoria (gênero, época, país, história…) e faça uma pergunta de cada vez.</li>
+            <li>As respostas são <strong>SIM</strong>, <strong>NÃO</strong>, <strong>PARCIALMENTE</strong> ou <strong>NÃO SEI</strong>.</li>
+            <li>Acertou o gênero principal? Aí se abrem perguntas sobre os subgêneros.</li>
+            <li>Quando tiver um palpite, chute o título.</li>
+          </ol>
+        </section>
 
-    <h2>Maratona e modos sem limite</h2>
-    <p>
-      No Clássico (Maratona), no Poster e no Quem sou eu dá para jogar filme atrás de filme, sem
-      esperar o dia seguinte. Esses modos têm placar próprio e não contam no ranking do desafio
-      diário.
-    </p>
+        <section class="mode-block">
+          <p class="mode-tag">Extra</p>
+          <h2>Maratona e modos sem limite</h2>
+          <p>
+            No Clássico (Maratona), no Poster e no Quem sou eu dá para jogar filme atrás de filme, sem
+            esperar o dia seguinte. Esses modos têm placar próprio e não contam no ranking do desafio
+            diário.
+          </p>
+        </section>
 
-    <h2>Duelo</h2>
-    <p>
-      Crie um duelo e mande o código de 6 letras para um amigo. A partida tem <strong>10 filmes</strong>
-      no estilo Clássico, e vocês se revezam nos chutes. Cada acerto soma pontos, e quanto menos cenas
-      precisou ver, mais pontos ganha. No fim, vence quem tiver mais pontos. É preciso ter conta para
-      duelar.
-    </p>
+        <section class="mode-block">
+          <p class="mode-tag">Multiplayer</p>
+          <h2>Duelo</h2>
+          <p>
+            Crie um duelo e mande o código de 6 letras para um amigo. A partida tem <strong>10 filmes</strong>
+            no estilo Clássico, e vocês se revezam nos chutes. Cada acerto soma pontos, e quanto menos cenas
+            precisou ver, mais pontos ganha. No fim, vence quem tiver mais pontos. É preciso ter conta para
+            duelar.
+          </p>
+        </section>
 
-    <h2>Pontuação</h2>
-    <p>Quanto antes você acerta, mais pontos ganha:</p>
-    <div class="tabela"><table>
-      <tr><th>Acertou na tentativa</th><td>1ª</td><td>2ª</td><td>3ª</td><td>4ª</td><td>5ª</td><td>6ª</td></tr>
-      <tr><th>Pontos</th><td>100</td><td>50</td><td>25</td><td>15</td><td>10</td><td>5</td></tr>
-    </table></div>
-    <p>
-      Acertos de primeira seguidos criam um <strong>multiplicador</strong>, que vai de 1,25× até 2×.
-      Ele zera quando você erra o filme. Os pontos, as sequências e as conquistas ficam salvos no seu
-      perfil quando você joga logado.
-    </p>
+        <h2>Pontuação</h2>
+        <p>Quanto antes você acerta, mais pontos ganha:</p>
+        <div class="tabela"><table>
+          <tr><th>Acertou na tentativa</th><td>1ª</td><td>2ª</td><td>3ª</td><td>4ª</td><td>5ª</td><td>6ª</td></tr>
+          <tr><th>Pontos</th><td>100</td><td>50</td><td>25</td><td>15</td><td>10</td><td>5</td></tr>
+        </table></div>
+        <p>
+          Acertos de primeira seguidos criam um <strong>multiplicador</strong>, que vai de 1,25× até 2×.
+          Ele zera quando você erra o filme. Os pontos, as sequências e as conquistas ficam salvos no seu
+          perfil quando você joga logado.
+        </p>
 
-    <h2>Jogos anteriores</h2>
-    <p>
-      Perdeu um dia? Abra o <strong>calendário</strong> no topo de cada modo diário e jogue os filmes
-      dos dias anteriores. Eles não valem pontos no ranking, mas valem pela diversão.
-    </p>
+        <h2>Jogos anteriores</h2>
+        <p>
+          Perdeu um dia? Abra o <strong>calendário</strong> no topo de cada modo diário e jogue os filmes
+          dos dias anteriores. Eles não valem pontos no ranking, mas valem pela diversão.
+        </p>
 
-    <div class="caixa">
-      <p>Pronto? <a href="/">Jogar agora →</a></p>
+        <div class="caixa">
+          <p>Pronto? <a href="/">Jogar agora →</a></p>
+        </div>
+      </main>
     </div>
-  </main>
 
-  <footer class="rodape">
-    <a href="/">Jogar</a>
-    <a href="/como-jogar/">Como jogar</a>
-    <a href="/sobre/">Sobre</a>
-    <a href="/privacidade/">Privacidade</a>
-    <span>CineBlitz © 2026</span>
-  </footer>
+    <footer class="rodape">
+      <a href="/">Jogar</a>
+      <span class="sep">·</span>
+      <a href="/como-jogar/">Como jogar</a>
+      <span class="sep">·</span>
+      <a href="/sobre/">Sobre</a>
+      <span class="sep">·</span>
+      <a href="/privacidade/">Privacidade</a>
+      <span class="sep">·</span>
+      <span>CineBlitz © 2026</span>
+    </footer>
+  </div>
 </body>
 </html>
