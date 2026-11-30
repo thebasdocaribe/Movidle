@@ -70,6 +70,12 @@ const CLIP_BY_TITLE = [
   ['Jimmy Neutron: Boy Genius', '/clips/jimmy-neutron-boy-genius.mp4', 2001],
   ['Spider-Man: Brand New Day', '/clips/spider-man-brand-new-day.mp4', 2026],
   ['The Golden Compass', '/clips/the-golden-compass.mp4', 2007],
+  // Domínio público em 1º/01/2027 (filmes de 1931)
+  ['Dracula', '/clips/dracula-1931.mp4', 1931],
+  ['Frankenstein', '/clips/frankenstein-1931.mp4', 1931],
+  ['City Lights', '/clips/city-lights.mp4', 1931],
+  ['M - Eine Stadt sucht einen Mörder', '/clips/m-1931.mp4', 1931],
+  ['Dr. Jekyll and Mr. Hyde', '/clips/dr-jekyll-and-mr-hyde-1931.mp4', 1931],
   // Domínio público (Internet Archive) — scripts/clips/manifest.json
   ['A Trip to the Moon', '/clips/a-trip-to-the-moon.mp4', 1902],
   ['The Great Train Robbery', '/clips/the-great-train-robbery.mp4', 1903],
