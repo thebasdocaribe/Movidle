@@ -1081,6 +1081,11 @@ function publicPuzzle(puzzle, extra = {}) {
   }
 }
 
+// Health check da hospedagem: não toca no banco (deixa o Neon dormir quando ocioso)
+app.get('/api/ping', (_req, res) => {
+  res.json({ ok: true })
+})
+
 app.get('/api/health', async (_req, res) => {
   try {
     await query('SELECT 1')
