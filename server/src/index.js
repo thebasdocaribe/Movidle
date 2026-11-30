@@ -2,6 +2,7 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import compression from 'compression'
 import cors from 'cors'
 import dotenv from 'dotenv'
 import express from 'express'
@@ -196,6 +197,8 @@ const TAKE_DURATIONS = [1, 2, 3, 4, 5, 6]
 const POINTS_BY_TAKE = [100, 50, 25, 15, 10, 5]
 const CAST_MAX_TAKE = 7
 
+// gzip em JSON/JS/CSS/HTML (mp4/jpg já são comprimidos e passam direto)
+app.use(compression())
 app.use(cors())
 app.use(authOptional)
 
@@ -4135,8 +4138,25 @@ app.post('/api/duel/:code/act', authRequired, async (req, res) => {
 // Produção (Render): serve o build do Vite (API + front na mesma URL)
 const distPath = path.join(__dirname, '../../web/dist')
 if (fs.existsSync(distPath)) {
-  app.use(express.static(distPath))
+  app.use(
+    express.static(distPath, {
+      setHeaders(res, filePath) {
+        const rel = path.relative(distPath, filePath).replace(/\\/g, '/')
+        if (rel.startsWith('assets/')) {
+          // JS/CSS do Vite têm hash no nome: nunca mudam
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+        } else if (rel === 'index.html') {
+          // sempre confere, pra pegar deploy novo na hora
+          res.setHeader('Cache-Control', 'no-cache')
+        } else {
+          // clipes, fotos, ícones: guarda 1 dia; depois revalida via ETag
+          res.setHeader('Cache-Control', 'public, max-age=86400')
+        }
+      },
+    }),
+  )
   app.get(/^(?!\/api).*/, (req, res) => {
+    res.setHeader('Cache-Control', 'no-cache')
     res.sendFile(path.join(distPath, 'index.html'))
   })
 }
