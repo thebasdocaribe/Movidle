@@ -1,191 +1,142 @@
 [
   {
-    "label": "id:608654",
+    "label": "Nosferatu (1922)",
     "status": "inserted",
-    "id": 608654,
-    "title": "Banana Splits - O Filme",
-    "year": 2019
+    "id": 653,
+    "title": "Nosferatu: Uma Sinfonia de Horror",
+    "year": 1922
   },
   {
-    "label": "id:9992",
+    "label": "The Golem: How He Came into the World (1920)",
     "status": "inserted",
-    "id": 9992,
-    "title": "Arthur e os Minimoys",
-    "year": 2006
+    "id": 2972,
+    "title": "O Golem",
+    "year": 1920
   },
   {
-    "label": "id:26505",
+    "label": "The Passion of Joan of Arc (1928)",
     "status": "inserted",
-    "id": 26505,
-    "title": "Arthur e a Vingança de Maltazard",
-    "year": 2009
+    "id": 780,
+    "title": "O Martírio de Joana D'Arc",
+    "year": 1928
   },
   {
-    "label": "id:42949",
+    "label": "The Hunchback of Notre Dame (1923)",
     "status": "inserted",
-    "id": 42949,
-    "title": "Arthur e a Guerra dos Dois Mundos",
-    "year": 2010
+    "id": 18987,
+    "title": "O Corcunda de Notre-Dame",
+    "year": 1923
   },
   {
-    "label": "id:51620",
+    "label": "Dr. Jekyll and Mr. Hyde (1920)",
     "status": "inserted",
-    "id": 51620,
-    "title": "Corrida Mortal 2",
-    "year": 2010
+    "id": 3016,
+    "title": "O Médico e o Monstro",
+    "year": 1920
   },
   {
-    "label": "id:156717",
+    "label": "The Thief of Bagdad (1924)",
     "status": "inserted",
-    "id": 156717,
-    "title": "Corrida Mortal 3: Inferno",
-    "year": 2013
+    "id": 28963,
+    "title": "O Ladrão de Bagdá",
+    "year": 1924
   },
   {
-    "label": "id:8968",
+    "label": "Ben-Hur: A Tale of the Christ (1925)",
     "status": "inserted",
-    "id": 8968,
-    "title": "O Pesadelo",
-    "year": 2005
+    "id": 31510,
+    "title": "Ben-Hur",
+    "year": 1925
   },
   {
-    "label": "id:14913",
+    "label": "Wings (1927)",
     "status": "inserted",
-    "id": 14913,
-    "title": "O Pesadelo 2",
-    "year": 2007
+    "id": 28966,
+    "title": "Asas",
+    "year": 1927
   },
   {
-    "label": "id:15262",
+    "label": "Pandora's Box (1929)",
     "status": "inserted",
-    "id": 15262,
-    "title": "O Pesadelo 3",
-    "year": 2008
+    "id": 905,
+    "title": "A Caixa de Pandora",
+    "year": 1929
   },
   {
-    "label": "id:532408",
-    "status": "updated",
-    "id": 532408,
-    "title": "Boogeyman: Seu Medo é Real",
-    "year": 2023
-  },
-  {
-    "label": "id:1487",
+    "label": "Man with a Movie Camera (1929)",
     "status": "inserted",
-    "id": 1487,
-    "title": "Hellboy",
-    "year": 2004
+    "id": 26317,
+    "title": "Um Homem com uma Câmera",
+    "year": 1929
   },
   {
-    "label": "id:11253",
+    "label": "Steamboat Bill, Jr. (1928)",
     "status": "inserted",
-    "id": 11253,
-    "title": "Hellboy II: O Exército Dourado",
-    "year": 2008
+    "id": 25768,
+    "title": "Marinheiro de Encomenda",
+    "year": 1928
   },
   {
-    "label": "id:456740",
-    "status": "updated",
-    "id": 456740,
-    "title": "Hellboy",
-    "year": 2019
-  },
-  {
-    "label": "id:1087822",
+    "label": "Our Hospitality (1923)",
     "status": "inserted",
-    "id": 1087822,
-    "title": "Hellboy e o Homem Torto",
-    "year": 2024
+    "id": 701,
+    "title": "Nossa Hospitalidade",
+    "year": 1923
   },
   {
-    "label": "id:2486",
+    "label": "Seven Chances (1925)",
     "status": "inserted",
-    "id": 2486,
-    "title": "Eragon",
-    "year": 2006
+    "id": 32600,
+    "title": "Sete Oportunidades",
+    "year": 1925
   },
   {
-    "label": "id:14164",
-    "status": "updated",
-    "id": 14164,
-    "title": "Dragonball Evolution",
-    "year": 2009
-  },
-  {
-    "label": "id:242161",
+    "label": "The Lodger: A Story of the London Fog (1927)",
     "status": "inserted",
-    "id": 242161,
-    "title": "Casseta & Planeta: A Taça do Mundo é Nossa!",
-    "year": 2003
+    "id": 2760,
+    "title": "O Inquilino",
+    "year": 1927
   },
   {
-    "label": "id:342573",
+    "label": "Blackmail (1929)",
     "status": "inserted",
-    "id": 342573,
-    "title": "Casseta & Planeta: Seus Problemas Acabaram!!!",
-    "year": 2006
+    "id": 543,
+    "title": "Chantagem e Confissão",
+    "year": 1929
   },
   {
-    "label": "id:30913",
+    "label": "The Jazz Singer (1927)",
     "status": "inserted",
-    "id": 30913,
-    "title": "À Meia Noite Levarei Sua Alma",
-    "year": 1964
+    "id": 939,
+    "title": "O Cantor de Jazz",
+    "year": 1927
   },
   {
-    "label": "id:30914",
+    "label": "The Blue Angel (1930)",
     "status": "inserted",
-    "id": 30914,
-    "title": "Esta Noite Encarnarei no Teu Cadáver",
-    "year": 1967
+    "id": 228,
+    "title": "O Anjo Azul",
+    "year": 1930
   },
   {
-    "label": "id:107016",
+    "label": "Animal Crackers (1930)",
     "status": "inserted",
-    "id": 107016,
-    "title": "O Estranho Mundo de Zé do Caixão",
-    "year": 1968
+    "id": 13913,
+    "title": "Os Galhofeiros",
+    "year": 1930
   },
   {
-    "label": "id:91378",
+    "label": "The Skeleton Dance (1929)",
     "status": "inserted",
-    "id": 91378,
-    "title": "O Despertar da Besta",
-    "year": 1970
+    "id": 88018,
+    "title": "A Dança dos Esqueletos",
+    "year": 1929
   },
   {
-    "label": "id:127832",
+    "label": "Napoleon (1927)",
     "status": "inserted",
-    "id": 127832,
-    "title": "O Exorcismo Negro",
-    "year": 1974
-  },
-  {
-    "label": "id:23508",
-    "status": "inserted",
-    "id": 23508,
-    "title": "Encarnação do Demônio",
-    "year": 2008
-  },
-  {
-    "label": "id:71326",
-    "status": "inserted",
-    "id": 71326,
-    "title": "Bunnyman",
-    "year": 2011
-  },
-  {
-    "label": "id:281869",
-    "status": "inserted",
-    "id": 281869,
-    "title": "The Bunnyman Massacre",
-    "year": 2014
-  },
-  {
-    "label": "id:11962",
-    "status": "inserted",
-    "id": 11962,
-    "title": "Joe e as Baratas",
-    "year": 1996
+    "id": 42536,
+    "title": "Napoleão",
+    "year": 1927
   }
 ]
