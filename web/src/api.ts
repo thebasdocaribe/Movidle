@@ -169,11 +169,17 @@ export function fetchDaily(date?: string) {
   )
 }
 
-export function fetchClassicNext(excludeIds: string[] = []) {
-  const q =
-    excludeIds.length > 0
-      ? `?exclude=${encodeURIComponent(excludeIds.join(','))}`
-      : ''
+/** Query do infinito: ids já jogados + sequência atual (dificuldade de convidado). */
+function endlessQuery(excludeIds: string[], streak: number) {
+  const params = new URLSearchParams()
+  if (excludeIds.length > 0) params.set('exclude', excludeIds.join(','))
+  if (streak > 0) params.set('streak', String(streak))
+  const q = params.toString()
+  return q ? `?${q}` : ''
+}
+
+export function fetchClassicNext(excludeIds: string[] = [], streak = 0) {
+  const q = endlessQuery(excludeIds, streak)
   return fetch(`/api/classic/next${q}`, {
     headers: { ...authHeaders() },
   }).then((r) => parseJson<DailyPayload>(r))
@@ -232,11 +238,8 @@ export function fetchCastDaily(date?: string) {
   )
 }
 
-export function fetchCastNext(excludeIds: string[] = []) {
-  const q =
-    excludeIds.length > 0
-      ? `?exclude=${encodeURIComponent(excludeIds.join(','))}`
-      : ''
+export function fetchCastNext(excludeIds: string[] = [], streak = 0) {
+  const q = endlessQuery(excludeIds, streak)
   return fetch(`/api/cast/next${q}`, { headers: { ...authHeaders() } }).then(
     (r) => parseJson<CastDailyPayload>(r),
   )
@@ -307,11 +310,8 @@ export function fetchWhoamiDaily(date?: string) {
   )
 }
 
-export function fetchWhoamiNext(excludeIds: string[] = []) {
-  const q =
-    excludeIds.length > 0
-      ? `?exclude=${encodeURIComponent(excludeIds.join(','))}`
-      : ''
+export function fetchWhoamiNext(excludeIds: string[] = [], streak = 0) {
+  const q = endlessQuery(excludeIds, streak)
   return fetch(`/api/whoami/next${q}`, { headers: { ...authHeaders() } }).then(
     (r) => parseJson<WhoamiPayload>(r),
   )

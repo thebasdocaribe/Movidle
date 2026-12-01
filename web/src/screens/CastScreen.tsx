@@ -319,12 +319,15 @@ export function CastScreen({
 
   const hints: CastHint[] = useMemo(() => daily?.hints ?? [], [daily])
 
-  async function loadPuzzle(exclude: string[] = playedIds) {
+  async function loadPuzzle(
+    exclude: string[] = playedIds,
+    streak = endlessStreak + endlessNg * ENDLESS_STREAK_GOAL,
+  ) {
     setLoading(true)
     setLoadError(null)
     try {
       const data = endless
-        ? await fetchCastNext(exclude)
+        ? await fetchCastNext(exclude, streak)
         : await fetchCastDaily(activeDate || undefined)
       setDaily(data)
       if (endless && data.puzzleId) {
@@ -370,15 +373,17 @@ export function CastScreen({
     setHint(null)
     setPlayedIds([])
     setSpecialistOpen(false)
+    let runStreak = 0
     if (endless) {
       const run = loadEndlessRun()
       setEndlessStreak(run.streak)
       setEndlessNg(run.ng)
+      runStreak = run.streak + run.ng * ENDLESS_STREAK_GOAL
     } else {
       setEndlessStreak(0)
       setEndlessNg(0)
     }
-    void loadPuzzle([])
+    void loadPuzzle([], runStreak)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [variant, activeDate])
 

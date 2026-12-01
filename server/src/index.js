@@ -42,6 +42,11 @@ import {
   slugCharacter,
 } from './characterCrops.js'
 import { drawWithoutReplacement } from './dailyRotation.js'
+import {
+  pickByTier,
+  resolveEndlessStreak,
+  tierForStreak,
+} from './endlessDifficulty.js'
 import { query } from './db.js'
 import { migrate } from './migrate.js'
 import {
@@ -1011,9 +1016,12 @@ async function getWhoamiPuzzleByDate(dateStr) {
 }
 
 /** Pool whoami com apuração ≥ WHOAMI_MIN_COMPLETENESS_PCT (filtro temporário). */
-async function listWhoamiPlayableIds() {
+/** Pool jogável do Quem sou eu: { id, title, year, votes }. */
+async function listWhoamiPlayablePool() {
   const { rows } = await query(
-    `SELECT id::text AS id, cast_json FROM movies
+    `SELECT id::text AS id, title, year, cast_json,
+            (cast_json -> '_tmdb' ->> 'vote_count')::numeric AS votes
+     FROM movies
      WHERE cast_json IS NOT NULL
        AND cast_json != '{}'::jsonb
        AND year IS NOT NULL
@@ -1021,7 +1029,11 @@ async function listWhoamiPlayableIds() {
   )
   return rows
     .filter((r) => meetsWhoamiPlayableThreshold(r))
-    .map((r) => r.id)
+    .map(({ id, title, year, votes }) => ({ id, title, year, votes }))
+}
+
+async function listWhoamiPlayableIds() {
+  return (await listWhoamiPlayablePool()).map((r) => r.id)
 }
 
 async function ensureWhoamiDaily(dateStr) {
@@ -1179,7 +1191,8 @@ app.get('/api/cast/daily', async (req, res) => {
   }
 })
 
-/** Gates do Poster infinito (vitórias por faixa → sobe o nível). */
+/** Contadores de vitórias por faixa do Poster infinito (só estatística; a faixa
+ * jogada agora vem da sequência atual, ver endlessDifficulty.js). */
 const CAST_ENDLESS_GATES = {
   easy: 10,
   mid: 20,
@@ -1299,7 +1312,7 @@ function normalizeCastEndlessRow(row) {
   }
 }
 
-/** Faixa atual: só sobe depois de cumprir o gate; não volta ao errar. */
+/** Em qual contador de faixa a vitória entra (estatística). */
 function castEndlessCurrentTier(progress) {
   if (progress.easyWins < CAST_ENDLESS_GATES.easy) return 'easy'
   if (progress.midWins < CAST_ENDLESS_GATES.mid) return 'mid'
@@ -1463,7 +1476,7 @@ async function pickCastEndlessMovie(exclude, tierLabel = 'easy') {
   return { row: null, tier: tier.label }
 }
 
-/** Elenco infinito: dificuldade pelo progresso persistido do user (gate). */
+/** Poster infinito: dificuldade pela sequência atual de acertos (errou → volta ao fácil). */
 app.get('/api/cast/next', async (req, res) => {
   try {
     const exclude = String(req.query.exclude || '')
@@ -1472,11 +1485,9 @@ app.get('/api/cast/next', async (req, res) => {
       .filter(Boolean)
 
     let progress = emptyCastEndlessProgress()
-    let tierLabel = 'easy'
-    if (req.user?.id) {
-      progress = await getCastEndlessProgress(req.user.id)
-      tierLabel = castEndlessCurrentTier(progress)
-    }
+    if (req.user?.id) progress = await getCastEndlessProgress(req.user.id)
+    const streak = await resolveEndlessStreak(req, 'cast')
+    const tierLabel = tierForStreak(streak, { elite: true })
 
     const { row, tier } = await pickCastEndlessMovie(exclude, tierLabel)
 
@@ -1610,15 +1621,22 @@ app.get('/api/whoami/next', async (req, res) => {
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean)
-    const playable = await listWhoamiPlayableIds()
+    const pool = await listWhoamiPlayablePool()
     const excludeSet = new Set(exclude)
-    let ids = playable.filter((id) => !excludeSet.has(id))
-    if (!ids.length) ids = playable
-    if (!ids.length) {
+    let available = pool.filter((m) => !excludeSet.has(m.id))
+    if (!available.length) available = pool
+    if (!available.length) {
       res.status(404).json({ error: 'Sem filmes' })
       return
     }
-    const pick = ids[Math.floor(Math.random() * ids.length)]
+    const streak = await resolveEndlessStreak(req, 'whoami')
+    const { item, tier } = pickByTier(
+      'whoami',
+      pool,
+      available,
+      tierForStreak(streak),
+    )
+    const pick = item.id
     const { rows } = await query(
       `SELECT id::text AS puzzle_key, id AS movie_id,
               title, title_pt, aliases, poster_path, attribution, year,
@@ -1631,7 +1649,10 @@ app.get('/api/whoami/next', async (req, res) => {
       return
     }
     const puzzle = await ensureWhoamiTraits(rows[0])
-    res.json(await publicWhoamiPuzzle(puzzle, { endless: true }))
+    res.json({
+      ...(await publicWhoamiPuzzle(puzzle, { endless: true })),
+      difficulty: tier,
+    })
   } catch (err) {
     res.status(500).json({ error: String(err.message) })
   }
@@ -3879,11 +3900,12 @@ app.get('/api/classic/next', async (req, res) => {
               poster_path,
               clip_path,
               attribution,
-              year
+              year,
+              (cast_json -> '_tmdb' ->> 'vote_count')::numeric AS votes
        FROM (
          SELECT DISTINCT ON (clip_path)
                 id, title, title_pt, aliases, poster_path, clip_path,
-                attribution, year
+                attribution, year, cast_json
          FROM movies
          WHERE clip_path IS NOT NULL AND clip_path <> ''
          ORDER BY clip_path, year ASC NULLS LAST
@@ -3904,14 +3926,21 @@ app.get('/api/classic/next', async (req, res) => {
     const cycleRestarted = available.length === 0 && exclude.size > 0
     if (available.length === 0) available = pool
 
-    const puzzle = available[crypto.randomInt(available.length)]
-    res.json(
-      publicPuzzle(puzzle, {
+    const streak = await resolveEndlessStreak(req, 'classic')
+    const { item: puzzle, tier } = pickByTier(
+      'classic',
+      pool,
+      available,
+      tierForStreak(streak),
+    )
+    res.json({
+      ...publicPuzzle(puzzle, {
         mode: 'classic',
         movieId: puzzle.movie_id,
         cycleRestarted,
       }),
-    )
+      difficulty: tier,
+    })
   } catch (err) {
     res.status(500).json({ error: String(err.message) })
   }

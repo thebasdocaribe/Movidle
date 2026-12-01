@@ -308,6 +308,8 @@ export function WhoAmIScreen({
   const [hint, setHint] = useState<string | null>(null)
   const [confirmGiveUp, setConfirmGiveUp] = useState(false)
   const [playedIds, setPlayedIds] = useState<string[]>([])
+  /** Acertos seguidos no infinito (dificuldade progressiva de convidado). */
+  const runStreakRef = useRef(0)
   const [suggestions, setSuggestions] = useState<AutocompleteItem[]>([])
   const [showSuggestions, setShowSuggestions] = useState(false)
   const [elapsed, setElapsed] = useState(0)
@@ -380,7 +382,7 @@ export function WhoAmIScreen({
     setLoadError(null)
     try {
       const data = endless
-        ? await fetchWhoamiNext(exclude)
+        ? await fetchWhoamiNext(exclude, runStreakRef.current)
         : await fetchWhoamiDaily(puzzleDate || undefined)
       setPuzzle(data)
       setHistory([])
@@ -430,6 +432,7 @@ export function WhoAmIScreen({
 
   useEffect(() => {
     setPlayedIds([])
+    runStreakRef.current = 0
     void load([])
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [variant, puzzleDate])
@@ -812,7 +815,10 @@ export function WhoAmIScreen({
                   <button
                     type="button"
                     className="mode-btn mode-btn-primary mode-btn-inline px-5 py-2 font-display text-xl"
-                    onClick={() => void load([...playedIds])}
+                    onClick={() => {
+                      runStreakRef.current = won ? runStreakRef.current + 1 : 0
+                      void load([...playedIds])
+                    }}
                   >
                     PRÓXIMO FILME
                   </button>

@@ -103,6 +103,8 @@ export function DailyScreen({
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
   const playedRef = useRef<string[]>([])
+  /** Acertos seguidos na maratona (dificuldade progressiva de convidado). */
+  const runStreakRef = useRef(0)
   const [suggestions, setSuggestions] = useState<AutocompleteItem[]>([])
   const [showSuggestions, setShowSuggestions] = useState(false)
   const [sessionScore, setSessionScore] = useState(0)
@@ -170,7 +172,7 @@ export function DailyScreen({
     try {
       const data =
         mode === 'classic'
-          ? await fetchClassicNext(playedRef.current)
+          ? await fetchClassicNext(playedRef.current, runStreakRef.current)
           : await fetchDaily(activeDate || undefined)
       setDaily(data)
       if (mode === 'classic' && data.movieId) {
@@ -218,6 +220,7 @@ export function DailyScreen({
     setGuess('')
     setSuggestions([])
     playedRef.current = []
+    runStreakRef.current = 0
     setDaily(null)
     setEndState(null)
     setFloatPoints(null)
@@ -449,6 +452,8 @@ export function DailyScreen({
   }
 
   async function goNextClassic() {
+    runStreakRef.current =
+      endState?.kind === 'win' ? runStreakRef.current + 1 : 0
     setAttempt(0)
     setGuess('')
     setConfirmQuit(false)

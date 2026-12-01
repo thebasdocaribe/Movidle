@@ -1,0 +1,28 @@
+{
+  "note": "Dificuldade forçada no infinito (maratona). Chave = título original|ano do catálogo. Valores: easy | mid | hard. Filme fora da lista é classificado pela popularidade (votos TMDB) dentro do pool do modo: terço mais votado = easy, terço do meio = mid, resto = hard.",
+  "classic": {
+    "Saw|2004": "easy",
+    "Freddy vs. Jason|2003": "easy",
+    "Little Man|2006": "easy",
+    "Steamboat Willie|1928": "mid",
+    "The Gold Rush|1925": "mid",
+    "Night of the Living Dead|1968": "mid",
+    "City Lights|1931": "mid",
+    "M - Eine Stadt sucht einen Mörder|1931": "mid",
+    "Scary Movie|2026": "mid",
+    "A Trip to the Moon|1902": "mid",
+    "Metropolis|1927": "mid",
+    "Fall|2022": "mid",
+    "The Golden Compass|2007": "mid",
+    "The Ritual|2017": "mid",
+    "Marty Supreme|2025": "mid",
+    "The Drama|2026": "hard",
+    "Stay Alive|2006": "hard",
+    "The Final Girls|2015": "hard",
+    "Influencer|2023": "hard",
+    "Ice Cream Man|2026": "hard",
+    "Water Park Shark|2026": "hard",
+    "D.O.A.|1950": "hard"
+  },
+  "whoami": {}
+}
