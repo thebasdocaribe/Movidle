@@ -98,6 +98,13 @@ export function SideMenu({
               onOscars?.()
             }}
           />
+          <MenuRow
+            label="Apoiar (Apoia.se)"
+            onClick={() => {
+              onClose()
+              window.open('https://apoia.se/gordurosos', '_blank', 'noopener,noreferrer')
+            }}
+          />
           <MenuRow label="Código apoiador" badge="em breve" disabled />
           {isAdmin ? (
             <MenuRow
