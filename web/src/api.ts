@@ -1132,44 +1132,81 @@ export function finishRound(body: {
   }).then((r) => parseJson<RoundFinishResult>(r))
 }
 
-export type DuelState = {
-  code: string
-  status: 'waiting' | 'playing' | 'finished'
-  youAreHost: boolean
-  yourTurn: boolean
-  host: { id: string; username: string; score: number }
-  guest: { id: string; username: string; score: number } | null
-  filmIndex: number
-  filmsTotal: number
-  take: number
-  takeDurations: number[]
-  phase: string
-  lastEvent: string | null
-  lastReveal: {
-    title: string
-    titlePt?: string
-    year?: number
-    posterUrl?: string
-    points: number
-    take: number
-  } | null
-  winnerUserId: string | null
-  media: { type: 'image' | 'video'; url: string; posterUrl?: string } | null
-  attribution: string | null
+export type DuelSettings = {
+  mode: 'casual' | 'competitive'
+  pool: 'famous' | 'popular' | 'all'
+  rounds: number
+  takeSeconds: number
+  maxPlayers: number
 }
 
-export function createDuel() {
+export type DuelPlayer = {
+  id: string
+  username: string
+  score: number
+  ready: boolean
+  isHost: boolean
+  correct: boolean
+  correctTake: number | null
+  roundPoints: number
+}
+
+export type DuelReveal = {
+  title: string
+  titlePt?: string
+  year?: number
+  posterUrl?: string
+}
+
+export type DuelState = {
+  code: string
+  phase: 'lobby' | 'playing' | 'finished'
+  serverNow: number
+  settings: DuelSettings
+  you: string
+  youAreHost: boolean
+  players: DuelPlayer[]
+  round: number
+  roundsTotal: number
+  takes: number
+  takeMs: number
+  roundStartAt: number | null
+  roundEndAt: number | null
+  nextRoundAt: number | null
+  isLastRound: boolean
+  myRound: {
+    correct: boolean
+    take: number | null
+    points: number
+    wrongTakes: number[]
+  }
+  media: { type: 'image' | 'video'; url: string } | null
+  attribution: string | null
+  reveal: DuelReveal | null
+  films:
+    | (DuelReveal & { winners: { username: string; take: number }[] })[]
+    | null
+  guessResult?: { correct: boolean; points?: number }
+}
+
+function duelPost<T = DuelState>(code: string, action: string, body?: unknown) {
+  return fetch(`/api/duel/${encodeURIComponent(code)}/${action}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...authHeaders() },
+    body: JSON.stringify(body ?? {}),
+  }).then((r) => parseJson<T>(r))
+}
+
+export function createDuel(settings: DuelSettings) {
   return fetch('/api/duel/create', {
     method: 'POST',
-    headers: { ...authHeaders() },
+    headers: { 'Content-Type': 'application/json', ...authHeaders() },
+    body: JSON.stringify({ settings }),
   }).then((r) => parseJson<DuelState>(r))
 }
 
 export function joinDuel(code: string) {
-  return fetch(`/api/duel/${encodeURIComponent(code)}/join`, {
-    method: 'POST',
-    headers: { ...authHeaders() },
-  }).then((r) => parseJson<DuelState>(r))
+  return duelPost(code, 'join')
 }
 
 export function fetchDuel(code: string) {
@@ -1179,9 +1216,25 @@ export function fetchDuel(code: string) {
 }
 
 export function duelAct(code: string, guess: string) {
-  return fetch(`/api/duel/${encodeURIComponent(code)}/act`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...authHeaders() },
-    body: JSON.stringify({ guess }),
-  }).then((r) => parseJson<DuelState>(r))
+  return duelPost(code, 'act', { guess })
+}
+
+export function duelReady(code: string, ready: boolean) {
+  return duelPost(code, 'ready', { ready })
+}
+
+export function duelStart(code: string) {
+  return duelPost(code, 'start')
+}
+
+export function duelKick(code: string, userId: string) {
+  return duelPost(code, 'kick', { userId })
+}
+
+export function duelLeave(code: string) {
+  return duelPost<{ ok: boolean }>(code, 'leave')
+}
+
+export function duelRematch(code: string) {
+  return duelPost(code, 'rematch')
 }

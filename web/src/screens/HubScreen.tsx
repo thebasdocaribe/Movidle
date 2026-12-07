@@ -219,9 +219,15 @@ export function HubScreen({
                 <span className="min-w-0 flex-1 text-left">
                   <span className="font-display block text-xl leading-none text-white sm:text-2xl">
                     JOGAR COM AMIGOS
+                    <span className="ml-2 inline-block border border-cinema-gold px-1.5 py-0.5 align-middle font-sans text-[0.625rem] font-bold tracking-widest text-cinema-gold">
+                      BETA
+                    </span>
                   </span>
                   <span className="mt-1 block text-[0.8125rem] text-cinema-muted">
                     Sala privada por convite
+                  </span>
+                  <span className="mt-1 block text-[0.75rem] text-cinema-gold/80">
+                    Modo em beta: pode ter bugs, avisa pela opção Relatório de erro.
                   </span>
                 </span>
                 <span className="hub-multi-chevron" aria-hidden>

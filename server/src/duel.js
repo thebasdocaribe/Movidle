@@ -1,285 +1,541 @@
-import { query } from './db.js'
+/**
+ * Multiplayer em sala: vários jogadores veem o mesmo take ao mesmo tempo e
+ * chutam simultaneamente. O relógio é do servidor: cada rodada tem 6 takes de
+ * `takeSeconds`; o estado avança "preguiçosamente" a cada leitura (tick).
+ *
+ * Tudo fica no jsonb `duels.state` (v: 2). Salas antigas (duelo por turnos)
+ * não têm `v` e são tratadas como inexistentes.
+ */
+import crypto from 'node:crypto'
+import { pool, query } from './db.js'
 import { BASE_POINTS } from './scoring.js'
 import { matchesTitle } from './normalize.js'
+import { classifyPool } from './endlessDifficulty.js'
 
-const FILMS_PER_MATCH = 10
-const MAX_TAKE = 6
+export const TAKES = 6
+const START_DELAY_MS = 4000
+const REVEAL_MS = 7000
+const WRONG_PENALTY = 10
+const FIRST_BONUS = [50, 25, 10]
+const MAX_PLAYERS_LIMIT = 20
+
+const OPTIONS = {
+  mode: ['casual', 'competitive'],
+  pool: ['famous', 'popular', 'all'],
+  rounds: [5, 10, 15],
+  takeSeconds: [8, 10, 15],
+}
+
+const POOL_TIERS = {
+  famous: ['easy'],
+  popular: ['easy', 'mid'],
+  all: ['easy', 'mid', 'hard'],
+}
+const TIER_RANK = { easy: 0, mid: 1, hard: 2 }
+
+function httpError(status, message) {
+  return Object.assign(new Error(message), { status })
+}
+
+export function normalizeSettings(raw = {}) {
+  const pick = (key, fallback) => {
+    const v = key === 'mode' || key === 'pool' ? raw[key] : Number(raw[key])
+    return OPTIONS[key].includes(v) ? v : fallback
+  }
+  const maxPlayers = Math.round(Number(raw.maxPlayers))
+  return {
+    mode: pick('mode', 'casual'),
+    pool: pick('pool', 'popular'),
+    rounds: pick('rounds', 10),
+    takeSeconds: pick('takeSeconds', 10),
+    maxPlayers:
+      Number.isFinite(maxPlayers) && maxPlayers >= 2
+        ? Math.min(maxPlayers, MAX_PLAYERS_LIMIT)
+        : 10,
+  }
+}
 
 function makeCode() {
   const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
   let out = ''
-  for (let i = 0; i < 6; i++) {
-    out += alphabet[Math.floor(Math.random() * alphabet.length)]
-  }
+  for (let i = 0; i < 6; i++) out += alphabet[crypto.randomInt(alphabet.length)]
   return out
 }
 
-export async function pickDuelMovies(limit = FILMS_PER_MATCH) {
-  const { rows } = await query(
-    `SELECT id::text AS id
-     FROM movies
-     ORDER BY (clip_path IS NOT NULL) DESC, random()
-     LIMIT $1`,
-    [limit],
+/**
+ * Filmes da partida em ordem de dificuldade: o pool permitido é ordenado do
+ * mais fácil pro mais difícil e dividido em `rounds` fatias; sorteia um de
+ * cada fatia. Rodada 1 = filme óbvio, última = o mais difícil da seleção.
+ */
+export async function pickRoomMovies(settings, db = query) {
+  const { rows } = await db(
+    `SELECT id::text AS movie_id, title, year,
+            (cast_json -> '_tmdb' ->> 'vote_count')::numeric AS votes
+     FROM (
+       SELECT DISTINCT ON (clip_path) id, title, year, cast_json
+       FROM movies
+       WHERE clip_path IS NOT NULL AND clip_path <> ''
+       ORDER BY clip_path, year ASC NULLS LAST
+     ) one_per_clip`,
   )
-  return rows.map((r) => r.id)
+  if (!rows.length) throw httpError(500, 'Sem filmes com clipe no catálogo')
+
+  const tierOf = classifyPool('classic', rows)
+  const allowed = POOL_TIERS[settings.pool] || POOL_TIERS.popular
+  let candidates = rows.filter((r) => allowed.includes(tierOf.get(r)))
+  if (candidates.length < settings.rounds) candidates = rows
+
+  candidates.sort((a, b) => {
+    const t = TIER_RANK[tierOf.get(a)] - TIER_RANK[tierOf.get(b)]
+    if (t) return t
+    return (Number(b.votes) || 0) - (Number(a.votes) || 0)
+  })
+
+  const n = Math.min(settings.rounds, candidates.length)
+  const picked = []
+  for (let i = 0; i < n; i++) {
+    const from = Math.floor((i * candidates.length) / n)
+    const to = Math.max(from + 1, Math.floor(((i + 1) * candidates.length) / n))
+    picked.push(candidates[from + crypto.randomInt(to - from)].movie_id)
+  }
+  return picked
 }
 
-export async function loadMovie(movieId) {
-  const { rows } = await query(
-    `SELECT id::text AS id,
-            title,
-            title_pt,
-            year,
-            aliases,
-            poster_path,
-            clip_path,
-            attribution
-     FROM movies WHERE id = $1::uuid`,
-    [movieId],
+async function loadMovies(ids, db = query) {
+  if (!ids.length) return new Map()
+  const { rows } = await db(
+    `SELECT id::text AS id, title, title_pt, year, aliases, poster_path,
+            clip_path, attribution
+     FROM movies WHERE id = ANY($1::uuid[])`,
+    [ids],
   )
-  return rows[0] || null
+  return new Map(rows.map((r) => [r.id, r]))
 }
 
-export function publicMedia(movie) {
-  if (movie.clip_path) {
-    return {
-      type: 'video',
-      url: movie.clip_path,
-      posterUrl: movie.poster_path,
+/* ---------------- relógio da rodada ---------------- */
+
+function takeMs(state) {
+  return state.settings.takeSeconds * 1000
+}
+
+export function currentTake(state, now) {
+  if (state.phase !== 'playing' || now < state.roundStartAt) return 0
+  const k = Math.floor((now - state.roundStartAt) / takeMs(state)) + 1
+  return Math.min(TAKES, k)
+}
+
+function allCorrect(state) {
+  return (
+    state.players.length > 0 &&
+    state.players.every((p) => state.results[p.id]?.correct)
+  )
+}
+
+/** Avança o estado até `now`. Devolve true se mudou algo. */
+function tick(state, now) {
+  let changed = false
+  for (let guard = 0; guard < 100 && state.phase === 'playing'; guard++) {
+    if (!state.revealed) {
+      const end = state.roundEndAt ?? state.roundStartAt + TAKES * takeMs(state)
+      if (now < end) break
+      state.roundEndAt = end
+      state.revealed = true
+      state.history[state.round] = state.results
+      changed = true
+      continue
     }
+    const next = state.roundEndAt + REVEAL_MS
+    if (now < next) break
+    if (state.round + 1 >= state.movieIds.length) {
+      state.phase = 'finished'
+      state.finishedAt = next
+    } else {
+      state.round += 1
+      state.roundStartAt = next
+      state.roundEndAt = null
+      state.revealed = false
+      state.results = {}
+    }
+    changed = true
   }
-  return {
-    type: 'image',
-    url: movie.poster_path,
-    posterUrl: movie.poster_path,
-  }
+  return changed
 }
 
-export async function createDuel({ hostId, hostUsername }) {
-  const movieIds = await pickDuelMovies()
-  if (movieIds.length === 0) {
-    throw new Error('Sem filmes no catálogo')
-  }
-
-  let code = makeCode()
-  for (let i = 0; i < 5; i++) {
-    const exists = await query(`SELECT 1 FROM duels WHERE code = $1`, [code])
-    if (exists.rows.length === 0) break
-    code = makeCode()
-  }
-
-  const state = {
-    movieIds,
-    filmIndex: 0,
-    take: 1,
-    hostUsername,
-    guestUsername: null,
-    hostScore: 0,
-    guestScore: 0,
-    turnUserId: hostId,
-    starterUserId: hostId,
-    phase: 'waiting',
-    filmsDone: 0,
-    lastEvent: null,
-    winnerUserId: null,
-  }
-
-  const { rows } = await query(
-    `INSERT INTO duels (code, status, host_id, state)
-     VALUES ($1, 'waiting', $2, $3::jsonb)
-     RETURNING id, code, status, host_id, guest_id, state`,
-    [code, hostId, JSON.stringify(state)],
-  )
-  return rows[0]
+function statusOf(state) {
+  if (state.phase === 'lobby') return 'waiting'
+  return state.phase
 }
 
-export async function getDuelByCode(code) {
+/* ---------------- acesso ao banco ---------------- */
+
+function isRoom(row) {
+  return row && row.state && row.state.v === 2
+}
+
+async function readRoom(code) {
   const { rows } = await query(
-    `SELECT id, code, status, host_id, guest_id, state, updated_at
-     FROM duels WHERE upper(code) = upper($1)`,
+    `SELECT id, code, state FROM duels WHERE upper(code) = upper($1)`,
     [code],
   )
-  return rows[0] || null
+  return isRoom(rows[0]) ? rows[0] : null
 }
 
-export async function joinDuel(duel, { guestId, guestUsername }) {
-  if (duel.host_id === guestId) {
-    return duel
+/**
+ * Lê a sala com lock, roda `fn(state, ctx)` (que muta o state) e grava.
+ * Serializa chutes simultâneos de vários jogadores.
+ */
+async function withRoom(code, fn) {
+  const client = await pool.connect()
+  try {
+    await client.query('BEGIN')
+    const { rows } = await client.query(
+      `SELECT id, code, state FROM duels WHERE upper(code) = upper($1) FOR UPDATE`,
+      [code],
+    )
+    const row = rows[0]
+    if (!isRoom(row)) throw httpError(404, 'Sala não encontrada')
+    const state = row.state
+    const now = Date.now()
+    tick(state, now)
+    const db = (text, params) => client.query(text, params)
+    const extra = await fn(state, { now, db })
+    await client.query(
+      `UPDATE duels
+       SET state = $2::jsonb, status = $3, host_id = $4, updated_at = now()
+       WHERE id = $1`,
+      [row.id, JSON.stringify(state), statusOf(state), state.hostId],
+    )
+    await client.query('COMMIT')
+    return { room: { ...row, state }, extra }
+  } catch (err) {
+    await client.query('ROLLBACK').catch(() => {})
+    throw err
+  } finally {
+    client.release()
   }
-  if (duel.guest_id === guestId) {
-    return duel
+}
+
+/** Leitura: só pega lock se o relógio tiver avançado a fase. */
+export async function getRoom(code) {
+  const row = await readRoom(code)
+  if (!row) throw httpError(404, 'Sala não encontrada')
+  const probe = structuredClone(row.state)
+  if (!tick(probe, Date.now())) return row
+  return (await withRoom(code, () => null)).room
+}
+
+function findPlayer(state, userId) {
+  return state.players.find((p) => p.id === String(userId)) || null
+}
+
+export function isMember(room, userId) {
+  return Boolean(findPlayer(room.state, userId))
+}
+
+function requireMember(state, userId) {
+  const p = findPlayer(state, userId)
+  if (!p) throw httpError(403, 'Você não está nesta sala')
+  return p
+}
+
+function requireHost(state, userId) {
+  requireMember(state, userId)
+  if (state.hostId !== String(userId)) {
+    throw httpError(403, 'Só o anfitrião pode fazer isso')
   }
-  if (duel.status !== 'waiting') {
-    throw Object.assign(new Error('Sala já começou ou encerrou'), { status: 409 })
+}
+
+/* ---------------- ações ---------------- */
+
+export async function createRoom({ hostId, hostUsername, settings }) {
+  const state = {
+    v: 2,
+    settings: normalizeSettings(settings),
+    hostId: String(hostId),
+    players: [{ id: String(hostId), username: hostUsername, ready: true, score: 0 }],
+    kicked: [],
+    phase: 'lobby',
+    movieIds: [],
+    round: 0,
+    roundStartAt: null,
+    roundEndAt: null,
+    revealed: false,
+    results: {},
+    history: [],
   }
-  if (duel.guest_id && duel.guest_id !== guestId) {
-    throw Object.assign(new Error('Sala cheia'), { status: 409 })
+
+  for (let i = 0; i < 8; i++) {
+    const code = makeCode()
+    const { rows } = await query(
+      `INSERT INTO duels (code, status, host_id, state)
+       VALUES ($1, 'waiting', $2, $3::jsonb)
+       ON CONFLICT (code) DO NOTHING
+       RETURNING id, code, state`,
+      [code, hostId, JSON.stringify(state)],
+    )
+    if (rows[0]) return rows[0]
   }
-
-  const state = { ...duel.state }
-  state.guestUsername = guestUsername
-  state.phase = 'playing'
-  state.lastEvent = `${guestUsername} entrou. ${state.hostUsername} começa.`
-
-  const { rows } = await query(
-    `UPDATE duels
-     SET guest_id = $2,
-         status = 'playing',
-         state = $3::jsonb,
-         updated_at = now()
-     WHERE id = $1
-     RETURNING id, code, status, host_id, guest_id, state`,
-    [duel.id, guestId, JSON.stringify(state)],
-  )
-  return rows[0]
+  throw httpError(500, 'Não consegui gerar um código de sala')
 }
 
-function otherUser(duel, userId) {
-  return userId === duel.host_id ? duel.guest_id : duel.host_id
+export async function joinRoom(code, { userId, username }) {
+  return (
+    await withRoom(code, (state) => {
+      const uid = String(userId)
+      if (findPlayer(state, uid)) return
+      if (state.kicked.includes(uid)) {
+        throw httpError(403, 'Você foi removido desta sala')
+      }
+      if (state.phase !== 'lobby') {
+        throw httpError(409, 'A partida já começou')
+      }
+      if (state.players.length >= state.settings.maxPlayers) {
+        throw httpError(409, 'Sala cheia')
+      }
+      state.players.push({ id: uid, username, ready: false, score: 0 })
+    })
+  ).room
 }
 
-function isHost(duel, userId) {
-  return userId === duel.host_id
+export async function setReady(code, userId, ready) {
+  return (
+    await withRoom(code, (state) => {
+      const p = requireMember(state, userId)
+      if (state.phase !== 'lobby') throw httpError(409, 'A partida já começou')
+      p.ready = Boolean(ready)
+    })
+  ).room
 }
 
-function addScore(state, duel, userId, points) {
-  if (isHost(duel, userId)) state.hostScore += points
-  else state.guestScore += points
+export async function startRoom(code, userId) {
+  return (
+    await withRoom(code, async (state, { now, db }) => {
+      requireHost(state, userId)
+      if (state.phase !== 'lobby') throw httpError(409, 'A partida já começou')
+      if (state.players.length < 2) {
+        throw httpError(409, 'Precisa de pelo menos 2 jogadores')
+      }
+      if (state.players.some((p) => p.id !== state.hostId && !p.ready)) {
+        throw httpError(409, 'Nem todos estão prontos')
+      }
+      state.movieIds = await pickRoomMovies(state.settings, db)
+      state.players.forEach((p) => {
+        p.score = 0
+      })
+      state.phase = 'playing'
+      state.round = 0
+      state.roundStartAt = now + START_DELAY_MS
+      state.roundEndAt = null
+      state.revealed = false
+      state.results = {}
+      state.history = []
+    })
+  ).room
 }
 
-function advanceFilm(state, duel) {
-  state.filmsDone += 1
-  if (state.filmsDone >= state.movieIds.length) {
+function removePlayer(state, uid, now) {
+  state.players = state.players.filter((p) => p.id !== uid)
+  if (!state.players.length) {
     state.phase = 'finished'
-    if (state.hostScore > state.guestScore) state.winnerUserId = duel.host_id
-    else if (state.guestScore > state.hostScore) state.winnerUserId = duel.guest_id
-    else state.winnerUserId = null
+    state.finishedAt = now
     return
   }
-  state.filmIndex += 1
-  state.take = 1
-  // quem começa o próximo filme é o outro
-  const nextStarter = otherUser(duel, state.starterUserId)
-  state.starterUserId = nextStarter
-  state.turnUserId = nextStarter
-  state.phase = 'playing'
+  if (state.hostId === uid) state.hostId = state.players[0].id
+  if (
+    state.phase === 'playing' &&
+    !state.revealed &&
+    now >= state.roundStartAt &&
+    allCorrect(state)
+  ) {
+    state.roundEndAt = now
+  }
 }
 
-export async function applyDuelGuess(duel, { userId, guess }) {
-  if (duel.status !== 'playing') {
-    throw Object.assign(new Error('Partida não está em andamento'), { status: 409 })
-  }
-  const state = { ...duel.state }
-  if (state.turnUserId !== userId) {
-    throw Object.assign(new Error('Não é sua vez'), { status: 403 })
-  }
+export async function kickPlayer(code, userId, targetId) {
+  return (
+    await withRoom(code, (state, { now }) => {
+      requireHost(state, userId)
+      const target = String(targetId)
+      if (target === state.hostId) throw httpError(400, 'Você não pode se remover')
+      if (!findPlayer(state, target)) return
+      state.kicked.push(target)
+      removePlayer(state, target, now)
+    })
+  ).room
+}
 
-  const movieId = state.movieIds[state.filmIndex]
-  const movie = await loadMovie(movieId)
-  if (!movie) throw new Error('Filme não encontrado')
+export async function leaveRoom(code, userId) {
+  await withRoom(code, (state, { now }) => {
+    const uid = String(userId)
+    if (!findPlayer(state, uid)) return
+    removePlayer(state, uid, now)
+  })
+}
 
+export async function rematchRoom(code, userId) {
+  return (
+    await withRoom(code, (state) => {
+      requireHost(state, userId)
+      if (state.phase !== 'finished') throw httpError(409, 'A partida não acabou')
+      state.phase = 'lobby'
+      state.movieIds = []
+      state.round = 0
+      state.roundStartAt = null
+      state.roundEndAt = null
+      state.revealed = false
+      state.results = {}
+      state.history = []
+      state.players.forEach((p) => {
+        p.score = 0
+        p.ready = p.id === state.hostId
+      })
+    })
+  ).room
+}
+
+export async function guessInRoom(code, userId, guess) {
   const typed = String(guess || '').trim()
-  const correct = typed ? matchesTitle(typed, movie) : false
+  if (!typed) throw httpError(400, 'Digite um filme')
 
-  if (correct) {
-    const points = BASE_POINTS[state.take - 1] ?? 5
-    addScore(state, duel, userId, points)
-    state.lastEvent = `${isHost(duel, userId) ? state.hostUsername : state.guestUsername} acertou no take ${state.take} (+${points})`
-    state.lastReveal = {
-      title: movie.title,
-      titlePt: movie.title_pt,
-      year: movie.year,
-      posterUrl: movie.poster_path,
-      points,
-      take: state.take,
+  return withRoom(code, async (state, { now, db }) => {
+    const me = requireMember(state, userId)
+    if (state.phase !== 'playing' || state.revealed) {
+      throw httpError(409, 'Rodada encerrada')
     }
-    advanceFilm(state, duel)
-  } else if (!typed) {
-    // confirmar vazio = passa a vez / próximo take
-    if (state.take >= MAX_TAKE) {
-      state.lastEvent = `Ninguém acertou. Era ${movie.title_pt || movie.title}.`
-      state.lastReveal = {
-        title: movie.title,
-        titlePt: movie.title_pt,
-        year: movie.year,
-        posterUrl: movie.poster_path,
-        points: 0,
-        take: state.take,
-      }
-      advanceFilm(state, duel)
-    } else {
-      state.take += 1
-      state.turnUserId = otherUser(duel, userId)
-      state.lastEvent = `Take ${state.take - 1} sem chute. Vez do outro no take ${state.take}.`
-      state.lastReveal = null
-    }
-  } else {
-    // chute errado
-    if (state.take >= MAX_TAKE) {
-      state.lastEvent = `Errou o último take. Era ${movie.title_pt || movie.title}.`
-      state.lastReveal = {
-        title: movie.title,
-        titlePt: movie.title_pt,
-        year: movie.year,
-        posterUrl: movie.poster_path,
-        points: 0,
-        take: state.take,
-      }
-      advanceFilm(state, duel)
-    } else {
-      state.take += 1
-      state.turnUserId = otherUser(duel, userId)
-      state.lastEvent = `Errou. Outro jogador no take ${state.take}.`
-      state.lastReveal = null
-    }
-  }
+    const take = currentTake(state, now)
+    if (take < 1) throw httpError(409, 'A rodada ainda não começou')
 
-  const status = state.phase === 'finished' ? 'finished' : 'playing'
-  const { rows } = await query(
-    `UPDATE duels
-     SET state = $2::jsonb, status = $3, updated_at = now()
-     WHERE id = $1
-     RETURNING id, code, status, host_id, guest_id, state`,
-    [duel.id, JSON.stringify(state), status],
-  )
-  return rows[0]
+    const r = (state.results[me.id] ||= {
+      correct: false,
+      take: null,
+      points: 0,
+      wrongTakes: [],
+    })
+    if (r.correct) throw httpError(409, 'Você já acertou este filme')
+    if (r.wrongTakes.includes(take)) {
+      throw httpError(
+        409,
+        take < TAKES
+          ? `Você já chutou neste take. Espere o take ${take + 1}.`
+          : 'Você já usou o chute do último take.',
+      )
+    }
+
+    const movieId = state.movieIds[state.round]
+    const movie = (await loadMovies([movieId], db)).get(movieId)
+    if (!movie) throw httpError(500, 'Filme não encontrado')
+
+    if (matchesTitle(typed, movie)) {
+      const order = Object.values(state.results).filter((x) => x.correct).length
+      const base = BASE_POINTS[take - 1] ?? 5
+      const bonus =
+        state.settings.mode === 'competitive' ? (FIRST_BONUS[order] ?? 0) : 0
+      r.correct = true
+      r.take = take
+      r.order = order
+      r.points += base + bonus
+      me.score += base + bonus
+      if (allCorrect(state)) state.roundEndAt = now
+      return { correct: true, points: base + bonus }
+    }
+
+    r.wrongTakes.push(take)
+    if (state.settings.mode === 'competitive') {
+      const loss = Math.min(WRONG_PENALTY, me.score)
+      me.score -= loss
+      r.points -= loss
+    }
+    return { correct: false }
+  })
 }
 
-export async function serializeDuel(duel, viewerId) {
-  const state = duel.state
-  const movieId = state.movieIds[state.filmIndex]
-  const movie =
-    duel.status === 'finished' ? null : await loadMovie(movieId)
+/* ---------------- resposta pro cliente ---------------- */
+
+function revealOf(movie) {
+  return movie
+    ? {
+        title: movie.title,
+        titlePt: movie.title_pt,
+        year: movie.year,
+        posterUrl: movie.poster_path,
+      }
+    : null
+}
+
+export async function serializeRoom(room, viewerId) {
+  const state = room.state
+  const now = Date.now()
   const viewer = String(viewerId)
-  const turn = String(state.turnUserId)
+
+  const ids =
+    state.phase === 'finished'
+      ? state.movieIds.slice(0, state.history.length)
+      : state.phase === 'playing'
+        ? [state.movieIds[state.round]]
+        : []
+  const movies = await loadMovies(ids)
+  const current =
+    state.phase === 'playing' ? movies.get(state.movieIds[state.round]) : null
+
+  const players = state.players.map((p) => {
+    const r = state.results[p.id]
+    return {
+      id: p.id,
+      username: p.username,
+      score: p.score,
+      ready: p.id === state.hostId || p.ready,
+      isHost: p.id === state.hostId,
+      correct: Boolean(r?.correct),
+      correctTake: r?.correct ? r.take : null,
+      roundPoints: r?.points ?? 0,
+    }
+  })
+
+  const mine = state.results[viewer]
 
   return {
-    code: duel.code,
-    status: duel.status,
-    youAreHost: String(duel.host_id) === viewer,
-    yourTurn: turn === viewer,
-    host: {
-      id: duel.host_id,
-      username: state.hostUsername,
-      score: state.hostScore,
-    },
-    guest: duel.guest_id
-      ? {
-          id: duel.guest_id,
-          username: state.guestUsername,
-          score: state.guestScore,
-        }
-      : null,
-    filmIndex: state.filmIndex,
-    filmsTotal: state.movieIds.length,
-    take: state.take,
-    takeDurations: [1, 2, 3, 4, 5, 6],
+    code: room.code,
     phase: state.phase,
-    lastEvent: state.lastEvent,
-    lastReveal: state.lastReveal || null,
-    winnerUserId: state.winnerUserId,
-    media: movie ? publicMedia(movie) : null,
-    attribution: movie?.attribution || null,
+    serverNow: now,
+    settings: state.settings,
+    you: viewer,
+    youAreHost: state.hostId === viewer,
+    players,
+    round: state.round,
+    roundsTotal: state.phase === 'lobby' ? state.settings.rounds : state.movieIds.length,
+    takes: TAKES,
+    takeMs: takeMs(state),
+    roundStartAt: state.roundStartAt,
+    roundEndAt: state.revealed ? state.roundEndAt : null,
+    nextRoundAt: state.revealed ? state.roundEndAt + REVEAL_MS : null,
+    isLastRound: state.round + 1 >= state.movieIds.length,
+    myRound: {
+      correct: Boolean(mine?.correct),
+      take: mine?.correct ? mine.take : null,
+      points: mine?.points ?? 0,
+      wrongTakes: mine?.wrongTakes ?? [],
+    },
+    media:
+      current?.clip_path
+        ? { type: 'video', url: current.clip_path }
+        : current
+          ? { type: 'image', url: current.poster_path }
+          : null,
+    attribution: current?.attribution || null,
+    reveal: state.phase === 'playing' && state.revealed ? revealOf(current) : null,
+    films:
+      state.phase === 'finished'
+        ? ids.map((id, i) => ({
+            ...revealOf(movies.get(id)),
+            winners: Object.entries(state.history[i] || {})
+              .filter(([, r]) => r.correct)
+              .sort((a, b) => a[1].order - b[1].order)
+              .map(([pid, r]) => ({
+                username:
+                  state.players.find((p) => p.id === pid)?.username || '—',
+                take: r.take,
+              })),
+          }))
+        : null,
   }
 }

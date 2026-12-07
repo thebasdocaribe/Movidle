@@ -92,11 +92,17 @@ import {
   tmdbIdFromMovie as keywordsTmdbId,
 } from './keywords.js'
 import {
-  applyDuelGuess,
-  createDuel,
-  getDuelByCode,
-  joinDuel,
-  serializeDuel,
+  createRoom,
+  getRoom,
+  guessInRoom,
+  isMember,
+  joinRoom,
+  kickPlayer,
+  leaveRoom,
+  rematchRoom,
+  serializeRoom,
+  setReady,
+  startRoom,
 } from './duel.js'
 import {
   sendBugReportEmail,
@@ -4096,78 +4102,115 @@ app.post('/api/give-up', async (req, res) => {
   }
 })
 
-/** ---- Duelo 1v1 ---- */
-app.post('/api/duel/create', authRequired, async (req, res) => {
-  try {
-    const duel = await createDuel({
+/** ---- Multiplayer (sala com vários jogadores, chutes simultâneos) ---- */
+function duelRoute(handler) {
+  return async (req, res) => {
+    try {
+      const out = await handler(req, res)
+      if (out !== undefined) res.json(out)
+    } catch (err) {
+      res.status(err.status || 500).json({ error: String(err.message) })
+    }
+  }
+}
+
+app.post(
+  '/api/duel/create',
+  authRequired,
+  duelRoute(async (req, res) => {
+    const room = await createRoom({
       hostId: req.user.id,
       hostUsername: req.user.username,
+      settings: req.body?.settings || {},
     })
-    res.status(201).json(await serializeDuel(duel, req.user.id))
-  } catch (err) {
-    res.status(500).json({ error: String(err.message) })
-  }
-})
+    res.status(201)
+    return serializeRoom(room, req.user.id)
+  }),
+)
 
-app.post('/api/duel/:code/join', authRequired, async (req, res) => {
-  try {
-    const duel = await getDuelByCode(req.params.code)
-    if (!duel) {
-      res.status(404).json({ error: 'Sala não encontrada' })
-      return
-    }
-    const updated = await joinDuel(duel, {
-      guestId: req.user.id,
-      guestUsername: req.user.username,
-    })
-    res.json(await serializeDuel(updated, req.user.id))
-  } catch (err) {
-    res.status(err.status || 500).json({ error: String(err.message) })
-  }
-})
-
-app.get('/api/duel/:code', authRequired, async (req, res) => {
-  try {
-    const duel = await getDuelByCode(req.params.code)
-    if (!duel) {
-      res.status(404).json({ error: 'Sala não encontrada' })
-      return
-    }
-    const member =
-      req.user.id === duel.host_id || req.user.id === duel.guest_id
-    if (!member) {
-      res.status(403).json({ error: 'Você não está nesta sala' })
-      return
-    }
-    res.json(await serializeDuel(duel, req.user.id))
-  } catch (err) {
-    res.status(500).json({ error: String(err.message) })
-  }
-})
-
-app.post('/api/duel/:code/act', authRequired, async (req, res) => {
-  try {
-    const duel = await getDuelByCode(req.params.code)
-    if (!duel) {
-      res.status(404).json({ error: 'Sala não encontrada' })
-      return
-    }
-    const member =
-      req.user.id === duel.host_id || req.user.id === duel.guest_id
-    if (!member) {
-      res.status(403).json({ error: 'Você não está nesta sala' })
-      return
-    }
-    const guess = String(req.body?.guess ?? '')
-    const updated = await applyDuelGuess(duel, {
+app.post(
+  '/api/duel/:code/join',
+  authRequired,
+  duelRoute(async (req) => {
+    const room = await joinRoom(req.params.code, {
       userId: req.user.id,
-      guess,
+      username: req.user.username,
     })
-    res.json(await serializeDuel(updated, req.user.id))
-  } catch (err) {
-    res.status(err.status || 500).json({ error: String(err.message) })
-  }
-})
+    return serializeRoom(room, req.user.id)
+  }),
+)
+
+app.get(
+  '/api/duel/:code',
+  authRequired,
+  duelRoute(async (req) => {
+    const room = await getRoom(req.params.code)
+    if (!isMember(room, req.user.id)) {
+      throw Object.assign(new Error('Você não está nesta sala'), { status: 403 })
+    }
+    return serializeRoom(room, req.user.id)
+  }),
+)
+
+app.post(
+  '/api/duel/:code/ready',
+  authRequired,
+  duelRoute(async (req) =>
+    serializeRoom(
+      await setReady(req.params.code, req.user.id, req.body?.ready),
+      req.user.id,
+    ),
+  ),
+)
+
+app.post(
+  '/api/duel/:code/start',
+  authRequired,
+  duelRoute(async (req) =>
+    serializeRoom(await startRoom(req.params.code, req.user.id), req.user.id),
+  ),
+)
+
+app.post(
+  '/api/duel/:code/kick',
+  authRequired,
+  duelRoute(async (req) =>
+    serializeRoom(
+      await kickPlayer(req.params.code, req.user.id, req.body?.userId),
+      req.user.id,
+    ),
+  ),
+)
+
+app.post(
+  '/api/duel/:code/leave',
+  authRequired,
+  duelRoute(async (req) => {
+    await leaveRoom(req.params.code, req.user.id)
+    return { ok: true }
+  }),
+)
+
+app.post(
+  '/api/duel/:code/rematch',
+  authRequired,
+  duelRoute(async (req) =>
+    serializeRoom(await rematchRoom(req.params.code, req.user.id), req.user.id),
+  ),
+)
+
+app.post(
+  '/api/duel/:code/act',
+  authRequired,
+  duelRoute(async (req) => {
+    const { room, extra } = await guessInRoom(
+      req.params.code,
+      req.user.id,
+      req.body?.guess,
+    )
+    return { ...(await serializeRoom(room, req.user.id)), guessResult: extra }
+  }),
+)
 
 // Produção (Render): serve o build do Vite (API + front na mesma URL)
 const distPath = path.join(__dirname, '../../web/dist')
