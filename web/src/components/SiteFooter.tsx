@@ -8,12 +8,12 @@ export function SiteFooter() {
         Em breve: código de apoiador sem anúncios e modos extras
       </p>
       <a
-        href="https://ko-fi.com"
+        href="https://apoia.se/gordurosos"
         target="_blank"
         rel="noreferrer"
         className="mt-3 inline-block text-sm font-bold text-cinema-gold underline-offset-2 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] hover:underline"
       >
-        Apoiar (Ko-fi) →
+        Apoiar (Apoia.se) →
       </a>
       <nav className="mt-5 flex flex-wrap items-center justify-center gap-3 text-[0.8125rem] text-cinema-muted drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] sm:gap-4">
         <a href="/como-jogar/" className="hover:text-white">
