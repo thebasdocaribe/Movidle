@@ -18,6 +18,7 @@ import {
   type DailyPlayedMap,
 } from '../components/DailyModeNav'
 import { DailyCalendarButton } from '../components/DailyCalendarButton'
+import { FranchiseAlert } from '../components/FranchiseAlert'
 import {
   ModeHowtoHelpButton,
   ModeHowtoModal,
@@ -96,6 +97,8 @@ export function DailyScreen({
   const [attempt, setAttempt] = useState(0)
   const [guess, setGuess] = useState('')
   const [scoreHint, setScoreHint] = useState<string | null>(null)
+  /** Aviso de franquia vale só enquanto o hint for o desse chute. */
+  const [franchiseHit, setFranchiseHit] = useState<{ guess: string; hint: string } | null>(null)
   const [endState, setEndState] = useState<EndState | null>(null)
   const [confirmQuit, setConfirmQuit] = useState(false)
   const [daily, setDaily] = useState<DailyPayload | null>(null)
@@ -527,11 +530,11 @@ export function DailyScreen({
         return
       }
 
-      setScoreHint(
-        result.franchise
-          ? `Mesma franquia · “${typed}” · take ${attempt + 1}/6`
-          : `Errou: “${typed}” · take ${attempt + 1}/6`,
-      )
+      const missHint = result.franchise
+        ? `Mesma franquia · “${typed}” · take ${attempt + 1}/6`
+        : `Errou: “${typed}” · take ${attempt + 1}/6`
+      setFranchiseHit(result.franchise ? { guess: typed, hint: missHint } : null)
+      setScoreHint(missHint)
 
       if (attempt >= LAST_TAKE) {
         if (user) {
@@ -1129,7 +1132,9 @@ export function DailyScreen({
             </p>
           ) : null}
 
-          {scoreHint ? (
+          {franchiseHit && franchiseHit.hint === scoreHint ? (
+            <FranchiseAlert guess={franchiseHit.guess} className="mt-3" />
+          ) : scoreHint ? (
             <p className="mt-3 border-2 border-cinema-line bg-black/40 px-3 py-2 font-mono text-xs text-cinema-muted">
               {scoreHint}
             </p>

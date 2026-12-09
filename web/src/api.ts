@@ -644,6 +644,8 @@ export function fetchKeywordsDaily(date?: string) {
 type KeywordsGuessResult = {
   correct: boolean
   skipped?: boolean
+  /** Errou o filme, acertou a franquia */
+  franchise?: boolean
   points: number
   wrongGuesses: number
   words: string[]

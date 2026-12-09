@@ -1999,6 +1999,7 @@ async function handleKeywordsAdvance({
   const enriched = await ensureKeywordsData(puzzle)
   const isSkip = Boolean(skip) || !String(guess || '').trim()
   const correct = isSkip ? false : matchesTitle(guess, enriched)
+  const franchise = !isSkip && !correct && sameFranchise(guess, enriched)
   const nextWrong = correct ? wrongGuesses : wrongGuesses + 1
   const lost = !correct && nextWrong >= KEYWORDS_MAX_WRONG
   const attempt = wrongGuesses + 1
@@ -2015,6 +2016,7 @@ async function handleKeywordsAdvance({
     body: {
       correct,
       skipped: isSkip && !correct,
+      franchise,
       points,
       wrongGuesses: nextWrong,
       words: revealed,

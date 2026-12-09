@@ -921,6 +921,26 @@ input:disabled {
   animation: punch-in 140ms ease-out;
 }
 
+@keyframes franchise-glow {
+  0% {
+    transform: scale(1.12);
+    opacity: 0;
+    box-shadow: 0 0 0 rgba(255, 196, 77, 0);
+  }
+  35% {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 28px rgba(255, 196, 77, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(255, 196, 77, 0.2);
+  }
+}
+
+.franchise-alert {
+  animation: franchise-glow 900ms ease-out forwards;
+}
+
 @keyframes film-scratch {
   0%,
   100% {

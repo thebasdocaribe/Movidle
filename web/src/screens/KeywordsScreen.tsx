@@ -28,6 +28,7 @@ import {
   ModeHowtoModal,
 } from '../components/ModeHowtoModal'
 import { PixelatedPoster } from '../components/PixelatedPoster'
+import { FranchiseAlert } from '../components/FranchiseAlert'
 import { useModeHowto } from '../hooks/useModeHowto'
 
 type KeywordsScreenProps = {
@@ -76,6 +77,7 @@ export function KeywordsScreen({
   const [revealPoster, setRevealPoster] = useState<string | null>(null)
   const [pixelPoster, setPixelPoster] = useState<string | null>(null)
   const [hint, setHint] = useState<string | null>(null)
+  const [franchiseGuess, setFranchiseGuess] = useState<string | null>(null)
   const [suggestions, setSuggestions] = useState<AutocompleteItem[]>([])
   const [showSuggestions, setShowSuggestions] = useState(false)
   const suggestTimer = useRef<number | null>(null)
@@ -102,6 +104,7 @@ export function KeywordsScreen({
       setRevealPoster(null)
       setPixelPoster(data.pixelPosterUrl || null)
       setHint(null)
+      setFranchiseGuess(null)
       setSuggestions([])
       setShowSuggestions(false)
       // Arquivo: pode rejogar mesmo com play antigo (só trava no dia corrente)
@@ -182,6 +185,7 @@ export function KeywordsScreen({
     if (!skip && !value) return
     setBusy(true)
     setHint(null)
+    setFranchiseGuess(null)
     setShowSuggestions(false)
     try {
       const res = await postKeywordsGuess({
@@ -213,7 +217,8 @@ export function KeywordsScreen({
         await persistFinish('lose', res.wrongGuesses, res.wrongGuesses)
       } else {
         const added = res.addedWords ?? 0
-        const prefix = res.skipped ? 'Pulou' : 'Errou'
+        if (res.franchise) setFranchiseGuess(value)
+        const prefix = res.skipped ? 'Pulou' : res.franchise ? 'Quase' : 'Errou'
         const extra = res.showPixelPoster ? ' · pôster pixelizado' : ''
         setHint(
           added > 0
@@ -376,6 +381,8 @@ export function KeywordsScreen({
                     </div>
                   </div>
                 ) : null}
+
+                {franchiseGuess ? <FranchiseAlert guess={franchiseGuess} /> : null}
 
                 {hint ? (
                   <p className="text-center text-xs text-cinema-gold">{hint}</p>

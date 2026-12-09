@@ -19,6 +19,7 @@ import { PixelPoster, castMosaicColumns } from '../components/PixelPoster'
 import type { AuthUser, ProgressMap } from '../auth'
 import { modeProgress } from '../auth'
 import { DailyCalendarButton } from '../components/DailyCalendarButton'
+import { FranchiseAlert } from '../components/FranchiseAlert'
 import {
   ModeHowtoHelpButton,
   ModeHowtoModal,
@@ -269,6 +270,8 @@ export function CastScreen({
   const [suggestions, setSuggestions] = useState<AutocompleteItem[]>([])
   const [showSuggestions, setShowSuggestions] = useState(false)
   const [hint, setHint] = useState<string | null>(null)
+  /** Aviso de franquia vale só enquanto o hint for o desse chute. */
+  const [franchiseHit, setFranchiseHit] = useState<{ guess: string; hint: string } | null>(null)
   const [playedIds, setPlayedIds] = useState<string[]>([])
   const [endlessStreak, setEndlessStreak] = useState(0)
   const [endlessNg, setEndlessNg] = useState(0)
@@ -551,11 +554,11 @@ export function CastScreen({
       }
 
       setAttempt((a) => a + 1)
-      setHint(
-        result.franchise
-          ? `Mesma franquia · “${typed}” · próxima dica`
-          : `Errou: “${typed}” · próxima dica`,
-      )
+      const missHint = result.franchise
+        ? `Mesma franquia · “${typed}” · próxima dica`
+        : `Errou: “${typed}” · próxima dica`
+      setFranchiseHit(result.franchise ? { guess: typed, hint: missHint } : null)
+      setHint(missHint)
     } catch (err) {
       setHint((err as Error).message)
     } finally {
@@ -891,7 +894,9 @@ export function CastScreen({
               </p>
             ) : null}
 
-            {hint ? (
+            {franchiseHit && franchiseHit.hint === hint ? (
+              <FranchiseAlert guess={franchiseHit.guess} />
+            ) : hint ? (
               <p className="text-center text-xs text-cinema-muted">{hint}</p>
             ) : null}
           </>
