@@ -23,7 +23,12 @@ export const KEYWORDS_POINTS = [100, 50, 25, 15, 10, 5]
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const OVERRIDES_PATH = path.join(__dirname, '../data/keywords_overrides.json')
-const PT_CACHE_PATH = path.join(__dirname, '../data/keyword_pt_cache.json')
+/**
+ * Dicionário EN → PT das keywords do TMDB (curado à mão).
+ * Valor null = descartar (tags de "clima" tipo amused/bold, termos ruins).
+ * Keyword sem entrada aqui nem no PT_MAP NÃO aparece — nunca mostra inglês.
+ */
+const PT_DICT_PATH = path.join(__dirname, '../data/keywords_pt.json')
 
 /** Tags meta / inúteis do TMDB */
 const BLACKLIST = new Set(
@@ -655,8 +660,9 @@ const OBVIOUS = new Set(
 
 let overridesCache = null
 let overridesMtime = 0
-let ptDiskCache = null
-const ptMemCache = new Map()
+let ptDictCache = null
+let ptDictMtime = 0
+let ptValuesCache = null
 
 export function loadKeywordOverrides() {
   try {
@@ -672,25 +678,31 @@ export function loadKeywordOverrides() {
   }
 }
 
-function loadPtDiskCache() {
-  if (ptDiskCache) return ptDiskCache
+function loadPtDict() {
   try {
-    ptDiskCache = JSON.parse(fs.readFileSync(PT_CACHE_PATH, 'utf8')) || {}
+    const st = fs.statSync(PT_DICT_PATH)
+    if (ptDictCache && st.mtimeMs === ptDictMtime) return ptDictCache
+    const raw = JSON.parse(fs.readFileSync(PT_DICT_PATH, 'utf8'))
+    ptDictCache = raw && typeof raw === 'object' ? raw : {}
+    ptDictMtime = st.mtimeMs
+    ptValuesCache = null
+    return ptDictCache
   } catch {
-    ptDiskCache = {}
+    ptDictCache = {}
+    return ptDictCache
   }
-  return ptDiskCache
 }
 
-function savePtDiskCache() {
-  try {
-    fs.writeFileSync(
-      PT_CACHE_PATH,
-      JSON.stringify(ptDiskCache || {}, null, 0) + '\n',
-    )
-  } catch {
-    /* ignore */
-  }
+/** Todas as traduções conhecidas (pra reconhecer palavra já em PT). */
+function knownPtValues() {
+  const dict = loadPtDict()
+  if (ptValuesCache) return ptValuesCache
+  ptValuesCache = new Set(
+    [...Object.values(PT_MAP), ...Object.values(dict)]
+      .filter(Boolean)
+      .map((v) => String(v).toLowerCase()),
+  )
+  return ptValuesCache
 }
 
 function normalizeKey(s) {
@@ -714,13 +726,33 @@ function looksPortuguese(text) {
   return false
 }
 
-function translateLabel(name) {
+/**
+ * Keyword do TMDB (inglês) → PT, ou null se não tem tradução / é descartada.
+ * @returns {string | null}
+ */
+export function translateKeyword(name) {
   const raw = String(name || '').trim()
-  if (!raw) return null
+  if (!raw || raw.includes('�')) return null
   const key = raw.toLowerCase()
   if (PT_MAP[key]) return PT_MAP[key]
+  const dict = loadPtDict()
+  if (Object.prototype.hasOwnProperty.call(dict, key)) {
+    const v = dict[key]
+    return v ? String(v) : null
+  }
+  return null
+}
+
+/** Palavra de lista salva (pode já estar em PT) → PT ou null. */
+function toPortugueseOrNull(word) {
+  const raw = String(word || '').trim()
+  if (!raw) return null
+  const translated = translateKeyword(raw)
+  if (translated) return translated
+  const key = raw.toLowerCase()
+  if (knownPtValues().has(key)) return raw
   if (looksPortuguese(raw)) return raw
-  return raw
+  return null
 }
 
 /** Tags que são NOME de outra franquia — só mantém se o título bater. */
@@ -753,66 +785,6 @@ function dropsRivalFranchiseTag(label, movie) {
 }
 
 /** Tradução síncrona (mapa + cache em disco). Sem rede — usada no request. */
-export function translateToPtSync(text) {
-  const raw = String(text || '').trim()
-  if (!raw) return raw
-  const key = raw.toLowerCase()
-  if (PT_MAP[key]) return PT_MAP[key]
-  if (looksPortuguese(raw)) return raw
-  if (ptMemCache.has(key)) return ptMemCache.get(key)
-  const disk = loadPtDiskCache()
-  if (disk[key]) {
-    ptMemCache.set(key, disk[key])
-    return disk[key]
-  }
-  return raw
-}
-
-/**
- * Traduz keyword EN → PT (mapa → cache → MyMemory).
- * Só use em scripts/backfill — NÃO no request HTTP.
- * @returns {Promise<string>}
- */
-export async function translateToPt(text) {
-  const sync = translateToPtSync(text)
-  const key = String(text || '')
-    .trim()
-    .toLowerCase()
-  if (!key) return sync
-  if (!isEnglishish(sync)) return sync
-  if (PT_MAP[key]) return PT_MAP[key]
-  try {
-    const url = new URL('https://api.mymemory.translated.net/get')
-    url.searchParams.set('q', String(text).trim())
-    url.searchParams.set('langpair', 'en|pt-BR')
-    const res = await fetch(url, { signal: AbortSignal.timeout(2500) })
-    if (res.ok) {
-      const data = await res.json()
-      const translated = String(data?.responseData?.translatedText || '')
-        .trim()
-        .toLowerCase()
-        .replace(/[.,;:!?]+$/g, '')
-        .trim()
-      if (
-        translated &&
-        translated !== key &&
-        !translated.includes('mymemory warning')
-      ) {
-        const disk = loadPtDiskCache()
-        ptMemCache.set(key, translated)
-        disk[key] = translated
-        ptDiskCache = disk
-        savePtDiskCache()
-        return translated
-      }
-    }
-  } catch {
-    /* fallback */
-  }
-  ptMemCache.set(key, sync)
-  return sync
-}
-
 function dedupeWords(words) {
   const seen = new Set()
   const deduped = []
@@ -823,20 +795,6 @@ function dedupeWords(words) {
     deduped.push(w)
   }
   return deduped
-}
-
-/** Tradução síncrona da lista (request path). */
-export function translateListToPtSync(words) {
-  return dedupeWords((words || []).map((w) => translateToPtSync(w)))
-}
-
-/** Traduz lista completa para PT (ordem preservada). Async = pode bater rede. */
-export async function translateListToPt(words) {
-  const out = []
-  for (const w of words || []) {
-    out.push(await translateToPt(w))
-  }
-  return dedupeWords(out)
 }
 
 /** Frases longas demais poluem a lousa (parecem “10 palavras” sendo 1 keyword). */
@@ -855,8 +813,10 @@ export function qualityFilterKeywords(words) {
 /**
  * @param {{ id?: number, name?: string, namePt?: string }[]} raw
  * @param {{ title?: string, titlePt?: string } | null} movie
+ * @param {{ onMissing?: (en: string) => void }} [opts] avisa keyword que
+ *   passaria nos filtros mas não tem tradução (script de manutenção)
  */
-export function curateKeywords(raw, movie = null) {
+export function curateKeywords(raw, movie = null, opts = {}) {
   const titles = [movie?.title, movie?.titlePt, movie?.title_pt]
     .filter(Boolean)
     .map(normalizeKey)
@@ -866,9 +826,9 @@ export function curateKeywords(raw, movie = null) {
   const obvious = []
 
   for (const item of raw || []) {
+    // namePt do TMDB vem igual ao inglês — a fonte é sempre o nome EN
     const en = String(item?.name || '').trim()
-    const pt = String(item?.namePt || '').trim()
-    const source = pt || en
+    const source = en
     if (!source) continue
     const norm = normalizeKey(source)
     if (!norm || norm.length < 2) continue
@@ -879,12 +839,17 @@ export function curateKeywords(raw, movie = null) {
     if (titles.some((t) => t && (norm === t || t.includes(norm) || norm.includes(t)))) {
       continue
     }
-    const label = translateLabel(pt || en)
-    if (!label) continue
-    if (isKeywordTooLong(label)) continue
-    if (dropsRivalFranchiseTag(label, movie) || dropsRivalFranchiseTag(en, movie)) {
+    if (dropsRivalFranchiseTag(en, movie)) continue
+    const label = translateKeyword(en)
+    if (!label) {
+      const key = en.toLowerCase()
+      if (!PT_MAP[key] && !Object.prototype.hasOwnProperty.call(loadPtDict(), key)) {
+        opts.onMissing?.(key)
+      }
       continue
     }
+    if (isKeywordTooLong(label)) continue
+    if (dropsRivalFranchiseTag(label, movie)) continue
     const labelNorm = normalizeKey(label)
     if (seen.has(labelNorm)) continue
     seen.add(labelNorm)
@@ -930,135 +895,62 @@ export function resolvedKeywords(movie) {
     return qualityFilterKeywords(overrides[String(movie.movie_id)])
   }
 
+  // raw do TMDB é a fonte: re-cura e traduz pelo dicionário a cada leitura
   const raw = movie?.cast_json?._keywords?.raw
-  const fromRaw =
-    Array.isArray(raw) && raw.length ? curateKeywords(raw, movie) : []
-  const stored = Array.isArray(movie?.cast_json?._keywords?.curated)
-    ? qualityFilterKeywords(movie.cast_json._keywords.curated)
-    : []
-  const pt = Array.isArray(movie?.cast_json?._keywords?.curatedPt)
-    ? qualityFilterKeywords(movie.cast_json._keywords.curatedPt)
-    : []
+  if (Array.isArray(raw) && raw.length) return curateKeywords(raw, movie)
 
-  // curatedPt só manda se for lista completa o bastante
-  if (pt.length >= KEYWORDS_MIN_CURATED) return pt
-
-  // senão pega a maior fonte útil (re-curada do raw costuma ser melhor)
-  const best = [fromRaw, stored, pt].sort((a, b) => b.length - a.length)[0]
-  return best || []
+  // Sem raw: listas salvas, só o que estiver em PT
+  const lists = [
+    movie?.cast_json?._keywords?.curatedPt,
+    movie?.cast_json?._keywords?.curated,
+  ].map((list) =>
+    dedupeWords(
+      qualityFilterKeywords(Array.isArray(list) ? list : [])
+        .map(toPortugueseOrNull)
+        .filter(Boolean),
+    ),
+  )
+  return lists.sort((a, b) => b.length - a.length)[0] || []
 }
 
-function isEnglishish(word) {
-  const w = String(word || '').trim()
-  if (!w) return false
-  if (looksPortuguese(w)) return false
-  const key = w.toLowerCase()
-  // está no mapa EN→PT → ainda é inglês na origem
-  if (PT_MAP[key]) return true
-  // ascii puro sem acento / sem sufixo PT → trata como inglês
-  if (/^[a-z0-9\s'-]+$/i.test(w) && !PT_HINT.test(key)) return true
-  return false
+function hasOverride(movie) {
+  const tmdbId = tmdbIdFromMovie(movie)
+  const overrides = loadKeywordOverrides()
+  return Boolean(
+    (tmdbId && Array.isArray(overrides[String(tmdbId)])) ||
+      (movie?.id && Array.isArray(overrides[String(movie.id)])) ||
+      (movie?.movie_id && Array.isArray(overrides[String(movie.movie_id)])),
+  )
 }
 
 /**
- * Garante lista em PT (só mapa/cache — sem rede no request).
+ * Guarda em _keywords.curatedPt a lista final em PT (sem rede).
  * @returns {{ movie: object, words: string[], changed: boolean }}
  */
 export function ensurePortugueseKeywords(movie) {
   if (!movie) return { movie, words: [], changed: false }
-  const tmdbId = tmdbIdFromMovie(movie)
-  const overrides = loadKeywordOverrides()
-  if (
-    (tmdbId && Array.isArray(overrides[String(tmdbId)])) ||
-    (movie?.id && Array.isArray(overrides[String(movie.id)])) ||
-    (movie?.movie_id && Array.isArray(overrides[String(movie.movie_id)]))
-  ) {
-    return { movie, words: resolvedKeywords(movie), changed: false }
+  const words = resolvedKeywords(movie)
+  if (hasOverride(movie)) return { movie, words, changed: false }
+  const prev = movie?.cast_json?._keywords?.curatedPt
+  if (JSON.stringify(prev || []) === JSON.stringify(words)) {
+    return { movie, words, changed: false }
   }
-
-  const raw = movie?.cast_json?._keywords?.raw
-  const fromRaw =
-    Array.isArray(raw) && raw.length ? curateKeywords(raw, movie) : []
-  const fromCurated = Array.isArray(movie?.cast_json?._keywords?.curated)
-    ? qualityFilterKeywords(movie.cast_json._keywords.curated)
-    : []
-  // Sempre preferir a lista mais rica (raw re-curado costuma recuperar termos)
-  const source =
-    fromRaw.length >= fromCurated.length && fromRaw.length
-      ? fromRaw
-      : fromCurated.length
-        ? fromCurated
-        : fromRaw
-
-  const existingPt = qualityFilterKeywords(
-    Array.isArray(movie?.cast_json?._keywords?.curatedPt)
-      ? movie.cast_json._keywords.curatedPt
-      : [],
-  ).filter((w) => !isEnglishish(w))
-
-  if (!source.length) {
-    return { movie, words: existingPt, changed: false }
-  }
-
-  const need = Math.min(
-    KEYWORDS_MIN_CURATED,
-    Math.max(source.length, existingPt.length),
-  )
-  const ptLooksGood =
-    existingPt.length >= KEYWORDS_MIN_CURATED &&
-    existingPt.every((w) => !isEnglishish(w) && !isKeywordTooLong(w))
-
-  if (ptLooksGood) {
-    return { movie, words: existingPt.slice(0, need), changed: false }
-  }
-
-  // Preferir PT curto; completa com traduzidos pra progressão +3 até 15.
-  const translated = qualityFilterKeywords(translateListToPtSync(source))
-  const preferred = [
-    ...existingPt,
-    ...translated.filter((w) => !isEnglishish(w)),
-  ]
-  const curatedPt = padKeywordList(preferred, translated, need)
-  const curated = qualityFilterKeywords(
-    movie.cast_json?._keywords?.curated?.length
-      ? movie.cast_json._keywords.curated
-      : source,
-  )
-  const finalCurated = curated.length >= source.length ? curated : source
   const castJson = {
     ...(typeof movie.cast_json === 'object' && movie.cast_json
       ? movie.cast_json
       : {}),
     _keywords: {
       ...(movie.cast_json?._keywords || {}),
-      curated: finalCurated,
-      curatedPt,
+      curatedPt: words,
     },
   }
   return {
     movie: { ...movie, cast_json: castJson },
-    words: curatedPt,
+    words,
     changed: true,
   }
 }
 
-/** Completa a lista até `min` sem duplicar (ordem: preferred → filler). */
-function padKeywordList(preferred, filler, min) {
-  const out = []
-  const seen = new Set()
-  for (const list of [preferred, filler]) {
-    for (const w of list || []) {
-      const n = normalizeKey(w)
-      if (!n || seen.has(n)) continue
-      seen.add(n)
-      out.push(String(w))
-      if (out.length >= min) return out
-    }
-  }
-  return out
-}
-
-/** Continuação / parte N / numeral romano no título. */
 export function looksLikeSequel(movie) {
   const t = `${movie?.title || ''} ${movie?.title_pt || ''}`
   if (

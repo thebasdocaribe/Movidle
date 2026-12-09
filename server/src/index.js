@@ -800,8 +800,12 @@ function tmdbIdFromMovie(movie) {
 async function ensureKeywordsData(movie) {
   if (!movie) return movie
   let current = movie
-  // curatedPt curto/ruim não conta — força refresh do TMDB
-  if (!movieHasEnoughKeywords(current)) {
+  // Só rebusca no TMDB se faltam keywords brutas — palavra descartada por
+  // falta de tradução não melhora com refetch (e martelaria o TMDB).
+  const rawCount = Array.isArray(current.cast_json?._keywords?.raw)
+    ? current.cast_json._keywords.raw.length
+    : 0
+  if (rawCount < KEYWORDS_MIN_CURATED && !movieHasEnoughKeywords(current)) {
     const tmdbId = keywordsTmdbId(current) || tmdbIdFromMovie(current)
     if (tmdbId && tmdbConfigured()) {
       const raw = await fetchMovieKeywords(tmdbId)
@@ -881,13 +885,8 @@ async function ensureKeywordsDaily(dateStr) {
     return rows
       .filter((r) => {
         if (!allowSequels && looksLikeSequel(r)) return false
-        if (movieHasEnoughKeywords(r)) return true
-        const curated = r.cast_json?._keywords?.curated
-        const pt = r.cast_json?._keywords?.curatedPt
-        return (
-          (Array.isArray(curated) && curated.length >= KEYWORDS_MIN_CURATED) ||
-          (Array.isArray(pt) && pt.length >= KEYWORDS_MIN_CURATED)
-        )
+        // só conta palavra já em PT (lista salva pode ter inglês velho)
+        return movieHasEnoughKeywords(r)
       })
       .map((r) => r.id)
   }
