@@ -208,6 +208,17 @@ const TAKE_DURATIONS = [1, 2, 3, 4, 5, 6]
 const POINTS_BY_TAKE = [100, 50, 25, 15, 10, 5]
 const CAST_MAX_TAKE = 7
 
+// Domínio oficial: quem chega pelo *.fly.dev é redirecionado (301) pro cinefries.com.br.
+// O health check do Fly bate direto no IP interno, então não passa por aqui.
+const CANONICAL_HOST = 'cinefries.com.br'
+app.use((req, res, next) => {
+  const host = String(req.headers.host || '').toLowerCase()
+  if (host.endsWith('.fly.dev') && req.path !== '/api/ping') {
+    return res.redirect(301, `https://${CANONICAL_HOST}${req.originalUrl}`)
+  }
+  next()
+})
+
 // gzip em JSON/JS/CSS/HTML (mp4/jpg já são comprimidos e passam direto)
 app.use(compression())
 app.use(cors())
