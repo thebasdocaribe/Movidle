@@ -478744,6 +478744,216 @@
     }
   },
   {
+    "title": "Dracula",
+    "title_pt": "Drácula",
+    "year": 1931,
+    "aliases": [
+      "Drácula",
+      "Dracula",
+      "Dracula 1931"
+    ],
+    "license": "review",
+    "source_url": "https://www.themoviedb.org/movie/138",
+    "attribution": "TMDB #138",
+    "poster_path": "https://image.tmdb.org/t/p/w500/e8XjFqHMm1uTQ6vBDdwHkDsCVtT.jpg",
+    "poster_wide_path": null,
+    "clip_path": null,
+    "director": "Tod Browning",
+    "cast_json": {
+      "region": "EUA",
+      "director_image_url": "https://image.tmdb.org/t/p/w185/9iVkFjCS86V1UzcBERvHFjT58RC.jpg",
+      "screenwriter": {
+        "name": "Bram Stoker",
+        "image_url": "https://image.tmdb.org/t/p/w185/qJR6jc8hSFZyyZbthfZPi2QU40U.jpg"
+      },
+      "protagonist": {
+        "name": "Lugosi Béla",
+        "image_url": "https://image.tmdb.org/t/p/w185/fwimu7WKcaJXIjaDwYQg42GxUxa.jpg"
+      },
+      "antagonist": {
+        "name": "David Manners",
+        "image_url": "https://image.tmdb.org/t/p/w185/m92wdRAIVnAwmmw17Tmc3RNNZSy.jpg"
+      },
+      "secondary": {
+        "name": "Helen Chandler",
+        "image_url": "https://image.tmdb.org/t/p/w185/fJ5t9zizR6M5Tw3CnUFp7mhE6Dq.jpg"
+      },
+      "_tmdb": {
+        "id": 138,
+        "popularity": 5.3635,
+        "vote_count": 1453
+      }
+    }
+  },
+  {
+    "title": "Frankenstein",
+    "title_pt": "Frankenstein",
+    "year": 1931,
+    "aliases": [
+      "Frankenstein",
+      "Frankenstein 1931"
+    ],
+    "license": "review",
+    "source_url": "https://www.themoviedb.org/movie/3035",
+    "attribution": "TMDB #3035",
+    "poster_path": "https://image.tmdb.org/t/p/w500/mu6wHwH0IwCCaEYtpqujuPJYat1.jpg",
+    "poster_wide_path": null,
+    "clip_path": null,
+    "director": "James Whale",
+    "cast_json": {
+      "region": "EUA",
+      "director_image_url": "https://image.tmdb.org/t/p/w185/cXE0gUlXfx7qqZMdnUb5AeQMKHr.jpg",
+      "screenwriter": {
+        "name": "Mary Shelley",
+        "image_url": "https://image.tmdb.org/t/p/w185/rcTyPNOKNFmZi61FVdAivtBroXt.jpg"
+      },
+      "protagonist": {
+        "name": "Colin Clive",
+        "image_url": "https://image.tmdb.org/t/p/w185/Art7y90nUxO1EaalywuJ7xCex9l.jpg"
+      },
+      "antagonist": {
+        "name": "Boris Karloff",
+        "image_url": "https://image.tmdb.org/t/p/w185/fVi0QkiziavXB8HnWk5NzRcnCO1.jpg"
+      },
+      "secondary": {
+        "name": "Mae Clarke",
+        "image_url": "https://image.tmdb.org/t/p/w185/9eKCjCHX920LGK0DhAmWExZ6mib.jpg"
+      },
+      "_tmdb": {
+        "id": 3035,
+        "popularity": 4.705,
+        "vote_count": 1901
+      }
+    }
+  },
+  {
+    "title": "City Lights",
+    "title_pt": "Luzes da Cidade",
+    "year": 1931,
+    "aliases": [
+      "Luzes da Cidade",
+      "City Lights"
+    ],
+    "license": "review",
+    "source_url": "https://www.themoviedb.org/movie/901",
+    "attribution": "TMDB #901",
+    "poster_path": "https://image.tmdb.org/t/p/w500/s0T1MpsDcQCmqOTJ47zASE1PevI.jpg",
+    "poster_wide_path": null,
+    "clip_path": null,
+    "director": "Charlie Chaplin",
+    "cast_json": {
+      "region": "EUA",
+      "director_image_url": "https://image.tmdb.org/t/p/w185/lRI9Ky1SMOehn04OqhYJ5hQfgIK.jpg",
+      "screenwriter": {
+        "name": "Harry Crocker",
+        "image_url": "https://image.tmdb.org/t/p/w185/6d2UNCerSZOC82fbtThyX5n0VpQ.jpg"
+      },
+      "protagonist": {
+        "name": "Charlie Chaplin",
+        "image_url": "https://image.tmdb.org/t/p/w185/lRI9Ky1SMOehn04OqhYJ5hQfgIK.jpg"
+      },
+      "antagonist": {
+        "name": "Florence Lee",
+        "image_url": null
+      },
+      "secondary": {
+        "name": "Virginia Cherrill",
+        "image_url": "https://image.tmdb.org/t/p/w185/dUesDEOkQGsCK0FXQSjRW6QayMw.jpg"
+      },
+      "_tmdb": {
+        "id": 901,
+        "popularity": 5.6227,
+        "vote_count": 2610
+      }
+    }
+  },
+  {
+    "title": "M - Eine Stadt sucht einen Mörder",
+    "title_pt": "M, o Vampiro de Dusseldorf",
+    "year": 1931,
+    "aliases": [
+      "M",
+      "M, o Vampiro de Düsseldorf",
+      "M - O Vampiro de Dusseldorf",
+      "M - Eine Stadt sucht einen Mörder",
+      "M, o Vampiro de Dusseldorf"
+    ],
+    "license": "review",
+    "source_url": "https://www.themoviedb.org/movie/832",
+    "attribution": "TMDB #832",
+    "poster_path": "https://image.tmdb.org/t/p/w500/yMXURSp7WgLCOYa71L5u0oea4MW.jpg",
+    "poster_wide_path": null,
+    "clip_path": null,
+    "director": "Fritz Lang",
+    "cast_json": {
+      "region": "Alemanha",
+      "director_image_url": "https://image.tmdb.org/t/p/w185/9dz4PmFzlSyexldWrOXBLLpkBqB.jpg",
+      "screenwriter": {
+        "name": "Fritz Lang",
+        "image_url": "https://image.tmdb.org/t/p/w185/9dz4PmFzlSyexldWrOXBLLpkBqB.jpg"
+      },
+      "protagonist": {
+        "name": "Peter Lorre",
+        "image_url": "https://image.tmdb.org/t/p/w185/hgum7XGkYgiJ8jkFr4MC03PCnD4.jpg"
+      },
+      "antagonist": {
+        "name": "Inge Landgut",
+        "image_url": "https://image.tmdb.org/t/p/w185/xQUsmU6mvw5YGtUUGRMtl3gSXgP.jpg"
+      },
+      "secondary": {
+        "name": "Ellen Widmann",
+        "image_url": "https://image.tmdb.org/t/p/w185/hD0FI25y5wqVkcA5kdEE3XyvztH.jpg"
+      },
+      "_tmdb": {
+        "id": 832,
+        "popularity": 4.0893,
+        "vote_count": 2615
+      }
+    }
+  },
+  {
+    "title": "Dr. Jekyll and Mr. Hyde",
+    "title_pt": "O Médico e o Monstro",
+    "year": 1931,
+    "aliases": [
+      "O Médico e o Monstro",
+      "Dr. Jekyll and Mr. Hyde",
+      "Dr Jekyll and Mr Hyde 1931"
+    ],
+    "license": "review",
+    "source_url": "https://www.themoviedb.org/movie/3019",
+    "attribution": "TMDB #3019",
+    "poster_path": "https://image.tmdb.org/t/p/w500/fRKR4HlpPtNBBWbCwJo6rMxKSyy.jpg",
+    "poster_wide_path": null,
+    "clip_path": null,
+    "director": "Rouben Mamoulian",
+    "cast_json": {
+      "region": "EUA",
+      "director_image_url": "https://image.tmdb.org/t/p/w185/A1P47V8OcxF0ukAnWboY4YvGJr9.jpg",
+      "screenwriter": {
+        "name": "Percy Heath",
+        "image_url": null
+      },
+      "protagonist": {
+        "name": "Fredric March",
+        "image_url": "https://image.tmdb.org/t/p/w185/285cjPToJMXn0ALimtQoqofgM2G.jpg"
+      },
+      "antagonist": {
+        "name": "Rose Hobart",
+        "image_url": "https://image.tmdb.org/t/p/w185/1kNYLlmwYiWvVMSRKmpt7HdKkRD.jpg"
+      },
+      "secondary": {
+        "name": "Miriam Hopkins",
+        "image_url": "https://image.tmdb.org/t/p/w185/73uxVPWLftadY8elSwO9yVPewlU.jpg"
+      },
+      "_tmdb": {
+        "id": 3019,
+        "popularity": 2.9395,
+        "vote_count": 350
+      }
+    }
+  },
+  {
     "title": "Nosferatu, eine Symphonie des Grauens",
     "title_pt": "Nosferatu: Uma Sinfonia de Horror",
     "year": 1922,
