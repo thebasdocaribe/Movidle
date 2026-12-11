@@ -11,7 +11,7 @@ export type Curiosity = {
 export const CURIOSITIES: Curiosity[] = [
   {
     from: '2026-11-03',
-    text: 'O chapéu do Indiana Jones foi feito em Campinas.',
+    text: 'O tubarão de Tubarão tinha nome: Bruce',
   },
   {
     from: '2026-10-27',

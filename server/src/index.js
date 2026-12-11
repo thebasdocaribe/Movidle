@@ -3591,6 +3591,7 @@ app.post('/api/admin/movies/from-tmdb', authAdminRequired, async (req, res) => {
       )
       row = rows[0]
     }
+    invalidateAutocompleteCache()
 
     res.status(existingId ? 200 : 201).json({
       movie: {
@@ -3964,6 +3965,43 @@ app.get('/api/classic/next', async (req, res) => {
   }
 })
 
+// Lista de filmes do autocomplete em memória: antes lia a tabela inteira a cada
+// letra digitada. Scripts locais também mexem em `movies`, então expira sozinha.
+const AUTOCOMPLETE_TTL_MS = 10 * 60 * 1000
+let autocompleteCache = null // { at, rows }
+let autocompleteLoading = null
+
+function invalidateAutocompleteCache() {
+  autocompleteCache = null
+}
+
+async function loadAutocompleteRows() {
+  if (autocompleteCache && Date.now() - autocompleteCache.at < AUTOCOMPLETE_TTL_MS) {
+    return autocompleteCache.rows
+  }
+  if (!autocompleteLoading) {
+    autocompleteLoading = query(
+      `SELECT id::text AS movie_id, title, title_pt, year, aliases, poster_path
+       FROM movies
+       ORDER BY title ASC`,
+    )
+      .then(({ rows }) => {
+        const prepared = rows.map((row) => ({
+          row,
+          norms: [row.title, row.title_pt, ...(row.aliases || [])]
+            .filter(Boolean)
+            .map((c) => normalizeGuess(c)),
+        }))
+        autocompleteCache = { at: Date.now(), rows: prepared }
+        return prepared
+      })
+      .finally(() => {
+        autocompleteLoading = null
+      })
+  }
+  return autocompleteLoading
+}
+
 app.get('/api/autocomplete', async (req, res) => {
   try {
     const q = normalizeGuess(req.query.q)
@@ -3972,21 +4010,13 @@ app.get('/api/autocomplete', async (req, res) => {
       return
     }
 
-    const { rows } = await query(
-      `SELECT id::text AS movie_id, title, title_pt, year, aliases, poster_path
-       FROM movies
-       ORDER BY title ASC`,
-    )
+    const rows = await loadAutocompleteRows()
 
     const scored = []
-    for (const row of rows) {
-      const candidates = [row.title, row.title_pt, ...(row.aliases || [])].filter(
-        Boolean,
-      )
+    for (const { row, norms } of rows) {
       let best = null
-      for (const c of candidates) {
-        const n = normalizeGuess(c)
-        if (!n.includes(q) && !n.startsWith(q)) continue
+      for (const n of norms) {
+        if (!n.includes(q)) continue
         const starts = n.startsWith(q)
         const rank = starts ? 0 : 1
         if (!best || rank < best.rank || (rank === best.rank && n < best.norm)) {
